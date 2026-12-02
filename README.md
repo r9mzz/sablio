@@ -45,7 +45,14 @@ Toute la palette est **relevée au compte-gouttes sur `img/sablier.jpg`**, la ph
 
 Les boutons sont noirs. La couleur ne sert qu'au sable, à la lueur derrière les titres et à un mot par grand titre.
 
-**Une seule famille** : Schibsted Grotesk, en 800 pour les titres et 500 pour le reste.
+### Typographie
+
+Deux familles, deux rôles :
+
+- **Instrument Serif** porte les grandes phrases — titres, le mot « Sablio » du bandeau, les chiffres de la démonstration. Un serif à fort contraste répond au verre et au laiton du sablier, là où un grotesque de plus aurait fait « agence IA comme les autres ».
+- **Schibsted Grotesk** fait tourner tout le reste : boutons, étiquettes, corps de texte, formulaires, chiffres alignés.
+
+**L'accent des titres est typographique, jamais coloré** : le mot clé passe en italique, point. Un dégradé appliqué au texte (`background-clip: text`) partait en rouge sombre illisible dès qu'un navigateur forçait son mode sombre. Un aplat, ou mieux une italique, survit à n'importe quelle inversion.
 
 ## Les deux sabliers
 

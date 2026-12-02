@@ -23,6 +23,13 @@
   --laiton: #946D38;
   --accent: #6E5026;
 
+  /* Deux familles, deux rôles. Le serif à fort contraste porte les grandes
+     phrases — il répond au verre et au laiton du sablier, là où un grotesque
+     de plus aurait fait « agence IA ». Le grotesque fait tourner tout le
+     reste : boutons, étiquettes, chiffres, formulaires. */
+  --titre: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --texte: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
   --marge: clamp(20px, 5vw, 72px);
   --colonne: 1280px;
 }
@@ -37,14 +44,22 @@ body {
   margin: 0;
   background: var(--papier);
   color: var(--encre);
-  font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--texte);
   font-size: 18px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-h1, h2, h3 { margin: 0; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance; }
+h1, h2 {
+  margin: 0;
+  font-family: var(--titre);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+h3 { margin: 0; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
 p { margin: 0; }
 ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 img { max-width: 100%; }
@@ -82,7 +97,7 @@ img { max-width: 100%; }
 .sable-coeur { stop-color: #C08A2E; }
 .sable-fond { stop-color: #7A4F18; }
 
-.marque-mot { font-weight: 700; font-size: 20px; letter-spacing: -0.03em; }
+.marque-mot { font-family: var(--titre); font-weight: 400; font-size: 25px; letter-spacing: -0.015em; }
 
 /* Le sablier dessiné ouvre la page : c'est lui qui coule et qui se retourne.
    La photo, elle, sert de logo dans le bandeau et de favicon. */
@@ -215,8 +230,8 @@ img { max-width: 100%; }
 /* Le hero masque ce qui dépasse : sans ce fondu, la lueur serait tranchée
    net sous le bandeau et laisserait une ligne horizontale. */
 .lueur:not(.lueur-basse) {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 40%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 74%, transparent 100%);
 }
 .lueur-basse {
   top: auto;
@@ -280,14 +295,15 @@ img { max-width: 100%; }
   align-items: center;
   gap: clamp(18px, 2.2vw, 26px);
 }
-.hero h1 { font-size: clamp(40px, 6.6vw, 74px); line-height: 0.98; }
+.hero h1 { font-size: clamp(46px, 7.8vw, 92px); }
 
+/* L'accent est typographique, pas coloré : l'italique du serif suffit.
+   Un dégradé appliqué au texte (`background-clip: text`) partait en rouge
+   sombre illisible dès qu'un navigateur forçait son mode sombre — un
+   aplat de couleur, lui, reste lisible quoi qu'il arrive. */
 h1 em, h2 em {
-  font-style: normal;
-  background: linear-gradient(100deg, #A87526 0%, #8A5C1C 48%, #5E3E12 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-style: italic;
+  color: inherit;
 }
 
 .chapo { font-size: clamp(18px, 1.6vw, 20px); color: var(--doux); max-width: 580px; }
@@ -302,7 +318,7 @@ h1 em, h2 em {
 .section-etroite { max-width: 880px; }
 
 .oeil { font-size: 15px; font-weight: 500; color: var(--doux); margin-bottom: 18px; }
-.section h2 { font-size: clamp(28px, 4.2vw, 54px); line-height: 1.04; max-width: 900px; }
+.section h2 { font-size: clamp(32px, 4.8vw, 62px); line-height: 1.02; max-width: 900px; }
 
 /* ---------- Démonstration ---------- */
 
@@ -347,7 +363,7 @@ h1 em, h2 em {
 
 .demo-notes { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .note { border: 1px solid var(--trait); border-radius: 18px; padding: 22px; }
-.note-chiffre { font-size: 34px; font-weight: 800; letter-spacing: -0.035em; }
+.note-chiffre { font-family: var(--titre); font-size: 42px; font-weight: 400; letter-spacing: -0.015em; }
 .note-libelle { font-size: 16px; color: var(--doux); margin-top: 4px; }
 .note-texte p { font-size: 17px; color: var(--doux); line-height: 1.55; }
 
@@ -388,7 +404,7 @@ h1 em, h2 em {
 
 .final { position: relative; overflow: hidden; padding: clamp(70px, 11vw, 150px) var(--marge) clamp(60px, 9vw, 110px); border-top: 1px solid var(--trait); }
 .final-contenu { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px; }
-.final h2 { font-size: clamp(32px, 5.6vw, 72px); line-height: 1.0; }
+.final h2 { font-size: clamp(36px, 6.2vw, 82px); }
 .final-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .coordonnees { font-size: 17px; color: var(--doux); }
 .coordonnees strong { color: var(--encre); font-weight: 500; }
