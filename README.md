@@ -66,7 +66,9 @@ Deux contraintes qui expliquent le code : la nappe fait `190vw` de large pour qu
 
 Tout le mouvement est en CSS, dans `styles.css` (`@keyframes retourner`, `vider`, `remplir`, `teinte-surface`, `teinte-coeur`, `teinte-fond`, `couler`, `tomber`, `respire`).
 
-## Deux pièges déjà rencontrés
+## Trois pièges déjà rencontrés
+
+- **La feuille de style en cache.** GitHub Pages sert `styles.css` avec `max-age=600` : après une mise en ligne, le navigateur prend le nouveau HTML mais garde l'ancienne CSS pendant dix minutes. Résultat vu en vrai : la police d'avant, l'accordéon affiché avec les triangles bruts du navigateur, le menu sans hiérarchie — et trois reproches sur un travail qui était déjà corrigé. D'où le `?v=4` sur `styles.css` et les deux scripts. **À incrémenter à chaque modification.**
 
 - **Le mode sombre forcé.** Chrome sur Android assombrit d'office les pages qui ne déclarent rien : le papier devenait noir et le titre en dégradé virait au rouge illisible. Corrigé par `color-scheme: light` sur `:root` et `<meta name="color-scheme" content="light">`. Ne pas les retirer.
 - **La lueur tranchée.** Un `overflow: hidden` sur `.hero` coupait la nappe au ras du bandeau et laissait une ligne horizontale en travers de l'écran. Elle doit pouvoir remonter derrière le bandeau ; c'est `overflow-x` sur `body` qui retient le débordement latéral.

@@ -19,7 +19,12 @@
      recadrage de la photo, qui devient illisible sous 48 px. -->
 <link rel="icon" type="image/svg+xml" href="img/marque.svg">
 <link rel="apple-touch-icon" href="img/marque-180.png">
-<link rel="stylesheet" href="styles.css">
+<!-- Le numéro de version force le navigateur à reprendre la feuille de style
+     à chaque mise en ligne. Sans lui, GitHub Pages la sert en cache pendant
+     dix minutes et on se retrouve avec le nouveau HTML sur l'ancienne CSS :
+     police d'avant, accordéon non stylé, menu sans hiérarchie.
+     À incrémenter à chaque modification de styles.css. -->
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -101,7 +106,7 @@
         </svg>
       </span>
       <h1>Le site qui répond quand vous <em>dormez</em>.</h1>
-      <p class="chapo">Il renseigne vos clients, qualifie les demandes et pose les rendez-vous dans votre agenda. La nuit, le dimanche, pendant le coup de feu.</p>
+      <p class="chapo">Il répond, qualifie la demande, et pose le rendez-vous dans votre agenda.</p>
       <a class="bouton bouton-plein bouton-large" href="#agent" data-agent>Essayer l'agent</a>
       <p class="mention">Quatre maquettes gratuites avant de signer.</p>
     </div>
@@ -119,11 +124,11 @@
         </div>
 
         <div class="bulle bulle-client">
-          <p>Bonjour, vous faites des gâteaux d'anniversaire pour 30 personnes ?</p>
+          <p>Vous faites des gâteaux pour 30 personnes ?</p>
           <span class="heure">03:12</span>
         </div>
         <div class="bulle bulle-agent">
-          <p>Oui. Pour 30 personnes, je conseille un entremets de 28 cm. Pour quelle date ?</p>
+          <p>Oui, un entremets de 28 cm. Pour quelle date ?</p>
           <span class="heure">03:12 · Agent</span>
         </div>
         <div class="bulle bulle-client">
@@ -131,18 +136,9 @@
           <span class="heure">03:13</span>
         </div>
         <div class="bulle bulle-agent">
-          <p>Le samedi 14 est libre. Il me faut un prénom et un numéro, et je bloque le créneau.</p>
+          <p>C'est libre. Un prénom, un numéro, et je bloque le créneau.</p>
           <span class="heure">03:13 · Agent</span>
         </div>
-        <div class="bulle bulle-client">
-          <p>Camille, 06 00 00 00 00</p>
-          <span class="heure">03:14</span>
-        </div>
-        <div class="bulle bulle-agent">
-          <p>C'est noté, Camille. La demande part à la boutique, vous aurez la confirmation demain à l'ouverture.</p>
-          <span class="heure">03:14 · Agent</span>
-        </div>
-
         <div class="conversation-pied">
           <span>Créneau bloqué, demande transmise</span>
           <span class="jeton">2 min</span>
@@ -158,10 +154,10 @@
         </div>
         <div class="note">
           <p class="note-chiffre">24 h / 24</p>
-          <p class="note-libelle">y compris quand la boutique est fermée</p>
+          <p class="note-libelle">boutique fermée comprise</p>
         </div>
         <div class="note note-texte">
-          <p>L'agent connaît vos produits, vos horaires et vos prix. Ce qu'il ignore, il ne l'invente pas : il vous le passe.</p>
+          <p>Ce qu'il ignore, il ne l'invente pas : il vous le passe.</p>
         </div>
       </aside>
     </div>
@@ -193,22 +189,22 @@
       <li>
         <span class="etape-numero">01</span>
         <h3>L'échange</h3>
-        <p>Vingt minutes au téléphone. Ce que vous vendez, à qui, et ce qui vous mange vos journées.</p>
+        <p>Vingt minutes au téléphone.</p>
       </li>
       <li>
         <span class="etape-numero">02</span>
         <h3>Les maquettes</h3>
-        <p>Quatre pages d'accueil vraiment différentes, sans prix, modifiables. Vous en gardez une.</p>
+        <p>Quatre pages d'accueil. Vous en gardez une.</p>
       </li>
       <li>
         <span class="etape-numero">03</span>
         <h3>L'agent</h3>
-        <p>On lui apprend vos produits, vos horaires, vos prix, et surtout ce qu'il n'a pas le droit de promettre.</p>
+        <p>Vos produits, vos horaires, et ses limites.</p>
       </li>
       <li>
         <span class="etape-numero">04</span>
         <h3>La mise en ligne</h3>
-        <p>Deux semaines environ, puis trente jours de réglages inclus, avec de vrais clients.</p>
+        <p>Deux semaines, puis trente jours de réglages.</p>
       </li>
     </ol>
   </section>
@@ -219,21 +215,21 @@
     <div class="offres">
       <article class="offre">
         <h3>Site agentique</h3>
-        <p>Le site complet, l'agent dedans, les rendez-vous connectés à votre agenda.</p>
+        <p>Le site, l'agent dedans, les rendez-vous dans votre agenda.</p>
         <p class="prix">Sur devis</p>
       </article>
       <article class="offre">
         <h3>L'agent seul</h3>
-        <p>Vous avez déjà un site qui vous plaît. On y greffe l'agent, sans y toucher.</p>
+        <p>Votre site vous plaît ? On y greffe l'agent, sans y toucher.</p>
         <p class="prix">Sur devis</p>
       </article>
       <article class="offre offre-vedette">
         <h3>Le suivi</h3>
-        <p>Chaque mois : les conversations relues, l'agent corrigé, le site qui bouge avec vous.</p>
+        <p>Chaque mois : les conversations relues, l'agent corrigé.</p>
         <p class="prix">Sur demande</p>
       </article>
     </div>
-    <p class="mention">Le devis arrive après le premier échange, quand on sait ce qu'il y a à faire. Les quatre maquettes, elles, sont gratuites.</p>
+    <p class="mention">Le devis arrive après le premier échange. Les maquettes, elles, sont gratuites.</p>
   </section>
 
   <section class="section section-etroite" id="questions">
@@ -247,8 +243,7 @@
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="reponse">
-          <p>C'est la première chose qu'on règle. Il ne travaille que sur vos informations à vous : vos produits, vos horaires, vos prix. En dehors de ce périmètre, il ne devine pas — il dit qu'il transmet, et il transmet.</p>
-          <p>On lui apprend aussi, noir sur blanc, ce qu'il n'a pas le droit de promettre.</p>
+          <p>Il ne travaille que sur vos informations. En dehors, il ne devine pas : il dit qu'il transmet, et il transmet. On lui apprend aussi ce qu'il n'a pas le droit de promettre.</p>
         </div>
       </details>
 
@@ -258,7 +253,7 @@
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="reponse">
-          <p>Vous reprenez la main quand vous voulez, depuis votre téléphone. Dès que vous écrivez, l'agent se tait.</p>
+          <p>Depuis votre téléphone, quand vous voulez. Dès que vous écrivez, l'agent se tait.</p>
         </div>
       </details>
 
@@ -268,7 +263,7 @@
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="reponse">
-          <p>Du site, du nom de domaine, des accès et de l'historique des conversations. Tout est à votre nom dès le premier jour — si vous partez un jour, vous partez avec.</p>
+          <p>Du site, du domaine, des accès et des conversations. Tout est à votre nom dès le premier jour.</p>
         </div>
       </details>
     </div>
@@ -279,7 +274,7 @@
     <div class="lueur lueur-basse lueur-chaude" aria-hidden="true"></div>
     <div class="final-contenu">
       <h2>Le temps ne s'écoule plus. <em>Il s'accumule.</em></h2>
-      <p class="chapo">Dites-moi ce que vous vendez. Je vous montre quatre pages d'accueil, sans engagement et sans prix.</p>
+      <p class="chapo">Dites-moi ce que vous vendez. Je vous montre quatre maquettes.</p>
       <div class="final-actions">
         <a class="bouton bouton-plein bouton-large" href="#contact" data-agent>Recevoir mes 4 maquettes</a>
         <p class="coordonnees">Écrivez à <strong>[TON EMAIL]</strong> — ou sur Instagram, <strong>@sablio.fr</strong></p>
@@ -295,8 +290,8 @@
   <span><a href="#haut">Haut de page</a></span>
 </footer>
 
-<script src="assets/assistant.js"></script>
-<script src="assets/assistant-sablio.js"></script>
+<script src="assets/assistant.js?v=4"></script>
+<script src="assets/assistant-sablio.js?v=4"></script>
 
 </body>
 </html>

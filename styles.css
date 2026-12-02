@@ -109,74 +109,21 @@ img { max-width: 100%; }
 
 /* Le retournement a son propre rythme : le sable tombe à vitesse constante,
    le verre bascule avec une accélération, comme une vraie pièce qu'on retourne. */
-.marque-signe svg,
-.sablier-anime svg {
-  animation: retourner 8s cubic-bezier(.7, 0, .25, 1) infinite;
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-.grain-haut { animation: vider 8s linear infinite; }
-.grain-bas { animation: remplir 8s linear infinite; }
-.sable-haut { animation: teinte-surface 4s infinite; }
-.sable-coeur { animation: teinte-coeur 5s infinite; }
-.sable-fond { animation: teinte-fond 6s infinite; }
-.filet { animation: couler 8s infinite; }
-.grain { animation: tomber 1.6s linear infinite; }
-.g1 { animation-delay: 0s; }
-.g2 { animation-delay: .55s; }
-.g3 { animation-delay: 1.1s; }
-
-@keyframes retourner {
-  0%, 84% { transform: rotate(0deg); }
-  100% { transform: rotate(180deg); }
-}
-@keyframes vider {
-  0% { transform: translateY(0); }
-  84%, 100% { transform: translateY(45px); }
-}
-@keyframes remplir {
-  0% { transform: translateY(45px); }
-  84%, 100% { transform: translateY(0); }
-}
-@keyframes teinte-surface {
-  0%, 100% { stop-color: #F2D590; }
-  33% { stop-color: #E8C26A; }
-  66% { stop-color: #D4A847; }
-}
-@keyframes teinte-coeur {
-  0%, 100% { stop-color: #D09B33; }
-  40% { stop-color: #C08A2E; }
-  70% { stop-color: #A06E22; }
-}
-@keyframes teinte-fond {
-  0%, 100% { stop-color: #7A4F18; }
-  45% { stop-color: #5C3A11; }
-  75% { stop-color: #8C5E22; }
-}
-@keyframes couler {
-  0%, 2% { opacity: 0; }
-  6%, 80% { opacity: 1; }
-  85%, 100% { opacity: 0; }
-}
-@keyframes tomber {
-  0% { transform: translateY(-4px); opacity: 0; }
-  20% { opacity: .9; }
-  85% { opacity: .9; }
-  100% { transform: translateY(42px); opacity: 0; }
-}
+/* Le sablier ne bouge plus. Une chute en boucle oblige soit à retourner le
+   verre, soit à remettre le sable en haut d'un coup — dans les deux cas on
+   voit la ficelle, et ça fait gadget. Il est donc figé en pleine chute : le
+   sable à mi-course, un filet au goulot. Le mouvement ne reste que là où il
+   dit quelque chose — le sable qui monte dans les boutons, la nappe de fond
+   qui ondule, l'accordéon qui se déplie. */
+.grain-haut { transform: translateY(26px); }
+.grain-bas { transform: translateY(19px); }
+.grain { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marque-signe svg, .sablier-anime svg,
-  .grain-haut, .grain-bas,
-  .sable-haut, .sable-coeur, .sable-fond,
-  .filet, .grain, .lueur-chaude { animation: none; }
+  .lueur-chaude { animation: none; opacity: .3; }
   .question[open] .reponse { animation: none; }
   .bouton { transition: color 200ms ease; }
-  .lueur-chaude { opacity: .3; }
-  .grain-haut { transform: translateY(23px); }
-  .grain-bas { transform: translateY(21px); }
-  .grain { opacity: 0; }
 }
 
 /* ---------- Bandeau ---------- */
@@ -276,7 +223,7 @@ img { max-width: 100%; }
     rgba(192, 138, 46, 0) 100%);
   background-size: 240% 100%;
   opacity: 0;
-  animation: vague 5s ease-in-out infinite, respire 5s ease-in-out infinite;
+  animation: vague 8s ease-in-out infinite, respire 8s ease-in-out infinite;
 
   /* Plus large que l'écran, pour que les extrémités transparentes du dégradé
      restent toujours hors champ pendant qu'il glisse. Le fondu du masque
@@ -497,7 +444,10 @@ h1 em, h2 em {
   .etapes { grid-template-columns: 1fr; }
   .hero-contenu, .final-contenu { text-align: left; align-items: flex-start; }
   .bouton-large { width: 100%; }
-  .navigation { gap: 18px; }
+  /* Sur téléphone, le bandeau se réduit au logo et à l'action : deux liens
+     de rubrique coincés à côté d'un bouton faisaient un menu bancal, pour
+     des sections qu'on atteint de toute façon en faisant défiler. */
+  .lien-nav { display: none; }
   .bouton-contour { padding: 10px 18px; font-size: 15px; min-height: 40px; }
   .bulle { max-width: 92%; }
 }
