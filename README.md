@@ -10,6 +10,7 @@ Un site statique, sans dépendance ni outil de build : deux fichiers suffisent.
 |---|---|
 | `index.html` | La page entière, structure et contenu |
 | `styles.css` | Toute la mise en forme, y compris le sablier animé |
+| `assets/sable.js` | La tempête de sable : canvas, grains, rafale |
 | `assets/motion.js` | Le menu plein écran et les apparitions au défilement |
 | `assets/assistant.js` | Le moteur du widget, repris tel quel de Mon Site Studio |
 | `assets/assistant-sablio.js` | Tout ce que l'agent dit et sait, et son parcours |
@@ -59,11 +60,35 @@ Il y en a deux, et chacun fait ce que l'autre ne sait pas faire.
 1. **Le dessin est le logo**, en haut à gauche du bandeau, et c'est aussi lui qui ouvre la page en grand dans le hero. Le sable descend d'une chambre à l'autre sur huit secondes, les trois étages de teinte dérivent sur 4, 5 et 6 secondes — trois durées qui ne se resynchronisent jamais — puis le verre bascule avec sa propre courbe d'accélération et ça recommence. Le favicon, `img/marque.svg`, est le même dessin figé : vectoriel, donc net à toutes les tailles.
 2. **La photo sert de vitrine**, pas de logo : `img/sablier.jpg` part en `og:image` quand on colle le lien, et `img/marque-180.png` sert d'icône iOS, la seule taille où un recadrage photo tienne encore.
 
-### Le sable qui tombe
+### La tempête de sable (`assets/sable.js`)
 
-Les niveaux de sable **ne bougent pas** ; ce sont six grains qui tombent, décalés de 240 ms, chacun sur un cycle de 1,45 s. C'est ce qui règle le défaut des versions précédentes : animer le niveau oblige à le remettre en place à chaque tour, et ce retour en arrière se voit — d'où l'impression de gadget. Un flux de grains, lui, est continu et ne recommence jamais visiblement.
+Le CSS ne sait pas faire du sable. Après trois tentatives — niveau qui monte, verre qui se retourne, grains en SVG — la conclusion est nette : il faut des centaines d'objets indépendants, donc un canvas.
 
-Les grains sont masqués dans le signe du bandeau, trop petit : ils y deviendraient des points sales.
+`.tempete` est un canvas **fixe derrière toute la page**, donc le sable accompagne la lecture d'un bout à l'autre du site. Jusqu'à 1 300 grains, chacun avec sa taille, sa masse, sa teinte et son opacité. Les gros tombent plus vite et le vent les emporte moins : c'est ce décalage qui donne la profondeur.
+
+Une **rafale** traverse l'écran de gauche à droite toutes les 13 secondes. Les grains qu'elle croise deviennent plus visibles et filent plus vite ; ailleurs ils ne font que flotter.
+
+Le canvas publie deux variables que la feuille de style consomme :
+
+| Variable | Ce qu'elle porte | Qui la suit |
+|---|---|---|
+| `--vent` | la position de la rafale, de 0 à 100 | `.halo-vent`, par `transform` |
+| `--sable-vif` | la teinte du moment | le mot fort des titres (`h1 em`) |
+
+C'est par là que **le mot « dormez » suit la tempête** : sa couleur est celle que le canvas vient de publier. Un aplat, pas un dégradé — voir le piège du mode sombre forcé plus bas.
+
+Quatre choix de performance, à ne pas défaire :
+
+- Les grains sont des `fillRect`, pas des arcs. À deux pixels l'œil ne voit pas la différence, et un tracé d'arc coûte bien plus cher.
+- Ils sont rangés par **seaux de teinte × opacité** (6 × 8). Dessinés un par un, c'étaient deux changements d'état par grain, soit 2 600 par image.
+- La nappe chaude est en CSS (`.halo-vent`), déplacée par `transform`. Un dégradé radial plein écran redessiné à chaque image coûtait très cher pour un résultat identique.
+- `devicePixelRatio` plafonné à 1,5, et rien ne tourne quand l'onglet est en arrière-plan.
+
+Les tons foncés reviennent deux fois dans la palette : sur un papier clair, le doré pâle disparaît.
+
+### Le sablier
+
+Il ne vit plus que dans le bandeau, **en haut à gauche**, et il y est figé. À 23 px, un grain qui tombe n'est qu'un point sale ; le mouvement du sable, c'est la tempête qui le porte.
 
 ### Le menu
 
@@ -94,6 +119,7 @@ Tout le mouvement est en CSS, dans `styles.css` (`@keyframes retourner`, `vider`
 - **La feuille de style en cache.** GitHub Pages sert `styles.css` avec `max-age=600` : après une mise en ligne, le navigateur prend le nouveau HTML mais garde l'ancienne CSS pendant dix minutes. Résultat vu en vrai : la police d'avant, l'accordéon affiché avec les triangles bruts du navigateur, le menu sans hiérarchie — et trois reproches sur un travail qui était déjà corrigé. D'où le `?v=4` sur `styles.css` et les deux scripts. **À incrémenter à chaque modification.**
 
 - **Le mode sombre forcé.** Chrome sur Android assombrit d'office les pages qui ne déclarent rien : le papier devenait noir et le titre en dégradé virait au rouge illisible. Corrigé par `color-scheme: light` sur `:root` et `<meta name="color-scheme" content="light">`. Ne pas les retirer.
+- **Un élément positionné remis dans le flux.** La règle d'empilement `body > .menu-mobile { position: relative }` l'emportait sur `.menu-mobile { position: fixed }` : le panneau reprenait sa place dans le flux et enfonçait le hero de 584 px sur téléphone. N'ajouter à cette règle que des blocs du flux — `header`, `main`, `footer`.
 - **La lueur tranchée.** Un `overflow: hidden` sur `.hero` coupait la nappe au ras du bandeau et laissait une ligne horizontale en travers de l'écran. Elle doit pouvoir remonter derrière le bandeau ; c'est `overflow-x` sur `body` qui retient le débordement latéral.
 
 L'animation s'arrête d'elle-même si le visiteur a demandé moins de mouvement dans son système (`prefers-reduced-motion`).

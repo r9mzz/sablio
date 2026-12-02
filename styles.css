@@ -35,6 +35,43 @@
 
 * { box-sizing: border-box; }
 
+/* La tempête : un canvas fixe derrière toute la page, donc le sable
+   accompagne la lecture d'un bout à l'autre du site. */
+.tempete {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+/* La chaleur qui accompagne la rafale. Elle est ici et non dans le canvas :
+   un dégradé radial plein écran redessiné à chaque image faisait tomber la
+   page à 32 images par seconde, alors qu'un `transform` ne coûte rien. */
+.halo-vent {
+  position: fixed;
+  top: -12vh;
+  left: 0;
+  width: 76vw;
+  height: 96vh;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateX(calc(var(--vent, 50) * 1vw - 38vw));
+  background: radial-gradient(ellipse at center,
+    rgba(232, 194, 106, 0.40) 0%,
+    rgba(192, 138, 46, 0.13) 44%,
+    rgba(236, 230, 218, 0) 72%);
+}
+
+/* Seulement les blocs du flux. Ne jamais ajouter ici un élément déjà
+   positionné : `body > .menu-mobile` l'emportait sur `.menu-mobile` et le
+   repassait de `fixed` à `relative`, ce qui lui rendait sa place dans le flux
+   et enfonçait le hero de 584 px. */
+body > header,
+body > main,
+body > footer { position: relative; z-index: 1; }
+
 /* `clip` plutôt que `hidden` : cela retient la vague, qui est plus large que
    l'écran, sans créer de conteneur de défilement. */
 html { scroll-behavior: smooth; overflow-x: clip; }
@@ -70,7 +107,7 @@ img { max-width: 100%; }
   background: var(--encre);
   color: var(--papier);
   padding: 12px 18px;
-  z-index: 50;
+  z-index: 100;
 }
 .skip:focus { left: 12px; top: 12px; }
 
@@ -98,55 +135,18 @@ img { max-width: 100%; }
 
 .marque-mot { font-weight: 600; font-size: 21px; letter-spacing: -0.035em; }
 
-/* Le sablier dessiné ouvre la page : c'est lui qui coule et qui se retourne.
-   La photo, elle, sert de logo dans le bandeau et de favicon. */
-.sablier-anime { display: block; width: clamp(92px, 12vw, 146px); margin-bottom: clamp(6px, 1.4vw, 14px); }
-.sablier-anime svg { display: block; width: 100%; height: auto; overflow: visible; }
-.sablier-anime .verre { stroke-width: 3.4; }
-.sablier-anime .filet { stroke-width: 2.2; }
-
-.grain { fill: #B07E22; opacity: 0; }
-
-/* Le retournement a son propre rythme : le sable tombe à vitesse constante,
-   le verre bascule avec une accélération, comme une vraie pièce qu'on retourne. */
-/* Le sable tombe, mais les niveaux ne bougent pas. C'est ce qui règle le
-   problème de la version précédente : animer le niveau oblige à le remettre
-   en place à chaque tour, et ce retour en arrière se voit. Ici, ce sont les
-   grains qui tombent — six, décalés dans le temps, chacun sur un cycle court.
-   Le flux est continu et ne recommence jamais visiblement. */
+/* Le sablier ne vit plus que dans le bandeau, en haut à gauche, et il y est
+   figé : à 23 px, un grain qui tombe n'est qu'un point sale. Le mouvement du
+   sable, c'est la tempête du canvas qui le porte, sur toute la page. */
 .grain-haut { transform: translateY(26px); }
 .grain-bas { transform: translateY(19px); }
 
-.grain {
-  fill: var(--or);
-  opacity: 0;
-  animation: tomber 1.45s cubic-bezier(.42, 0, .78, .32) infinite;
-}
-.g1 { animation-delay: 0s; }
-.g2 { animation-delay: .24s; }
-.g3 { animation-delay: .48s; }
-.g4 { animation-delay: .72s; }
-.g5 { animation-delay: .96s; }
-.g6 { animation-delay: 1.2s; }
-
-/* Le signe du bandeau est trop petit pour montrer des grains : ils y
-   deviendraient des points sales. */
-.marque-signe .grain { display: none; }
-
-@keyframes tomber {
-  0% { transform: translateY(0); opacity: 0; }
-  10% { opacity: .95; }
-  78% { opacity: .95; }
-  100% { transform: translateY(40px); opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .lueur-chaude { animation: none; opacity: .3; }
   .question[open] .reponse { animation: none; }
   .bouton { transition: color 200ms ease; }
-  .grain, .pastille::after { animation: none; }
-  .grain { opacity: .9; }
+  .pastille::after { animation: none; }
+  h1 em, h2 em { transition: none; }
   .anime .section > .oeil,
   .anime .section > h2,
   .anime .section > .mention,
@@ -345,41 +345,9 @@ img { max-width: 100%; }
 
 /* La seconde nappe, plus profonde, respire au même rythme que le cœur du
    sable : le fond de la page change de nuance en même temps que le sablier. */
-/* La vague : une nappe large qui glisse latéralement pendant qu'elle
-   respire. Son cycle de 5 s est exactement celui de `teinte-coeur`, donc la
-   couleur du fond ondule au même rythme que celle du sable dans le verre. */
-.lueur-chaude {
-  background: linear-gradient(100deg,
-    rgba(192, 138, 46, 0) 0%,
-    rgba(232, 194, 106, 0.34) 14%,
-    rgba(192, 138, 46, 0.42) 30%,
-    rgba(122, 79, 24, 0.26) 44%,
-    rgba(192, 138, 46, 0.42) 58%,
-    rgba(232, 194, 106, 0.36) 74%,
-    rgba(192, 138, 46, 0) 100%);
-  background-size: 240% 100%;
-  opacity: 0;
-  animation: vague 8s ease-in-out infinite, respire 8s ease-in-out infinite;
-
-  /* Plus large que l'écran, pour que les extrémités transparentes du dégradé
-     restent toujours hors champ pendant qu'il glisse. Le fondu du masque
-     ferme le haut et le bas. */
-  width: 190vw;
-  aspect-ratio: auto;
-  height: clamp(320px, 52vw, 620px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 68%, transparent 100%);
-}
-
-@keyframes vague {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-@keyframes respire {
-  0%, 100% { opacity: .12; }
-  40% { opacity: .72; }
-  70% { opacity: .34; }
-}
+/* La nappe mouvante n'est plus en CSS : c'est le canvas qui la porte, avec
+   les grains. Il ne reste ici que la lueur fixe, qui donne la chaleur de
+   fond quand le canvas ne tourne pas. */
 
 /* ---------- Hero ---------- */
 
@@ -387,26 +355,41 @@ img { max-width: 100%; }
    bandeau, sinon elle est tranchée net et laisse une ligne horizontale.
    Le débordement latéral est retenu par overflow-x sur body. */
 .hero { position: relative; padding: clamp(28px, 4vw, 52px) var(--marge) clamp(48px, 7vw, 76px); }
+/* Aligné à gauche, sur toute la colonne : centré, le hero donnait une page
+   de téléphone agrandie au milieu d'un grand écran. */
 .hero-contenu {
   position: relative;
   z-index: 1;
-  max-width: 940px;
+  max-width: var(--colonne);
   margin: 0 auto;
-  text-align: center;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: clamp(18px, 2.2vw, 26px);
+  align-items: flex-start;
+  gap: clamp(18px, 2.2vw, 28px);
 }
-.hero h1 { font-size: clamp(46px, 7.8vw, 92px); }
+.hero h1 { font-size: clamp(46px, 8.4vw, 108px); max-width: 13ch; }
+.hero .chapo { max-width: 46ch; }
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 32px);
+  flex-wrap: wrap;
+}
 
 /* L'accent est typographique, pas coloré : l'italique du serif suffit.
    Un dégradé appliqué au texte (`background-clip: text`) partait en rouge
    sombre illisible dès qu'un navigateur forçait son mode sombre — un
    aplat de couleur, lui, reste lisible quoi qu'il arrive. */
+/* Le mot fort suit la rafale : sa teinte est publiée par le canvas, qui la
+   fait dériver au même rythme que les grains. L'aplat de repli garde le mot
+   lisible si le canvas ne tourne pas. */
 h1 em, h2 em {
   font-style: normal;
   color: #8A5C1C;
+  color: var(--sable-vif, #8A5C1C);
+  transition: color 600ms linear;
 }
 
 .chapo { font-size: clamp(18px, 1.6vw, 20px); color: var(--doux); max-width: 580px; }
