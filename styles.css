@@ -29,7 +29,9 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* `clip` plutôt que `hidden` : cela retient la vague, qui est plus large que
+   l'écran, sans créer de conteneur de défilement. */
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -63,15 +65,10 @@ img { max-width: 100%; }
 /* ---------- Le signe : un sablier qui coule, puis se retourne ---------- */
 
 .marque { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-/* Le logo, en haut à gauche : la photo du sablier, recadrée serré. */
-.marque-signe {
-  display: block;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
+/* Le logo, en haut à gauche : le sablier dessiné, et pas la photo —
+   un recadrage photographique devient illisible à cette taille. */
+.marque-signe { display: block; width: 23px; height: 28px; flex-shrink: 0; }
+.marque-signe svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 .verre { fill: none; stroke: var(--encre); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .monture { fill: var(--encre); stroke: none; }
@@ -230,19 +227,40 @@ img { max-width: 100%; }
 
 /* La seconde nappe, plus profonde, respire au même rythme que le cœur du
    sable : le fond de la page change de nuance en même temps que le sablier. */
+/* La vague : une nappe large qui glisse latéralement pendant qu'elle
+   respire. Son cycle de 11 s est exactement celui de `teinte-coeur`, donc la
+   couleur du fond ondule au même rythme que celle du sable dans le verre. */
 .lueur-chaude {
-  background: radial-gradient(ellipse at center,
-    rgba(148, 109, 56, 0.40) 0%,
-    rgba(80, 58, 40, 0.15) 44%,
-    rgba(236, 230, 218, 0) 72%);
+  background: linear-gradient(100deg,
+    rgba(148, 109, 56, 0) 0%,
+    rgba(175, 152, 116, 0.30) 14%,
+    rgba(148, 109, 56, 0.40) 30%,
+    rgba(80, 58, 40, 0.24) 44%,
+    rgba(148, 109, 56, 0.40) 58%,
+    rgba(175, 152, 116, 0.32) 74%,
+    rgba(148, 109, 56, 0) 100%);
+  background-size: 240% 100%;
   opacity: 0;
-  animation: respire 11s ease-in-out infinite;
+  animation: vague 11s ease-in-out infinite, respire 11s ease-in-out infinite;
+
+  /* Plus large que l'écran, pour que les extrémités transparentes du dégradé
+     restent toujours hors champ pendant qu'il glisse. Le fondu du masque
+     ferme le haut et le bas. */
+  width: 190vw;
+  aspect-ratio: auto;
+  height: clamp(320px, 52vw, 620px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 68%, transparent 100%);
 }
 
+@keyframes vague {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 @keyframes respire {
-  0%, 100% { opacity: 0; }
-  40% { opacity: .62; }
-  70% { opacity: .22; }
+  0%, 100% { opacity: .12; }
+  40% { opacity: .72; }
+  70% { opacity: .34; }
 }
 
 /* ---------- Hero ---------- */

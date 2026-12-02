@@ -15,8 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
-<link rel="icon" type="image/png" sizes="32x32" href="img/marque-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="img/marque-64.png">
+<!-- Favicon vectoriel : net à toutes les tailles, contrairement à un
+     recadrage de la photo, qui devient illisible sous 48 px. -->
+<link rel="icon" type="image/svg+xml" href="img/marque.svg">
 <link rel="apple-touch-icon" href="img/marque-180.png">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,7 +27,30 @@
 
 <header class="bandeau">
   <a class="marque" href="#haut" aria-label="Sablio, accueil">
-    <img class="marque-signe" src="img/marque-64.png" alt="" width="64" height="64">
+    <span class="marque-signe" aria-hidden="true">
+      <svg viewBox="0 0 100 120" focusable="false">
+        <defs>
+          <linearGradient id="sable" x1="0" y1="1" x2="0" y2="0">
+            <stop class="sable-fond" offset="0%"></stop>
+            <stop class="sable-coeur" offset="52%"></stop>
+            <stop class="sable-haut" offset="100%"></stop>
+          </linearGradient>
+          <clipPath id="chambre-haute"><path d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15 Z"></path></clipPath>
+          <clipPath id="chambre-basse"><path d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105 Z"></path></clipPath>
+        </defs>
+        <g clip-path="url(#chambre-haute)">
+          <rect class="grain-haut" x="20" y="15" width="60" height="45" fill="url(#sable)"></rect>
+        </g>
+        <g clip-path="url(#chambre-basse)">
+          <rect class="grain-bas" x="20" y="60" width="60" height="45" fill="url(#sable)"></rect>
+        </g>
+        <line class="filet" x1="50" y1="57" x2="50" y2="67"></line>
+        <path class="verre" d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15"></path>
+        <path class="verre" d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105"></path>
+        <rect class="monture" x="17" y="7" width="66" height="8" rx="4"></rect>
+        <rect class="monture" x="17" y="105" width="66" height="8" rx="4"></rect>
+      </svg>
+    </span>
     <span class="marque-mot">Sablio</span>
   </a>
 
