@@ -622,6 +622,115 @@ h1 em, h2 em {
 .vignette-large { grid-column: span 2; }
 .vignette-large .vignette-image { aspect-ratio: 16 / 9; }
 .vignette-image { aspect-ratio: 4 / 3; background: var(--creme); border-radius: 20px; }
+/* ---------- Les trois démonstrations ----------
+   Ce ne sont pas des images mais de vraies pages miniatures : elles restent
+   nettes à toutes les tailles et se modifient en une ligne. Tout est dimensionné
+   en `cqw`, l'unité du conteneur, donc la petite vignette est exactement la
+   grande en réduction — comme une capture d'écran, sans en être une.
+   Chaque démonstration a ses propres couleurs : ce sont des commerces
+   différents, pas des déclinaisons de Sablio. */
+
+/* `.ecran` et non `.demo` : `.demo` est déjà le bloc de la conversation plus
+   haut dans la page, et la réutiliser cassait sa mise en page. */
+.ecran {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.demo-barre {
+  flex-shrink: 0;
+  height: 4.4cqw;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding-left: 2.4cqw;
+  background: rgba(0, 0, 0, .05);
+}
+.demo-barre span { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: rgba(0, 0, 0, .18); }
+.demo-barre-sombre { background: rgba(255, 255, 255, .08); }
+.demo-barre-sombre span { background: rgba(255, 255, 255, .28); }
+
+.demo-page { position: relative; flex-grow: 1; padding: 3.4cqw 4cqw; display: flex; flex-direction: column; }
+.demo-entete { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+.demo-logo { font-size: 2.9cqw; font-weight: 700; letter-spacing: -0.03em; }
+.demo-liens { display: flex; gap: 1.6cqw; }
+.demo-liens i { display: block; width: 5cqw; height: 0.9cqw; border-radius: 1cqw; background: currentColor; opacity: .3; }
+.demo-cta { font-size: 2.2cqw; font-weight: 600; padding: 1.2cqw 2.4cqw; border-radius: 4cqw; }
+
+/* Tout est en `cqw`, donc la hauteur du contenu est un pourcentage fixe de la
+   largeur : elle doit tenir sous le 56,25 % du cadre 16/9, sinon le bas de la
+   page (dont la bulle de l'agent) est rogné. Le budget est compté ici. */
+.demo-hero { padding: 3cqw 0 2cqw; }
+.demo-titre { margin: 0; font-size: 6.4cqw; font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; }
+.demo-texte { margin: 1.5cqw 0 0; font-size: 2.3cqw; opacity: .62; }
+.demo-bouton { display: inline-block; margin-top: 2.2cqw; font-size: 2.2cqw; font-weight: 600; padding: 1.4cqw 2.8cqw; border-radius: 4cqw; }
+
+.demo-grille { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqw; }
+.demo-grille i { display: block; aspect-ratio: 3.2; border-radius: 1.6cqw; background: currentColor; opacity: .12; }
+
+.demo-bulle {
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 3.4cqw;
+  max-width: 42cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  font-size: 2.2cqw;
+  line-height: 1.35;
+  padding: 2cqw 2.6cqw;
+  border-radius: 3cqw 3cqw 0.8cqw 3cqw;
+  background: #FFFFFF;
+  color: #141210;
+  box-shadow: 0 1.4cqw 3.4cqw rgba(0, 0, 0, .18);
+}
+.demo-point { flex-shrink: 0; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: var(--or); }
+
+/* Pâtisserie : crème et vert profond. */
+.demo-site { background: #FBF8F2; color: #1C2A22; }
+.demo-site .demo-cta { background: #1F5137; color: #FBF8F2; }
+.demo-site .demo-bouton { background: #1F5137; color: #FBF8F2; }
+
+/* Garage : presque noir et rouge. L'encart montre ce que Sablio ajoute. */
+.demo-greffe { background: #15151A; color: #F2F0EC; }
+.demo-greffe .demo-titre { font-size: 6cqw; }
+.demo-cta-rouge { background: #E03131; color: #FFFFFF; }
+.demo-bouton-rouge { background: #E03131; color: #FFFFFF; }
+.demo-greffon { position: absolute; right: 3.4cqw; bottom: 3.4cqw; display: flex; flex-direction: column; align-items: flex-end; gap: 1.4cqw; }
+.demo-etiquette {
+  font-size: 1.9cqw;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1cqw 2cqw;
+  border-radius: 3cqw;
+  background: var(--or-clair);
+  color: #3A2A08;
+}
+.demo-bulle-claire { position: static; box-shadow: 0 1.4cqw 3.4cqw rgba(0, 0, 0, .45); }
+
+/* Le suivi : les couleurs de Sablio, puisque c'est son outil. */
+.demo-suivi { background: #F7F3EA; color: #141210; }
+.demo-chiffres { display: flex; gap: 2.4cqw; padding: 3.4cqw 0 2.8cqw; }
+.demo-chiffres div { flex: 1; }
+.demo-chiffres b { display: block; font-size: 6.4cqw; font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.demo-chiffres em { display: block; font-style: normal; font-size: 2cqw; opacity: .58; margin-top: 0.8cqw; }
+.demo-liste { display: flex; flex-direction: column; gap: 1.4cqw; }
+.demo-liste li {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  font-size: 2.2cqw;
+  padding: 1.8cqw 2.2cqw;
+  border-radius: 2cqw;
+  background: #FFFFFF;
+}
+.demo-liste span { flex-shrink: 0; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: var(--or); }
+.demo-liste i { font-style: normal; flex-grow: 1; }
+.demo-liste b { font-weight: 600; font-size: 1.9cqw; color: var(--accent); }
+
 .vignette figcaption { display: flex; flex-direction: column; gap: 5px; }
 .vignette figcaption strong { font-size: clamp(19px, 1.6vw, 23px); font-weight: 700; letter-spacing: -0.025em; }
 .vignette figcaption span { font-size: 17px; color: var(--doux); }

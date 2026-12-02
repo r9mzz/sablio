@@ -24,7 +24,7 @@
      dix minutes et on se retrouve avec le nouveau HTML sur l'ancienne CSS :
      police d'avant, accordéon non stylé, menu sans hiérarchie.
      À incrémenter à chaque modification de styles.css. -->
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=15">
 <!-- Posé avant le premier rendu : la mise en scène est conditionnée à cette
      classe, donc les blocs qui montent à l'écran partent déjà masqués plutôt
      que d'apparaître puis disparaître. Sans JavaScript, rien n'est masqué. -->
@@ -161,20 +161,79 @@
     <p class="oeil">02 — Travaux</p>
     <h2>Des sites faits pour vendre, pas pour décorer.</h2>
     <div class="galerie">
+
       <figure class="vignette vignette-large">
-        <div class="vignette-image" role="img" aria-label="Maquette à venir"></div>
-        <figcaption><strong>[MAQUETTE 1]</strong><span>Pâtisserie — commandes</span></figcaption>
+        <div class="vignette-image ecran demo-site" role="img" aria-label="Démonstration : page d'accueil d'une pâtisserie avec l'agent en bas à droite">
+          <div class="demo-barre"><span></span><span></span><span></span></div>
+          <div class="demo-page">
+            <div class="demo-entete">
+              <span class="demo-logo">Maison Lenoir</span>
+              <span class="demo-liens"><i></i><i></i><i></i></span>
+              <span class="demo-cta">Commander</span>
+            </div>
+            <div class="demo-hero">
+              <p class="demo-titre">Pâtisserie<br>fait maison.</p>
+              <p class="demo-texte">Commandes et événements, toute la semaine.</p>
+              <span class="demo-bouton">Voir la carte</span>
+            </div>
+            <div class="demo-grille"><i></i><i></i><i></i><i></i></div>
+            <div class="demo-bulle">
+              <span class="demo-point"></span>
+              Bonjour ! Une commande pour combien de personnes ?
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>Site agentique</strong><span>Démonstration — le site et l'agent, d'un seul tenant</span></figcaption>
       </figure>
+
       <figure class="vignette">
-        <div class="vignette-image" role="img" aria-label="Maquette à venir"></div>
-        <figcaption><strong>[MAQUETTE 2]</strong><span>Restauration — réservations</span></figcaption>
+        <div class="vignette-image ecran demo-greffe" role="img" aria-label="Démonstration : agent ajouté sur le site existant d'un garage">
+          <div class="demo-barre demo-barre-sombre"><span></span><span></span><span></span></div>
+          <div class="demo-page">
+            <div class="demo-entete">
+              <span class="demo-logo">Garage Vallin</span>
+              <span class="demo-cta demo-cta-rouge">Devis</span>
+            </div>
+            <div class="demo-hero">
+              <p class="demo-titre">Votre véhicule,<br>entre de bonnes mains.</p>
+              <span class="demo-bouton demo-bouton-rouge">Prendre rendez-vous</span>
+            </div>
+            <div class="demo-greffon">
+              <span class="demo-etiquette">Ajouté par Sablio</span>
+              <div class="demo-bulle demo-bulle-claire">
+                <span class="demo-point"></span>
+                Révision ou carrosserie ?
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>L'agent seul</strong><span>Démonstration — greffé sur un site existant</span></figcaption>
       </figure>
+
       <figure class="vignette">
-        <div class="vignette-image" role="img" aria-label="Maquette à venir"></div>
-        <figcaption><strong>[MAQUETTE 3]</strong><span>Artisan — devis</span></figcaption>
+        <div class="vignette-image ecran demo-suivi" role="img" aria-label="Démonstration : tableau de suivi des conversations et des rendez-vous">
+          <div class="demo-barre"><span></span><span></span><span></span></div>
+          <div class="demo-page">
+            <div class="demo-entete">
+              <span class="demo-logo">Suivi — novembre</span>
+            </div>
+            <div class="demo-chiffres">
+              <div><b>34</b><em>demandes</em></div>
+              <div><b>19</b><em>rendez-vous</em></div>
+              <div><b>6 h</b><em>rendues</em></div>
+            </div>
+            <ul class="demo-liste">
+              <li><span></span><i>Camille — samedi 14</i><b>Confirmé</b></li>
+              <li><span></span><i>Hugo — devis carrosserie</i><b>Transmis</b></li>
+              <li><span></span><i>Sarah — 30 personnes</i><b>Confirmé</b></li>
+            </ul>
+          </div>
+        </div>
+        <figcaption><strong>Le suivi</strong><span>Démonstration — ce qui est passé par l'agent</span></figcaption>
       </figure>
+
     </div>
-    <p class="mention">[À REMPLACER PAR LES VRAIES CAPTURES]</p>
+    <p class="mention">Ces trois écrans sont des démonstrations, pas des sites de clients. Les premières réalisations les remplaceront.</p>
   </section>
 
   <section class="section" id="methode">
@@ -283,10 +342,10 @@
   <span><a href="#haut">Haut de page</a></span>
 </footer>
 
-<script src="assets/sable.js?v=13"></script>
-<script src="assets/motion.js?v=13"></script>
-<script src="assets/assistant.js?v=13"></script>
-<script src="assets/assistant-sablio.js?v=13"></script>
+<script src="assets/sable.js?v=15"></script>
+<script src="assets/motion.js?v=15"></script>
+<script src="assets/assistant.js?v=15"></script>
+<script src="assets/assistant-sablio.js?v=15"></script>
 
 </body>
 </html>
