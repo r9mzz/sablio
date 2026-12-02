@@ -66,7 +66,13 @@ Le CSS ne sait pas faire du sable. Après trois tentatives — niveau qui monte,
 
 `.tempete` est un canvas **fixe derrière toute la page**, donc le sable accompagne la lecture d'un bout à l'autre du site. Jusqu'à 1 300 grains, chacun avec sa taille, sa masse, sa teinte et son opacité. Les gros tombent plus vite et le vent les emporte moins : c'est ce décalage qui donne la profondeur.
 
-Une **rafale** traverse l'écran de gauche à droite toutes les 13 secondes. Les grains qu'elle croise deviennent plus visibles et filent plus vite ; ailleurs ils ne font que flotter.
+### Les dunes
+
+Trois dunes de lumière traversent lentement, décalées dans le cycle pour qu'il y en ait toujours une en vue. Chacune **naît et meurt à zéro d'intensité** (enveloppe en sinus) : c'est ce qui supprime le saut qu'on voyait avant, quand la rafale arrivait à droite et resurgissait d'un coup à gauche. Elles sont bien plus larges que hautes — une dune, pas un éclair — et le cycle est passé de 7,6 à 30 secondes.
+
+Elles sont en CSS, déplacées par `transform` depuis `--n1x`, `--n2x`, `--n3x` : le compositeur travaille, pas le processeur. Les grains sont plus denses et plus vifs sous la dune la plus proche.
+
+**Il n'y a plus aucune lueur fixe.** Il en restait une, ancrée en haut du hero, qui ne bougeait pas pendant que les dunes passaient dessous.
 
 Le canvas publie deux variables que la feuille de style consomme :
 
@@ -113,13 +119,13 @@ Le sable ne reste pas en fond, il se retrouve dans les gestes :
 - **Les boutons se remplissent par le bas.** Le haut du dégradé s'efface, donc la crête n'est pas une ligne nette qui remonte mais un tas qui s'amoncelle, et la courbe part vite puis se pose.
 - **Les cartes de prestation prennent le sable au survol** : un voile doré monte, le filet passe à l'or, le titre se réchauffe.
 - **Le mot fort des titres dérive** du brun profond à l'or clair, au rythme publié par le canvas.
-- **La souris écarte le sable** : les grains proches du curseur sont repoussés, la poussée décroît avec le carré de la distance — bord doux, centre franc — puis ils reviennent d'eux-mêmes.
+- **La souris creuse le sable** : chaque grain garde en mémoire son écart (`ex`, `ey`), qui se résorbe à 6 % par image. Le creux reste donc ouvert un instant après le passage, au lieu de se refermer d'un coup. Le curseur repousse aussi les dunes, plus mollement, et traîne derrière lui une tache claire qui le suit avec du retard — c'est ce retard qui fait la traîne.
 - **Les étapes de la méthode** portent un grand chiffre de sable, et leur filet se remplit d'or au survol.
 
 ### La mise en page
 
 - Le bandeau est **pleine largeur**, pas dans la colonne : sur un grand écran le logo se retrouvait à 360 px du bord.
-- Le hero se pose **en bas à gauche** (`min-height` + `align-items: flex-end`) : le haut de l'écran reste à la tempête. Il prend la **même gouttière que le bandeau**, pas la colonne centrée de 1280 px — sinon le titre repart vers le milieu dès que l'écran dépasse cette largeur, et le texte paraît centré.
+- Le hero est bâti sur un **quadrillage de trois sur trois**. Le bloc de texte occupe les deux premières colonnes de la rangée basse et se cale sur l'angle inférieur gauche de cette case. Deux pièges : il prend la gouttière du bandeau et non la colonne centrée de 1280 px (sinon le titre repart vers le milieu sur grand écran) ; et la rangée basse se dimensionne sur son contenu (`1fr 1fr auto`) — avec trois rangées égales, un bloc de 470 px imposait 1 400 px à la grille et le bouton tombait sous l'écran.
 - Dans la conversation, **le client écrit en blanc et l'agent dans le sable**. Les deux teintes d'avant étaient trop proches : on ne voyait plus qui parlait.
 - **Aucun filet entre les sections.** C'est le vide qui les sépare ; les traits gris en travers revenaient à souligner chaque respiration.
 

@@ -45,23 +45,71 @@
   z-index: 0;
   pointer-events: none;
 }
-/* La chaleur qui accompagne la rafale. Elle est ici et non dans le canvas :
-   un dégradé radial plein écran redessiné à chaque image faisait tomber la
-   page à 32 images par seconde, alors qu'un `transform` ne coûte rien. */
-.halo-vent {
+/* Les dunes de lumière. Trois, décalées dans le cycle, pour qu'il y en ait
+   toujours une en vue — et chacune naît et meurt à zéro d'intensité, donc on
+   ne voit jamais le bouclage. Bien plus larges que hautes : une dune, pas un
+   éclair. Elles sont en CSS et déplacées par `transform`, parce qu'un dégradé
+   radial redessiné à chaque image dans le canvas coûtait très cher. */
+.nuage {
   position: fixed;
-  top: -12vh;
+  top: 0;
   left: 0;
-  width: 76vw;
-  height: 96vh;
   z-index: 0;
   pointer-events: none;
-  will-change: transform;
-  transform: translateX(calc(var(--vent, 50) * 1vw - 38vw));
+  will-change: transform, opacity;
+  border-radius: 50%;
+  transform: translate3d(calc(var(--nx, 50vw) - 50%), calc(var(--ny, 30vh) - 50%), 0);
+  opacity: var(--no, 0);
+  transition: opacity 500ms linear;
+}
+.nuage-1 {
+  --nx: var(--n1x, 50vw); --ny: var(--n1y, 22vh); --no: var(--n1o, 0);
+  width: 150vw;
+  height: 62vh;
   background: radial-gradient(ellipse at center,
-    rgba(232, 194, 106, 0.40) 0%,
-    rgba(192, 138, 46, 0.13) 44%,
+    rgba(232, 194, 106, 0.46) 0%,
+    rgba(192, 138, 46, 0.16) 40%,
+    rgba(236, 230, 218, 0) 70%);
+}
+.nuage-2 {
+  --nx: var(--n2x, 50vw); --ny: var(--n2y, 52vh); --no: var(--n2o, 0);
+  width: 118vw;
+  height: 46vh;
+  background: radial-gradient(ellipse at center,
+    rgba(214, 170, 92, 0.34) 0%,
+    rgba(122, 79, 24, 0.10) 44%,
     rgba(236, 230, 218, 0) 72%);
+}
+.nuage-3 {
+  --nx: var(--n3x, 50vw); --ny: var(--n3y, 33vh); --no: var(--n3o, 0);
+  width: 134vw;
+  height: 54vh;
+  background: radial-gradient(ellipse at center,
+    rgba(240, 212, 150, 0.40) 0%,
+    rgba(192, 138, 46, 0.12) 42%,
+    rgba(236, 230, 218, 0) 70%);
+}
+
+/* La traînée : elle suit le curseur avec du retard, et c'est ce retard qui
+   fait la traîne. Elle éclaircit le sable au lieu de le colorer. */
+.trainee {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  transform: translate3d(var(--tx, -9999px), var(--ty, -9999px), 0);
+  opacity: var(--to, 0);
+  transition: opacity 700ms ease;
+  background: radial-gradient(circle at center,
+    rgba(255, 253, 248, 0.72) 0%,
+    rgba(255, 252, 245, 0.28) 38%,
+    rgba(255, 252, 245, 0) 70%);
 }
 
 /* Seulement les blocs du flux. Ne jamais ajouter ici un élément déjà
@@ -147,6 +195,8 @@ img { max-width: 100%; }
   .bouton { transition: color 200ms ease; }
   .pastille::after { animation: none; }
   h1 em, h2 em { transition: none; }
+  .nuage { transition: none; }
+  .trainee { display: none; }
   .anime .section > .oeil,
   .anime .section > h2,
   .anime .section > .mention,
@@ -179,14 +229,14 @@ img { max-width: 100%; }
   z-index: 90;
 }
 
-.navigation { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 26px); flex-wrap: wrap; }
+.navigation { display: flex; align-items: center; gap: clamp(20px, 3vw, 46px); flex-wrap: wrap; }
 
 /* Les liens de navigation ne sont pas des boutons : seul l'appel à l'action
    porte un contour. Sinon tout a le même poids et plus rien ne ressort. */
 .lien-nav {
   color: var(--doux);
   text-decoration: none;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
   padding: 6px 0;
   border-bottom: 1px solid transparent;
@@ -385,43 +435,12 @@ body .msb-dot { width: 11px; height: 11px; }
 .anime .vu { opacity: 1; transform: none; }
 
 .bouton-plein { background-color: var(--encre); color: var(--papier); }
-.bouton-contour { background-color: transparent; color: var(--encre); border: 1px solid var(--encre); font-size: 18px; padding: 15px 28px; }
+.bouton-contour { background-color: transparent; color: var(--encre); border: 1px solid var(--encre); font-size: 19px; padding: 17px 32px; }
 .bouton-large { padding: 19px 38px; font-size: 19px; }
 
-/* ---------- Lueur : la seule couleur de la page ---------- */
-
-.lueur {
-  position: absolute;
-  top: -210px;
-  left: 50%;
-  width: min(1100px, 150vw);
-  aspect-ratio: 3 / 2;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at center,
-    rgba(240, 212, 150, 0.78) 0%,
-    rgba(192, 138, 46, 0.22) 42%,
-    rgba(236, 230, 218, 0) 72%);
-  pointer-events: none;
-  z-index: 0;
-}
-/* Le hero masque ce qui dépasse : sans ce fondu, la lueur serait tranchée
-   net sous le bandeau et laisserait une ligne horizontale. */
-.lueur:not(.lueur-basse) {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 74%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 74%, transparent 100%);
-}
-.lueur-basse {
-  top: auto;
-  bottom: -340px;
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 30%);
-  mask-image: linear-gradient(to top, transparent 0%, #000 30%);
-}
-
-/* La seconde nappe, plus profonde, respire au même rythme que le cœur du
-   sable : le fond de la page change de nuance en même temps que le sablier. */
-/* La nappe mouvante n'est plus en CSS : c'est le canvas qui la porte, avec
-   les grains. Il ne reste ici que la lueur fixe, qui donne la chaleur de
-   fond quand le canvas ne tourne pas. */
+/* Plus aucune lueur fixe : il y en avait une, ancrée en haut du hero, qui ne
+   bougeait jamais pendant que les dunes passaient dessous. Tout ce qui
+   éclaire la page se déplace maintenant. */
 
 /* ---------- Hero ---------- */
 
@@ -436,15 +455,28 @@ body .msb-dot { width: 11px; height: 11px; }
      commencer à l'aplomb du logo. Dans une colonne de 1280 px centrée, il
      repartait vers le milieu dès que l'écran dépassait cette largeur. */
   padding: clamp(28px, 4vw, 52px) clamp(18px, 2.6vw, 40px) clamp(56px, 8vw, 96px);
-  min-height: min(84vh, 880px);
-  display: flex;
-  align-items: flex-end;
+
+  /* Un quadrillage de trois sur trois. Le bloc de texte occupe les deux
+     premières colonnes de la rangée basse et se cale sur l'angle inférieur
+     gauche de cette case : ni collé au bord, ni ramené vers le milieu. */
+  /* 100vh moins la hauteur du bandeau : sinon le hero commence sous lui et
+     sa rangée basse tombe juste en dessous de l'écran, emportant le bouton. */
+  min-height: calc(100vh - 118px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Les deux rangées hautes se partagent le vide, la rangée basse se règle
+     sur son contenu. Avec trois rangées égales, un bloc de 470 px en imposait
+     1 400 à la grille et le bouton tombait sous l'écran. */
+  grid-template-rows: 1fr 1fr auto;
 }
 /* Aligné à gauche, sur toute la colonne : centré, le hero donnait une page
    de téléphone agrandie au milieu d'un grand écran. */
 .hero-contenu {
   position: relative;
   z-index: 1;
+  grid-column: 1 / 3;
+  grid-row: 3;
+  align-self: end;
   width: 100%;
   max-width: none;
   margin: 0;
@@ -738,7 +770,11 @@ h1 em, h2 em {
   .galerie { grid-template-columns: 1fr; }
   .vignette-large { grid-column: span 1; }
   .etapes { grid-template-columns: 1fr; }
+  /* Sur téléphone, le quadrillage n'a plus de sens : une seule colonne. */
+  .hero { min-height: calc(100vh - 120px); grid-template-columns: 1fr; }
+  .hero-contenu { grid-column: 1; grid-row: 3; }
   .hero-contenu, .final-contenu { text-align: left; align-items: flex-start; }
+  .trainee { display: none; }
   .bouton-large { width: 100%; }
   /* Avec JavaScript, le bandeau se réduit au logo et au burger. Sans, les
      liens restent en place : un burger inerte n'ouvrirait rien. */
