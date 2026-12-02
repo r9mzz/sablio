@@ -47,12 +47,9 @@ Les boutons sont noirs. La couleur ne sert qu'au sable, à la lueur derrière le
 
 ### Typographie
 
-Deux familles, deux rôles :
+**Une seule famille : Schibsted Grotesk.** Ce qui fait le haut de gamme n'est pas un caractère exotique — un serif à fort contraste a été essayé et jugé bizarre — mais la retenue : graisse 500, très grande taille, interlettrage resserré à −4,2 %, et beaucoup de vide autour.
 
-- **Instrument Serif** porte les grandes phrases — titres, le mot « Sablio » du bandeau, les chiffres de la démonstration. Un serif à fort contraste répond au verre et au laiton du sablier, là où un grotesque de plus aurait fait « agence IA comme les autres ».
-- **Schibsted Grotesk** fait tourner tout le reste : boutons, étiquettes, corps de texte, formulaires, chiffres alignés.
-
-**L'accent des titres est typographique, jamais coloré** : le mot clé passe en italique, point. Un dégradé appliqué au texte (`background-clip: text`) partait en rouge sombre illisible dès qu'un navigateur forçait son mode sombre. Un aplat, ou mieux une italique, survit à n'importe quelle inversion.
+**L'accent des titres est un aplat de couleur, jamais un dégradé** (`#8A5C1C`). Un dégradé appliqué au texte via `background-clip: text` partait en rouge sombre illisible dès qu'un navigateur forçait son mode sombre : le texte n'a alors plus de couleur propre, il est rempli par une image de fond, et l'inversion la massacre. Un aplat survit à n'importe quelle inversion.
 
 ## Les deux sabliers
 
@@ -80,7 +77,8 @@ L'animation s'arrête d'elle-même si le visiteur a demandé moins de mouvement 
 
 Ces marques sont volontairement laissées dans le fichier :
 
-- `[PRIX]` — les trois tarifs, section Tarifs
+*(Plus de prix sur le site : les trois prestations sont « sur devis » et « sur demande ». L'agent répond la même chose.)*
+
 - `[TON EMAIL]` — l'adresse de contact, section finale
 - `[TA VILLE]` — le pied de page
 - Les deux vignettes « Sous accord de confidentialité » attendent de vraies captures

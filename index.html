@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://r9mzz.github.io/sablio/img/sablier.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <!-- Favicon vectoriel : net à toutes les tailles, contrairement à un
      recadrage de la photo, qui devient illisible sous 48 px. -->
 <link rel="icon" type="image/svg+xml" href="img/marque.svg">
@@ -55,10 +55,9 @@
   </a>
 
   <nav class="navigation" aria-label="Navigation principale">
-    <a href="#travaux">Travaux</a>
-    <a href="#methode">Méthode</a>
-    <a href="#tarifs">Tarifs</a>
-    <a class="bouton bouton-plein" href="#contact" data-agent>Parler à l'agent</a>
+    <a class="lien-nav" href="#travaux">Travaux</a>
+    <a class="lien-nav" href="#methode">Méthode</a>
+    <a class="bouton bouton-contour" href="#contact" data-agent>Parler à l'agent</a>
   </nav>
 </header>
 
@@ -104,11 +103,7 @@
       <h1>Le site qui répond quand vous <em>dormez</em>.</h1>
       <p class="chapo">Il renseigne vos clients, qualifie les demandes et pose les rendez-vous dans votre agenda. La nuit, le dimanche, pendant le coup de feu.</p>
       <a class="bouton bouton-plein bouton-large" href="#agent" data-agent>Essayer l'agent</a>
-      <ul class="preuves">
-        <li>4 maquettes avant de signer</li>
-        <li>En ligne en deux semaines</li>
-        <li>Les accès à votre nom</li>
-      </ul>
+      <p class="mention">Quatre maquettes gratuites avant de signer.</p>
     </div>
   </section>
 
@@ -219,42 +214,64 @@
   </section>
 
   <section class="section" id="tarifs">
-    <p class="oeil">04 — Tarifs</p>
-    <h2>Les prix sont dits avant de commencer.</h2>
+    <p class="oeil">04 — Prestations</p>
+    <h2>Chaque commerce a ses besoins. <em>Chaque devis aussi.</em></h2>
     <div class="offres">
       <article class="offre">
         <h3>Site agentique</h3>
         <p>Le site complet, l'agent dedans, les rendez-vous connectés à votre agenda.</p>
-        <p class="prix">à partir de [PRIX] €</p>
+        <p class="prix">Sur devis</p>
       </article>
       <article class="offre">
         <h3>L'agent seul</h3>
         <p>Vous avez déjà un site qui vous plaît. On y greffe l'agent, sans y toucher.</p>
-        <p class="prix">à partir de [PRIX] €</p>
+        <p class="prix">Sur devis</p>
       </article>
       <article class="offre offre-vedette">
         <h3>Le suivi</h3>
         <p>Chaque mois : les conversations relues, l'agent corrigé, le site qui bouge avec vous.</p>
-        <p class="prix">[PRIX] € / mois</p>
+        <p class="prix">Sur demande</p>
       </article>
     </div>
+    <p class="mention">Le devis arrive après le premier échange, quand on sait ce qu'il y a à faire. Les quatre maquettes, elles, sont gratuites.</p>
   </section>
 
   <section class="section section-etroite" id="questions">
     <p class="oeil">05 — Questions fréquentes</p>
-    <dl class="faq">
-      <dt>L'agent peut-il dire n'importe quoi à mes clients ?</dt>
-      <dd>Non, et c'est la première chose qu'on règle. Il travaille sur vos informations à vous. Hors de ce périmètre, il ne devine pas : il dit qu'il transmet, et il vous transmet.</dd>
+    <h2>Les trois questions qu'on me pose <em>toujours</em>.</h2>
 
-      <dt>Et si je veux répondre moi-même ?</dt>
-      <dd>Vous reprenez la main quand vous voulez, depuis votre téléphone. L'agent se tait dès que vous écrivez.</dd>
+    <div class="faq">
+      <details class="question">
+        <summary>
+          <span>Et s'il raconte n'importe quoi à mes clients ?</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="reponse">
+          <p>C'est la première chose qu'on règle. Il ne travaille que sur vos informations à vous : vos produits, vos horaires, vos prix. En dehors de ce périmètre, il ne devine pas — il dit qu'il transmet, et il transmet.</p>
+          <p>On lui apprend aussi, noir sur blanc, ce qu'il n'a pas le droit de promettre.</p>
+        </div>
+      </details>
 
-      <dt>Je suis propriétaire de quoi, à la fin ?</dt>
-      <dd>Du site, du nom de domaine, des accès et de l'historique des conversations. Tout est à votre nom dès le premier jour.</dd>
+      <details class="question">
+        <summary>
+          <span>Et si je veux répondre moi-même ?</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="reponse">
+          <p>Vous reprenez la main quand vous voulez, depuis votre téléphone. Dès que vous écrivez, l'agent se tait.</p>
+        </div>
+      </details>
 
-      <dt>Vous prenez tous les projets ?</dt>
-      <dd>Non. Si ça ne colle pas, je le dis au premier appel, et souvent j'oriente ailleurs.</dd>
-    </dl>
+      <details class="question">
+        <summary>
+          <span>Je suis propriétaire de quoi, à la fin ?</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="reponse">
+          <p>Du site, du nom de domaine, des accès et de l'historique des conversations. Tout est à votre nom dès le premier jour — si vous partez un jour, vous partez avec.</p>
+        </div>
+      </details>
+    </div>
   </section>
 
   <section class="final" id="contact">

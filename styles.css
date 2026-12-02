@@ -23,11 +23,10 @@
   --laiton: #946D38;
   --accent: #6E5026;
 
-  /* Deux familles, deux rôles. Le serif à fort contraste porte les grandes
-     phrases — il répond au verre et au laiton du sablier, là où un grotesque
-     de plus aurait fait « agence IA ». Le grotesque fait tourner tout le
-     reste : boutons, étiquettes, chiffres, formulaires. */
-  --titre: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  /* Une seule famille. Ce qui fait le haut de gamme n'est pas un caractère
+     exotique, c'est la retenue : une graisse moyenne, très grande, très
+     resserrée, et beaucoup de vide autour. */
+  --titre: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --texte: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --marge: clamp(20px, 5vw, 72px);
@@ -54,8 +53,8 @@ body {
 h1, h2 {
   margin: 0;
   font-family: var(--titre);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.042em;
   line-height: 0.98;
   text-wrap: balance;
 }
@@ -97,7 +96,7 @@ img { max-width: 100%; }
 .sable-coeur { stop-color: #C08A2E; }
 .sable-fond { stop-color: #7A4F18; }
 
-.marque-mot { font-family: var(--titre); font-weight: 400; font-size: 25px; letter-spacing: -0.015em; }
+.marque-mot { font-weight: 600; font-size: 21px; letter-spacing: -0.035em; }
 
 /* Le sablier dessiné ouvre la page : c'est lui qui coule et qui se retourne.
    La photo, elle, sert de logo dans le bandeau et de favicon. */
@@ -172,6 +171,8 @@ img { max-width: 100%; }
   .grain-haut, .grain-bas,
   .sable-haut, .sable-coeur, .sable-fond,
   .filet, .grain, .lueur-chaude { animation: none; }
+  .question[open] .reponse { animation: none; }
+  .bouton { transition: color 200ms ease; }
   .lueur-chaude { opacity: .3; }
   .grain-haut { transform: translateY(23px); }
   .grain-bas { transform: translateY(21px); }
@@ -191,10 +192,23 @@ img { max-width: 100%; }
   margin: 0 auto;
 }
 
-.navigation { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); flex-wrap: wrap; }
-.navigation a { color: var(--encre); text-decoration: none; font-size: 17px; font-weight: 500; }
-.navigation a:not(.bouton):hover { color: var(--accent); }
+.navigation { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 26px); flex-wrap: wrap; }
 
+/* Les liens de navigation ne sont pas des boutons : seul l'appel à l'action
+   porte un contour. Sinon tout a le même poids et plus rien ne ressort. */
+.lien-nav {
+  color: var(--doux);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.lien-nav:hover { color: var(--encre); border-color: var(--accent); }
+
+/* Le sable monte dans le bouton quand on le survole : le dégradé grandit
+   depuis le bas, comme la chambre basse du sablier qui se remplit. */
 .bouton {
   display: inline-flex;
   align-items: center;
@@ -205,11 +219,17 @@ img { max-width: 100%; }
   text-decoration: none;
   font-size: 17px;
   font-weight: 500;
-  transition: transform 200ms ease, background-color 200ms ease;
+  background-image: linear-gradient(to top, #E8C26A 0%, #C08A2E 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0%;
+  background-position: 50% 100%;
+  transition: background-size 520ms cubic-bezier(.65, 0, .25, 1), color 260ms ease, border-color 260ms ease;
 }
-.bouton-plein { background: var(--encre); color: var(--papier); }
-.bouton-plein:hover { background: #2B2621; transform: translateY(-1px); }
-.bouton-large { padding: 18px 36px; font-size: 19px; }
+.bouton:hover, .bouton:focus-visible { background-size: 100% 100%; color: #1A1713; }
+
+.bouton-plein { background-color: var(--encre); color: var(--papier); }
+.bouton-contour { background-color: transparent; color: var(--encre); border: 1px solid var(--encre); }
+.bouton-large { padding: 19px 38px; font-size: 19px; }
 
 /* ---------- Lueur : la seule couleur de la page ---------- */
 
@@ -302,15 +322,13 @@ img { max-width: 100%; }
    sombre illisible dès qu'un navigateur forçait son mode sombre — un
    aplat de couleur, lui, reste lisible quoi qu'il arrive. */
 h1 em, h2 em {
-  font-style: italic;
-  color: inherit;
+  font-style: normal;
+  color: #8A5C1C;
 }
 
 .chapo { font-size: clamp(18px, 1.6vw, 20px); color: var(--doux); max-width: 580px; }
 
-.preuves { display: flex; gap: clamp(14px, 2.4vw, 30px); flex-wrap: wrap; justify-content: center; }
-.preuves li { font-size: 17px; font-weight: 500; }
-.preuves li + li::before { content: "·"; color: #C5BEB2; margin-right: clamp(14px, 2.4vw, 30px); }
+.mention { font-size: 16px; color: var(--doux); max-width: 620px; }
 
 /* ---------- Sections ---------- */
 
@@ -363,7 +381,7 @@ h1 em, h2 em {
 
 .demo-notes { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .note { border: 1px solid var(--trait); border-radius: 18px; padding: 22px; }
-.note-chiffre { font-family: var(--titre); font-size: 42px; font-weight: 400; letter-spacing: -0.015em; }
+.note-chiffre { font-size: 38px; font-weight: 500; letter-spacing: -0.042em; }
 .note-libelle { font-size: 16px; color: var(--doux); margin-top: 4px; }
 .note-texte p { font-size: 17px; color: var(--doux); line-height: 1.55; }
 
@@ -396,9 +414,45 @@ h1 em, h2 em {
 
 /* ---------- Questions ---------- */
 
-.faq { margin-top: clamp(26px, 3.4vw, 40px); }
-.faq dt { border-top: 1px solid var(--trait); padding-top: 26px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
-.faq dd { margin: 10px 0 26px; font-size: 18px; color: var(--doux); line-height: 1.6; }
+.faq { margin-top: clamp(28px, 3.6vw, 44px); }
+
+.question { border-top: 1px solid var(--trait); }
+.question:last-child { border-bottom: 1px solid var(--trait); }
+
+.question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+}
+.question summary::-webkit-details-marker { display: none; }
+.question summary:hover { color: var(--accent); }
+
+.chevron {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg) translate(-3px, -3px);
+  transition: transform 340ms cubic-bezier(.65, 0, .25, 1);
+}
+.question[open] .chevron { transform: rotate(-135deg) translate(-3px, -3px); }
+
+.reponse { padding-bottom: 28px; display: flex; flex-direction: column; gap: 12px; }
+.reponse p { font-size: 18px; color: var(--doux); line-height: 1.6; max-width: 62ch; }
+.question[open] .reponse { animation: deplier 420ms cubic-bezier(.2, .7, .3, 1); }
+
+@keyframes deplier {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
 
 /* ---------- Final ---------- */
 
@@ -442,8 +496,8 @@ h1 em, h2 em {
   .vignette-large { grid-column: span 1; }
   .etapes { grid-template-columns: 1fr; }
   .hero-contenu, .final-contenu { text-align: left; align-items: flex-start; }
-  .preuves { flex-direction: column; gap: 8px; }
-  .preuves li + li::before { content: none; }
   .bouton-large { width: 100%; }
+  .navigation { gap: 18px; }
+  .bouton-contour { padding: 10px 18px; font-size: 15px; min-height: 40px; }
   .bulle { max-width: 92%; }
 }

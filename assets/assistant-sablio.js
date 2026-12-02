@@ -27,9 +27,10 @@
     {
       sujet: 'prix',
       mots: ['prix', 'tarif', 'coute', 'cout', 'combien', 'budget', 'cher', 'euro', 'devis', 'payer'],
-      reponse: 'Les prix dépendent de ce qu’il y a à faire, donc je ne vous lance pas un chiffre au hasard.\n\n'
+      reponse: 'C’est sur devis, et ce n’est pas une façon d’esquiver : le prix dépend de ce qu’il y a à faire, '
+        + 'et je préfère ne pas vous lancer un chiffre au hasard.\n\n'
         + 'Ce que je peux vous dire : les quatre maquettes sont gratuites et sans engagement. '
-        + 'Vous les voyez d’abord, le prix vient ensuite, au premier échange.'
+        + 'Vous les voyez d’abord, le devis vient après, une fois qu’on s’est parlé.'
     },
     {
       sujet: 'maquettes',
