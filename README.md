@@ -37,9 +37,9 @@ Toute la palette est **relevée au compte-gouttes sur `img/sablier.jpg`**, la ph
 | Papier | `#ECE6DA` | le fond de la photo |
 | Encre | `#1A1713` | — |
 | Gris | `#6B6256` | — |
-| Sable, surface | `#AF9874` | le cône de la chambre haute |
-| Sable, cœur | `#84613F` | le monticule du bas |
-| Sable, fond | `#503A28` | la base du monticule |
+| Sable, surface | `#E8C26A` | le cône de la chambre haute, remonté en luminosité |
+| Sable, cœur | `#C08A2E` | le monticule du bas, remonté en luminosité |
+| Sable, fond | `#7A4F18` | la base du monticule, remontée en luminosité |
 | Laiton | `#946D38` | la monture basse |
 | Accent texte | `#6E5026` | — |
 
@@ -51,12 +51,12 @@ Les boutons sont noirs. La couleur ne sert qu'au sable, à la lueur derrière le
 
 Il y en a deux, et chacun fait ce que l'autre ne sait pas faire.
 
-1. **Le dessin est le logo**, en haut à gauche du bandeau, et c'est aussi lui qui ouvre la page en grand dans le hero. Le sable descend d'une chambre à l'autre sur huit secondes, les trois étages de teinte dérivent sur 8, 11 et 13 secondes — trois durées qui ne se resynchronisent jamais — puis le verre bascule avec sa propre courbe d'accélération et ça recommence. Le favicon, `img/marque.svg`, est le même dessin figé : vectoriel, donc net à toutes les tailles.
+1. **Le dessin est le logo**, en haut à gauche du bandeau, et c'est aussi lui qui ouvre la page en grand dans le hero. Le sable descend d'une chambre à l'autre sur huit secondes, les trois étages de teinte dérivent sur 4, 5 et 6 secondes — trois durées qui ne se resynchronisent jamais — puis le verre bascule avec sa propre courbe d'accélération et ça recommence. Le favicon, `img/marque.svg`, est le même dessin figé : vectoriel, donc net à toutes les tailles.
 2. **La photo sert de vitrine**, pas de logo : `img/sablier.jpg` part en `og:image` quand on colle le lien, et `img/marque-180.png` sert d'icône iOS, la seule taille où un recadrage photo tienne encore.
 
 ### La vague
 
-La nappe chaude ne fait pas que respirer : son dégradé **glisse latéralement** sur un cycle de onze secondes (`@keyframes vague`), exactement le cycle de `teinte-coeur`. La couleur du fond ondule donc au même rythme que celle du sable dans le verre — c'est la même vague qui traverse les deux.
+La nappe chaude ne fait pas que respirer : son dégradé **glisse latéralement** sur un cycle de cinq secondes (`@keyframes vague`), exactement le cycle de `teinte-coeur`. La couleur du fond ondule donc au même rythme que celle du sable dans le verre — c'est la même vague qui traverse les deux.
 
 Deux contraintes qui expliquent le code : la nappe fait `190vw` de large pour que les extrémités transparentes du dégradé restent hors champ pendant qu'il glisse, et c'est `overflow-x: clip` sur `html` qui retient ce débordement — `hidden` créerait un conteneur de défilement.
 

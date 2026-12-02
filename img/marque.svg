@@ -2,16 +2,16 @@
   <title>Sablio</title>
   <defs>
     <linearGradient id="s" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#503A28"/>
-      <stop offset="52%" stop-color="#84613F"/>
-      <stop offset="100%" stop-color="#AF9874"/>
+      <stop offset="0%" stop-color="#7A4F18"/>
+      <stop offset="52%" stop-color="#C08A2E"/>
+      <stop offset="100%" stop-color="#E8C26A"/>
     </linearGradient>
     <clipPath id="b"><path d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105 Z"/></clipPath>
     <clipPath id="h"><path d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15 Z"/></clipPath>
   </defs>
   <g clip-path="url(#h)"><rect x="20" y="34" width="60" height="26" fill="url(#s)"/></g>
   <g clip-path="url(#b)"><rect x="20" y="78" width="60" height="27" fill="url(#s)"/></g>
-  <line x1="50" y1="57" x2="50" y2="67" stroke="#84613F" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="50" y1="57" x2="50" y2="67" stroke="#C08A2E" stroke-width="3.4" stroke-linecap="round"/>
   <path d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15" fill="none" stroke="#1A1713" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105" fill="none" stroke="#1A1713" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="17" y="7" width="66" height="8" rx="4" fill="#1A1713"/>

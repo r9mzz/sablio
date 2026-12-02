@@ -17,9 +17,9 @@
   --trait: #D9D2C3;
   --creme: #E2DACB;
 
-  --or-clair: #AF9874;
-  --or: #84613F;
-  --bronze: #503A28;
+  --or-clair: #E8C26A;
+  --or: #C08A2E;
+  --bronze: #7A4F18;
   --laiton: #946D38;
   --accent: #6E5026;
 
@@ -78,9 +78,9 @@ img { max-width: 100%; }
 /* Les trois étages du sable. Chacun dérive à son rythme, donc la teinte
    d'ensemble ne se répète jamais tout à fait : doré en surface, bronze au
    cœur, brun au fond. */
-.sable-haut { stop-color: #AF9874; }
-.sable-coeur { stop-color: #84613F; }
-.sable-fond { stop-color: #503A28; }
+.sable-haut { stop-color: #E8C26A; }
+.sable-coeur { stop-color: #C08A2E; }
+.sable-fond { stop-color: #7A4F18; }
 
 .marque-mot { font-weight: 700; font-size: 20px; letter-spacing: -0.03em; }
 
@@ -103,9 +103,9 @@ img { max-width: 100%; }
 }
 .grain-haut { animation: vider 8s linear infinite; }
 .grain-bas { animation: remplir 8s linear infinite; }
-.sable-haut { animation: teinte-surface 8s infinite; }
-.sable-coeur { animation: teinte-coeur 11s infinite; }
-.sable-fond { animation: teinte-fond 13s infinite; }
+.sable-haut { animation: teinte-surface 4s infinite; }
+.sable-coeur { animation: teinte-coeur 5s infinite; }
+.sable-fond { animation: teinte-fond 6s infinite; }
 .filet { animation: couler 8s infinite; }
 .grain { animation: tomber 1.6s linear infinite; }
 .g1 { animation-delay: 0s; }
@@ -125,19 +125,19 @@ img { max-width: 100%; }
   84%, 100% { transform: translateY(0); }
 }
 @keyframes teinte-surface {
-  0%, 100% { stop-color: #C2AC88; }
-  33% { stop-color: #AF9874; }
-  66% { stop-color: #9A8260; }
+  0%, 100% { stop-color: #F2D590; }
+  33% { stop-color: #E8C26A; }
+  66% { stop-color: #D4A847; }
 }
 @keyframes teinte-coeur {
-  0%, 100% { stop-color: #946D38; }
-  40% { stop-color: #84613F; }
-  70% { stop-color: #6E5026; }
+  0%, 100% { stop-color: #D09B33; }
+  40% { stop-color: #C08A2E; }
+  70% { stop-color: #A06E22; }
 }
 @keyframes teinte-fond {
-  0%, 100% { stop-color: #503A28; }
-  45% { stop-color: #3D2B1C; }
-  75% { stop-color: #5E4530; }
+  0%, 100% { stop-color: #7A4F18; }
+  45% { stop-color: #5C3A11; }
+  75% { stop-color: #8C5E22; }
 }
 @keyframes couler {
   0%, 2% { opacity: 0; }
@@ -206,8 +206,8 @@ img { max-width: 100%; }
   aspect-ratio: 3 / 2;
   transform: translateX(-50%);
   background: radial-gradient(ellipse at center,
-    rgba(214, 192, 154, 0.75) 0%,
-    rgba(148, 109, 56, 0.20) 42%,
+    rgba(240, 212, 150, 0.78) 0%,
+    rgba(192, 138, 46, 0.22) 42%,
     rgba(236, 230, 218, 0) 72%);
   pointer-events: none;
   z-index: 0;
@@ -228,20 +228,20 @@ img { max-width: 100%; }
 /* La seconde nappe, plus profonde, respire au même rythme que le cœur du
    sable : le fond de la page change de nuance en même temps que le sablier. */
 /* La vague : une nappe large qui glisse latéralement pendant qu'elle
-   respire. Son cycle de 11 s est exactement celui de `teinte-coeur`, donc la
+   respire. Son cycle de 5 s est exactement celui de `teinte-coeur`, donc la
    couleur du fond ondule au même rythme que celle du sable dans le verre. */
 .lueur-chaude {
   background: linear-gradient(100deg,
-    rgba(148, 109, 56, 0) 0%,
-    rgba(175, 152, 116, 0.30) 14%,
-    rgba(148, 109, 56, 0.40) 30%,
-    rgba(80, 58, 40, 0.24) 44%,
-    rgba(148, 109, 56, 0.40) 58%,
-    rgba(175, 152, 116, 0.32) 74%,
-    rgba(148, 109, 56, 0) 100%);
+    rgba(192, 138, 46, 0) 0%,
+    rgba(232, 194, 106, 0.34) 14%,
+    rgba(192, 138, 46, 0.42) 30%,
+    rgba(122, 79, 24, 0.26) 44%,
+    rgba(192, 138, 46, 0.42) 58%,
+    rgba(232, 194, 106, 0.36) 74%,
+    rgba(192, 138, 46, 0) 100%);
   background-size: 240% 100%;
   opacity: 0;
-  animation: vague 11s ease-in-out infinite, respire 11s ease-in-out infinite;
+  animation: vague 5s ease-in-out infinite, respire 5s ease-in-out infinite;
 
   /* Plus large que l'écran, pour que les extrémités transparentes du dégradé
      restent toujours hors champ pendant qu'il glisse. Le fondu du masque
@@ -284,7 +284,7 @@ img { max-width: 100%; }
 
 h1 em, h2 em {
   font-style: normal;
-  background: linear-gradient(100deg, #8A6436 0%, #6E5026 48%, #4A351F 100%);
+  background: linear-gradient(100deg, #A87526 0%, #8A5C1C 48%, #5E3E12 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
