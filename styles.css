@@ -109,21 +109,54 @@ img { max-width: 100%; }
 
 /* Le retournement a son propre rythme : le sable tombe à vitesse constante,
    le verre bascule avec une accélération, comme une vraie pièce qu'on retourne. */
-/* Le sablier ne bouge plus. Une chute en boucle oblige soit à retourner le
-   verre, soit à remettre le sable en haut d'un coup — dans les deux cas on
-   voit la ficelle, et ça fait gadget. Il est donc figé en pleine chute : le
-   sable à mi-course, un filet au goulot. Le mouvement ne reste que là où il
-   dit quelque chose — le sable qui monte dans les boutons, la nappe de fond
-   qui ondule, l'accordéon qui se déplie. */
+/* Le sable tombe, mais les niveaux ne bougent pas. C'est ce qui règle le
+   problème de la version précédente : animer le niveau oblige à le remettre
+   en place à chaque tour, et ce retour en arrière se voit. Ici, ce sont les
+   grains qui tombent — six, décalés dans le temps, chacun sur un cycle court.
+   Le flux est continu et ne recommence jamais visiblement. */
 .grain-haut { transform: translateY(26px); }
 .grain-bas { transform: translateY(19px); }
-.grain { display: none; }
+
+.grain {
+  fill: var(--or);
+  opacity: 0;
+  animation: tomber 1.45s cubic-bezier(.42, 0, .78, .32) infinite;
+}
+.g1 { animation-delay: 0s; }
+.g2 { animation-delay: .24s; }
+.g3 { animation-delay: .48s; }
+.g4 { animation-delay: .72s; }
+.g5 { animation-delay: .96s; }
+.g6 { animation-delay: 1.2s; }
+
+/* Le signe du bandeau est trop petit pour montrer des grains : ils y
+   deviendraient des points sales. */
+.marque-signe .grain { display: none; }
+
+@keyframes tomber {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: .95; }
+  78% { opacity: .95; }
+  100% { transform: translateY(40px); opacity: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lueur-chaude { animation: none; opacity: .3; }
   .question[open] .reponse { animation: none; }
   .bouton { transition: color 200ms ease; }
+  .grain, .pastille::after { animation: none; }
+  .grain { opacity: .9; }
+  .anime .section > .oeil,
+  .anime .section > h2,
+  .anime .section > .mention,
+  .anime .demo,
+  .anime .galerie,
+  .anime .etapes,
+  .anime .offres,
+  .anime .faq,
+  .anime .final-contenu > * { opacity: 1; transform: none; transition: none; }
+  .menu-mobile, .menu-liens a, .menu-mobile .bouton { transition: none; }
 }
 
 /* ---------- Bandeau ---------- */
@@ -137,6 +170,11 @@ img { max-width: 100%; }
   padding: 22px var(--marge);
   max-width: var(--colonne);
   margin: 0 auto;
+
+  /* Au-dessus du panneau de menu, sinon le burger passe dessous et on ne
+     peut plus refermer ce qu'on vient d'ouvrir. */
+  position: relative;
+  z-index: 90;
 }
 
 .navigation { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 26px); flex-wrap: wrap; }
@@ -173,6 +211,104 @@ img { max-width: 100%; }
   transition: background-size 520ms cubic-bezier(.65, 0, .25, 1), color 260ms ease, border-color 260ms ease;
 }
 .bouton:hover, .bouton:focus-visible { background-size: 100% 100%; color: #1A1713; }
+
+/* ---------- Le menu : deux traits qui se croisent ---------- */
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+.burger-trait {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 1.5px;
+  background: var(--encre);
+  border-radius: 2px;
+  transition: transform 380ms cubic-bezier(.4, 0, .2, 1), opacity 200ms ease;
+}
+.burger-trait:nth-child(1) { top: 19px; }
+.burger-trait:nth-child(2) { top: 25px; }
+.burger[aria-expanded="true"] .burger-trait:nth-child(1) { transform: translateY(3px) rotate(45deg); }
+.burger[aria-expanded="true"] .burger-trait:nth-child(2) { transform: translateY(-3px) rotate(-45deg); }
+
+.menu-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 96px var(--marge) 40px;
+  overscroll-behavior: contain;
+  background: rgba(236, 230, 218, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border-bottom: 1px solid var(--trait);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 420ms cubic-bezier(.4, 0, .2, 1), transform 480ms cubic-bezier(.4, 0, .2, 1), visibility 0s linear 480ms;
+}
+.menu-mobile.ouvert {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s, 0s, 0s;
+}
+
+.menu-liens { display: flex; flex-direction: column; }
+.menu-liens a {
+  color: var(--encre);
+  text-decoration: none;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--trait);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms ease, transform 420ms cubic-bezier(.4, 0, .2, 1);
+}
+.menu-mobile.ouvert .menu-liens a { opacity: 1; transform: none; }
+.menu-mobile.ouvert .menu-liens a:nth-child(1) { transition-delay: 90ms; }
+.menu-mobile.ouvert .menu-liens a:nth-child(2) { transition-delay: 140ms; }
+.menu-mobile.ouvert .menu-liens a:nth-child(3) { transition-delay: 190ms; }
+.menu-mobile.ouvert .menu-liens a:nth-child(4) { transition-delay: 240ms; }
+.menu-mobile.ouvert .menu-liens a:nth-child(5) { transition-delay: 290ms; }
+
+.menu-mobile .bouton { margin-top: 22px; opacity: 0; transition: opacity 400ms ease 340ms, background-size 520ms cubic-bezier(.65, 0, .25, 1), color 260ms ease; }
+.menu-mobile.ouvert .bouton { opacity: 1; }
+
+/* Pas de verrou de défilement sur body : le passer en `overflow: hidden` en
+   fait un conteneur de défilement dimensionné par la vague de 190 vw, et le
+   bandeau centré par `margin: 0 auto` se décalait alors de 146 px hors écran.
+   Le panneau couvre tout l'écran, il n'y a donc rien à verrouiller. */
+
+/* ---------- Les apparitions ---------- */
+
+.anime .section > .oeil,
+.anime .section > h2,
+.anime .section > .mention,
+.anime .demo,
+.anime .galerie,
+.anime .etapes,
+.anime .offres,
+.anime .faq,
+.anime .final-contenu > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 760ms cubic-bezier(.2, .7, .3, 1), transform 760ms cubic-bezier(.2, .7, .3, 1);
+}
+.anime .vu { opacity: 1; transform: none; }
 
 .bouton-plein { background-color: var(--encre); color: var(--papier); }
 .bouton-contour { background-color: transparent; color: var(--encre); border: 1px solid var(--encre); }
@@ -303,7 +439,23 @@ h1 em, h2 em {
 .conversation-tete { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid #EFEBE4; }
 .conversation-titre { font-size: 16px; font-weight: 500; color: var(--doux); }
 .statut { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: var(--accent); }
-.pastille { width: 9px; height: 9px; border-radius: 50%; background: var(--or); display: block; }
+/* Le point « en ligne » bat : c'est le seul signe qui dise que quelque chose
+   tourne pendant qu'on lit. */
+.pastille { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--or); display: block; }
+.pastille::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--or);
+  opacity: 0;
+  animation: pouls 2.6s cubic-bezier(.2, .7, .3, 1) infinite;
+}
+
+@keyframes pouls {
+  0% { opacity: .65; transform: scale(.55); }
+  70%, 100% { opacity: 0; transform: scale(1.7); }
+}
 
 .bulle { max-width: 84%; padding: 13px 17px; border-radius: 18px; }
 .bulle p { font-size: 17px; line-height: 1.5; }
@@ -444,10 +596,13 @@ h1 em, h2 em {
   .etapes { grid-template-columns: 1fr; }
   .hero-contenu, .final-contenu { text-align: left; align-items: flex-start; }
   .bouton-large { width: 100%; }
-  /* Sur téléphone, le bandeau se réduit au logo et à l'action : deux liens
-     de rubrique coincés à côté d'un bouton faisaient un menu bancal, pour
-     des sections qu'on atteint de toute façon en faisant défiler. */
-  .lien-nav { display: none; }
+  /* Avec JavaScript, le bandeau se réduit au logo et au burger. Sans, les
+     liens restent en place : un burger inerte n'ouvrirait rien. */
+  /* Masquer la navigation entière, pas seulement ses liens : vidée de son
+     contenu elle reste un élément flex, et le burger passait à la ligne. */
+  .anime .navigation { display: none; }
+  .anime .burger { display: block; margin-right: -13px; }
+  .anime .menu-mobile { display: flex; }
   .bouton-contour { padding: 10px 18px; font-size: 15px; min-height: 40px; }
   .bulle { max-width: 92%; }
 }

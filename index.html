@@ -24,7 +24,11 @@
      dix minutes et on se retrouve avec le nouveau HTML sur l'ancienne CSS :
      police d'avant, accordéon non stylé, menu sans hiérarchie.
      À incrémenter à chaque modification de styles.css. -->
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
+<!-- Posé avant le premier rendu : la mise en scène est conditionnée à cette
+     classe, donc les blocs qui montent à l'écran partent déjà masqués plutôt
+     que d'apparaître puis disparaître. Sans JavaScript, rien n'est masqué. -->
+<script>document.documentElement.classList.add('anime');</script>
 </head>
 <body>
 
@@ -64,7 +68,23 @@
     <a class="lien-nav" href="#methode">Méthode</a>
     <a class="bouton bouton-contour" href="#contact" data-agent>Parler à l'agent</a>
   </nav>
+
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+    <span class="burger-trait"></span>
+    <span class="burger-trait"></span>
+  </button>
 </header>
+
+<div class="menu-mobile" id="menu-mobile" hidden>
+  <nav class="menu-liens" aria-label="Menu">
+    <a href="#agent">La démonstration</a>
+    <a href="#travaux">Travaux</a>
+    <a href="#methode">Méthode</a>
+    <a href="#tarifs">Prestations</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="bouton bouton-plein bouton-large" href="#contact" data-agent>Parler à l'agent</a>
+</div>
 
 <main id="contenu">
 
@@ -95,9 +115,12 @@
             <rect class="grain-bas" x="20" y="60" width="60" height="45" fill="url(#sable-hero)"></rect>
             <rect class="reflet" x="29" y="60" width="7" height="45" fill="url(#reflet-hero)"></rect>
           </g>
-          <circle class="grain g1" cx="50" cy="62" r="1.5"></circle>
-          <circle class="grain g2" cx="50" cy="62" r="1.2"></circle>
-          <circle class="grain g3" cx="50" cy="62" r="1"></circle>
+          <circle class="grain g1" cx="50" cy="60" r="1.5"></circle>
+          <circle class="grain g2" cx="49.2" cy="60" r="1.1"></circle>
+          <circle class="grain g3" cx="50.8" cy="60" r="1.3"></circle>
+          <circle class="grain g4" cx="50" cy="60" r="1"></circle>
+          <circle class="grain g5" cx="49.6" cy="60" r="1.4"></circle>
+          <circle class="grain g6" cx="50.4" cy="60" r="1.1"></circle>
           <line class="filet" x1="50" y1="57" x2="50" y2="67"></line>
           <path class="verre" d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15"></path>
           <path class="verre" d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105"></path>
@@ -290,8 +313,9 @@
   <span><a href="#haut">Haut de page</a></span>
 </footer>
 
-<script src="assets/assistant.js?v=4"></script>
-<script src="assets/assistant-sablio.js?v=4"></script>
+<script src="assets/motion.js?v=5"></script>
+<script src="assets/assistant.js?v=5"></script>
+<script src="assets/assistant-sablio.js?v=5"></script>
 
 </body>
 </html>

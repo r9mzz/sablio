@@ -10,6 +10,7 @@ Un site statique, sans dépendance ni outil de build : deux fichiers suffisent.
 |---|---|
 | `index.html` | La page entière, structure et contenu |
 | `styles.css` | Toute la mise en forme, y compris le sablier animé |
+| `assets/motion.js` | Le menu plein écran et les apparitions au défilement |
 | `assets/assistant.js` | Le moteur du widget, repris tel quel de Mon Site Studio |
 | `assets/assistant-sablio.js` | Tout ce que l'agent dit et sait, et son parcours |
 
@@ -57,6 +58,28 @@ Il y en a deux, et chacun fait ce que l'autre ne sait pas faire.
 
 1. **Le dessin est le logo**, en haut à gauche du bandeau, et c'est aussi lui qui ouvre la page en grand dans le hero. Le sable descend d'une chambre à l'autre sur huit secondes, les trois étages de teinte dérivent sur 4, 5 et 6 secondes — trois durées qui ne se resynchronisent jamais — puis le verre bascule avec sa propre courbe d'accélération et ça recommence. Le favicon, `img/marque.svg`, est le même dessin figé : vectoriel, donc net à toutes les tailles.
 2. **La photo sert de vitrine**, pas de logo : `img/sablier.jpg` part en `og:image` quand on colle le lien, et `img/marque-180.png` sert d'icône iOS, la seule taille où un recadrage photo tienne encore.
+
+### Le sable qui tombe
+
+Les niveaux de sable **ne bougent pas** ; ce sont six grains qui tombent, décalés de 240 ms, chacun sur un cycle de 1,45 s. C'est ce qui règle le défaut des versions précédentes : animer le niveau oblige à le remettre en place à chaque tour, et ce retour en arrière se voit — d'où l'impression de gadget. Un flux de grains, lui, est continu et ne recommence jamais visiblement.
+
+Les grains sont masqués dans le signe du bandeau, trop petit : ils y deviendraient des points sales.
+
+### Le menu
+
+Deux traits qui se croisent en X, puis un panneau **plein écran** avec la page floutée derrière (`backdrop-filter`) et les liens qui montent en cascade. Il ne paraît que sous 560 px.
+
+Trois pièges résolus au passage, à ne pas réintroduire :
+
+- Masquer seulement les liens laissait `.navigation` comme élément flex vide, et le burger passait à la ligne. C'est la **navigation entière** qu'on masque.
+- Le bandeau porte `z-index: 90`, au-dessus du panneau : sans ça le burger passe dessous et on ne peut plus refermer ce qu'on vient d'ouvrir.
+- **Pas de verrou de défilement sur `body`.** Le passer en `overflow: hidden` en fait un conteneur de défilement dimensionné par la vague de 190 vw, et le bandeau centré par `margin: 0 auto` se décalait de 146 px hors écran. Le panneau couvre tout, il n'y a rien à verrouiller.
+
+### Les apparitions
+
+Les titres et les blocs montent de 18 px en entrant dans l'écran, via un `IntersectionObserver`. La liste des blocs concernés est dans `motion.js`, pas en attributs dans le HTML.
+
+Le masquage est conditionné à `html.anime`, posé par un script en ligne **avant le premier rendu** : sans JavaScript rien n'est masqué, et avec JavaScript il n'y a pas de clignotement.
 
 ### La vague
 
