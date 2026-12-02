@@ -51,8 +51,9 @@
      Le lanceur seul se confond avec un bouton de cookies. Une phrase posée
      au-dessus, quelques secondes après l'arrivée, dit ce qu'il fait. */
 
-  setTimeout(function () {
+  function amorcer() {
     if (document.querySelector('.msb-panel.msb-open')) return;
+    if (document.querySelector('.agent-amorce')) return;
 
     var bulle = document.createElement('div');
     bulle.className = 'agent-amorce';
@@ -82,7 +83,25 @@
     /* Et elle s'efface dès que l'agent s'ouvre par ailleurs. */
     var lanceur = document.querySelector('.msb-launcher');
     if (lanceur) lanceur.addEventListener('click', fermer);
-  }, 5200);
+
+    /* Elle ne s'installe pas à demeure : passé douze secondes, elle s'efface
+       et laisse le lanceur seul. */
+    setTimeout(fermer, 12000);
+  }
+
+  /* Sur téléphone, la bulle se poserait pile sur le bouton du hero. On attend
+     donc que le visiteur ait commencé à descendre. */
+  if (window.matchMedia('(max-width: 560px)').matches) {
+    var guetteur = function () {
+      if (window.scrollY > 320) {
+        window.removeEventListener('scroll', guetteur);
+        amorcer();
+      }
+    };
+    window.addEventListener('scroll', guetteur, { passive: true });
+  } else {
+    setTimeout(amorcer, 5200);
+  }
 
   /* ---------------- Les apparitions ---------------- */
 

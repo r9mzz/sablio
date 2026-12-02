@@ -32,6 +32,19 @@
   var grains = [];
   var debut = performance.now();
 
+  /* La souris écarte le sable : les grains proches sont repoussés, puis
+     reviennent d'eux-mêmes quand le curseur s'éloigne. */
+  var souris = { x: -9999, y: -9999, actif: false };
+  var RAYON = 130;
+
+  window.addEventListener('pointermove', function (e) {
+    souris.x = e.clientX;
+    souris.y = e.clientY;
+    souris.actif = true;
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', function () { souris.actif = false; }, { passive: true });
+
   /* Chaque grain change d'opacité à chaque image. Les dessiner un par un
      demandait deux changements d'état par grain — 2 600 par image, et la page
      tombait à 27 images par seconde. On les range donc dans des seaux
@@ -133,6 +146,21 @@
       g.x += poussee * 0.016;
       g.y += (g.vy * (0.25 + souffle * 1.1)) * 0.016;
       g.x += Math.sin(t * 0.0012 + g.phase) * 0.14;
+
+      /* Le creux sous le curseur. La poussée décroît avec le carré de la
+         distance, donc le bord reste doux et le centre franc. */
+      if (souris.actif) {
+        var dx = g.x - souris.x;
+        var dy = g.y - souris.y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < RAYON * RAYON && d2 > 0.5) {
+          var dist = Math.sqrt(d2);
+          var force = (1 - dist / RAYON);
+          force = force * force * 26 / g.masse;
+          g.x += (dx / dist) * force;
+          g.y += (dy / dist) * force;
+        }
+      }
 
       if (g.y - g.r > H) { g.y = -g.r; g.x = Math.random() * L; }
       if (g.x - g.r > L) g.x = -g.r;

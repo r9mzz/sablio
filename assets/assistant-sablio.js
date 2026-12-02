@@ -59,9 +59,11 @@
     },
     {
       sujet: 'reprendre',
-      mots: ['reprendre', 'main', 'moi meme', 'moi-meme', 'repondre moi', 'desactiver', 'couper', 'arreter', 'telephone'],
-      reponse: 'Vous reprenez la main quand vous voulez, depuis votre téléphone. '
-        + 'Dès que vous écrivez, l’agent se tait.'
+      mots: ['reprendre', 'main', 'moi meme', 'moi-meme', 'repondre moi', 'desactiver', 'couper', 'arreter', 'controle'],
+      reponse: 'L’agent mène la conversation jusqu’au bout, puis vous transmet la demande déjà remplie — '
+        + 'c’est vous qui rappelez le client ensuite.\n\n'
+        + 'Vous ne prenez pas sa place en cours de route, mais vous pouvez l’éteindre quand vous voulez : '
+        + 'le site continue de tourner sans lui.'
     },
     {
       sujet: 'rendezvous',

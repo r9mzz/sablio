@@ -100,6 +100,12 @@ Trois pièges résolus au passage, à ne pas réintroduire :
 - Le bandeau porte `z-index: 90`, au-dessus du panneau : sans ça le burger passe dessous et on ne peut plus refermer ce qu'on vient d'ouvrir.
 - **Pas de verrou de défilement sur `body`.** Le passer en `overflow: hidden` en fait un conteneur de défilement dimensionné par la vague de 190 vw, et le bandeau centré par `margin: 0 auto` se décalait de 146 px hors écran. Le panneau couvre tout, il n'y a rien à verrouiller.
 
+### Ce que l'agent sait faire, et ne sait pas faire
+
+**Il ne se laisse pas interrompre en cours de conversation.** Il la mène jusqu'au bout, puis transmet la demande déjà remplie ; c'est le commerçant qui rappelle ensuite. On peut l'éteindre, pas prendre sa place en direct.
+
+Le site a un temps affirmé le contraire — « vous reprenez la main quand vous voulez, l'agent se tait » — dans la FAQ **et** dans la base de l'agent. C'était faux et c'est corrigé aux deux endroits. Toute promesse ajoutée ici doit être vérifiable.
+
 ### Le sable dans l'interface
 
 Le sable ne reste pas en fond, il se retrouve dans les gestes :
@@ -107,11 +113,14 @@ Le sable ne reste pas en fond, il se retrouve dans les gestes :
 - **Les boutons se remplissent par le bas.** Le haut du dégradé s'efface, donc la crête n'est pas une ligne nette qui remonte mais un tas qui s'amoncelle, et la courbe part vite puis se pose.
 - **Les cartes de prestation prennent le sable au survol** : un voile doré monte, le filet passe à l'or, le titre se réchauffe.
 - **Le mot fort des titres dérive** du brun profond à l'or clair, au rythme publié par le canvas.
+- **La souris écarte le sable** : les grains proches du curseur sont repoussés, la poussée décroît avec le carré de la distance — bord doux, centre franc — puis ils reviennent d'eux-mêmes.
+- **Les étapes de la méthode** portent un grand chiffre de sable, et leur filet se remplit d'or au survol.
 
 ### La mise en page
 
 - Le bandeau est **pleine largeur**, pas dans la colonne : sur un grand écran le logo se retrouvait à 360 px du bord.
-- Le hero se pose **en bas à gauche** (`min-height` + `align-items: flex-end`) : le haut de l'écran reste à la tempête.
+- Le hero se pose **en bas à gauche** (`min-height` + `align-items: flex-end`) : le haut de l'écran reste à la tempête. Il prend la **même gouttière que le bandeau**, pas la colonne centrée de 1280 px — sinon le titre repart vers le milieu dès que l'écran dépasse cette largeur, et le texte paraît centré.
+- Dans la conversation, **le client écrit en blanc et l'agent dans le sable**. Les deux teintes d'avant étaient trop proches : on ne voyait plus qui parlait.
 - **Aucun filet entre les sections.** C'est le vide qui les sépare ; les traits gris en travers revenaient à souligner chaque respiration.
 
 ### Les apparitions

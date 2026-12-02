@@ -118,7 +118,7 @@ img { max-width: 100%; }
 .marque { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
 /* Le logo, en haut à gauche : le sablier dessiné, et pas la photo —
    un recadrage photographique devient illisible à cette taille. */
-.marque-signe { display: block; width: 23px; height: 28px; flex-shrink: 0; }
+.marque-signe { display: block; width: 30px; height: 36px; flex-shrink: 0; }
 .marque-signe svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 .verre { fill: none; stroke: var(--encre); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
@@ -133,7 +133,7 @@ img { max-width: 100%; }
 .sable-coeur { stop-color: #C08A2E; }
 .sable-fond { stop-color: #7A4F18; }
 
-.marque-mot { font-weight: 600; font-size: 21px; letter-spacing: -0.035em; }
+.marque-mot { font-weight: 600; font-size: 26px; letter-spacing: -0.035em; }
 
 /* Le sablier ne vit plus que dans le bandeau, en haut à gauche, et il y est
    figé : à 23 px, un grain qui tombe n'est qu'un point sale. Le mouvement du
@@ -186,7 +186,7 @@ img { max-width: 100%; }
 .lien-nav {
   color: var(--doux);
   text-decoration: none;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   padding: 6px 0;
   border-bottom: 1px solid transparent;
@@ -385,7 +385,7 @@ body .msb-dot { width: 11px; height: 11px; }
 .anime .vu { opacity: 1; transform: none; }
 
 .bouton-plein { background-color: var(--encre); color: var(--papier); }
-.bouton-contour { background-color: transparent; color: var(--encre); border: 1px solid var(--encre); }
+.bouton-contour { background-color: transparent; color: var(--encre); border: 1px solid var(--encre); font-size: 18px; padding: 15px 28px; }
 .bouton-large { padding: 19px 38px; font-size: 19px; }
 
 /* ---------- Lueur : la seule couleur de la page ---------- */
@@ -432,7 +432,10 @@ body .msb-dot { width: 11px; height: 11px; }
    de l'écran reste à la tempête, le texte arrive dessous. */
 .hero {
   position: relative;
-  padding: clamp(28px, 4vw, 52px) var(--marge) clamp(56px, 8vw, 96px);
+  /* Même gouttière que le bandeau, et pas la colonne centrée : le titre doit
+     commencer à l'aplomb du logo. Dans une colonne de 1280 px centrée, il
+     repartait vers le milieu dès que l'écran dépassait cette largeur. */
+  padding: clamp(28px, 4vw, 52px) clamp(18px, 2.6vw, 40px) clamp(56px, 8vw, 96px);
   min-height: min(84vh, 880px);
   display: flex;
   align-items: flex-end;
@@ -443,8 +446,8 @@ body .msb-dot { width: 11px; height: 11px; }
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: var(--colonne);
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -528,8 +531,20 @@ h1 em, h2 em {
 .bulle { max-width: 84%; padding: 13px 17px; border-radius: 18px; }
 .bulle p { font-size: 17px; line-height: 1.5; }
 .heure { display: block; font-size: 13px; color: #8C8579; margin-top: 6px; }
-.bulle-client { align-self: flex-end; background: #F1EDE6; border-bottom-right-radius: 6px; }
-.bulle-agent { align-self: flex-start; background: #FBF2E8; border-bottom-left-radius: 6px; }
+/* Le client écrit en blanc, l'agent dans le sable. Les deux teintes étaient
+   trop proches : on ne voyait plus qui parlait. */
+.bulle-client {
+  align-self: flex-end;
+  background: #FFFFFF;
+  border: 1px solid var(--trait);
+  border-bottom-right-radius: 6px;
+}
+.bulle-agent {
+  align-self: flex-start;
+  background: #F4DFB6;
+  border-bottom-left-radius: 6px;
+}
+.bulle-agent .heure { color: #7A6338; }
 
 .conversation-pied { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid #EFEBE4; padding-top: 15px; margin-top: 4px; font-size: 16px; font-weight: 500; }
 .jeton { background: var(--encre); color: var(--papier); padding: 7px 15px; border-radius: 999px; font-size: 15px; }
@@ -564,10 +579,34 @@ h1 em, h2 em {
 
 /* ---------- Méthode ---------- */
 
-.etapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px); margin-top: clamp(30px, 4vw, 52px); }
-.etapes li { border-top: 1px solid var(--encre); padding-top: 16px; }
-.etape-numero { font-size: 15px; font-weight: 500; color: var(--accent); }
-.etapes h3 { font-size: 21px; font-weight: 700; margin: 10px 0 7px; }
+/* Le trait seul avec un petit numéro faisait maigre. Le numéro devient un
+   grand chiffre de sable posé derrière le titre, et le filet se remplit d'or
+   au survol — on retrouve le geste des boutons. */
+.etapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px); margin-top: clamp(34px, 4.4vw, 58px); }
+
+.etapes li {
+  position: relative;
+  padding-top: 26px;
+  background-image: linear-gradient(to right, var(--or) 0%, var(--or) 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: 0 0;
+  box-shadow: inset 0 2px 0 var(--trait);
+  transition: background-size 620ms cubic-bezier(.16, .84, .3, 1);
+}
+.etapes li:hover { background-size: 100% 2px; }
+
+.etape-numero {
+  display: block;
+  font-size: clamp(44px, 4.4vw, 62px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--or-clair);
+  transition: color 420ms ease;
+}
+.etapes li:hover .etape-numero { color: var(--or); }
+.etapes h3 { font-size: 22px; font-weight: 700; margin: 14px 0 8px; }
 .etapes p { font-size: 17px; color: var(--doux); line-height: 1.5; }
 
 /* ---------- Tarifs ---------- */
@@ -582,11 +621,14 @@ h1 em, h2 em {
   background-size: 100% 0%;
   background-position: 50% 100%;
   border: 1px solid var(--trait);
-  border-radius: 20px;
-  padding: clamp(22px, 2.4vw, 30px);
+  border-radius: 22px;
+  padding: clamp(28px, 3vw, 40px);
+  min-height: clamp(220px, 22vw, 290px);
   display: flex;
   flex-direction: column;
   gap: 16px;
+  text-decoration: none;
+  color: inherit;
   transition:
     background-size 560ms cubic-bezier(.16, .84, .3, 1),
     border-color 320ms ease,
@@ -599,9 +641,19 @@ h1 em, h2 em {
 }
 .offre h3 { transition: color 320ms ease; }
 .offre:hover h3 { color: var(--accent); }
-.offre h3 { font-size: 22px; font-weight: 700; }
-.offre p { font-size: 17px; color: var(--doux); line-height: 1.5; }
-.offre .prix { margin-top: auto; color: var(--encre); font-weight: 500; font-size: 18px; }
+.offre h3 { font-size: clamp(23px, 2vw, 27px); font-weight: 700; }
+.offre p { font-size: 18px; color: var(--doux); line-height: 1.55; }
+.offre .prix {
+  margin-top: auto;
+  color: var(--encre);
+  font-weight: 500;
+  font-size: 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.fleche { transition: transform 420ms cubic-bezier(.16, .84, .3, 1); color: var(--accent); }
+.offre:hover .fleche { transform: translateX(7px); }
 .offre-vedette { border-color: var(--or); }
 
 /* ---------- Questions ---------- */

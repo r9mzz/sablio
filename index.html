@@ -24,7 +24,7 @@
      dix minutes et on se retrouve avec le nouveau HTML sur l'ancienne CSS :
      police d'avant, accordéon non stylé, menu sans hiérarchie.
      À incrémenter à chaque modification de styles.css. -->
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <!-- Posé avant le premier rendu : la mise en scène est conditionnée à cette
      classe, donc les blocs qui montent à l'écran partent déjà masqués plutôt
      que d'apparaître puis disparaître. Sans JavaScript, rien n'est masqué. -->
@@ -95,7 +95,7 @@
     <div class="lueur" aria-hidden="true"></div>
     <div class="hero-contenu">
       <h1>Le site qui répond quand vous <em>dormez</em>.</h1>
-      <p class="chapo">Il répond, qualifie la demande, et pose le rendez-vous dans votre agenda.</p>
+      <p class="chapo">Il répond, qualifie la demande et pose le rendez-vous. <strong>Vous récupérez les heures que vous y passiez.</strong></p>
       <div class="hero-actions">
         <a class="bouton bouton-plein bouton-large" href="#agent" data-agent>Essayer l'agent</a>
         <p class="mention">Quatre maquettes gratuites avant de signer.</p>
@@ -159,18 +159,19 @@
     <h2>Des sites faits pour vendre, pas pour décorer.</h2>
     <div class="galerie">
       <figure class="vignette vignette-large">
-        <div class="vignette-image" role="img" aria-label="Capture du site Sweet Délices"></div>
-        <figcaption><strong>Sweet Délices</strong><span>Pâtisserie — site &amp; commandes</span></figcaption>
+        <div class="vignette-image" role="img" aria-label="Maquette à venir"></div>
+        <figcaption><strong>[MAQUETTE 1]</strong><span>Pâtisserie — commandes</span></figcaption>
       </figure>
       <figure class="vignette">
-        <div class="vignette-image" role="img" aria-label="Capture à venir"></div>
-        <figcaption><strong>Sous accord de confidentialité</strong><span>Restauration — réservations</span></figcaption>
+        <div class="vignette-image" role="img" aria-label="Maquette à venir"></div>
+        <figcaption><strong>[MAQUETTE 2]</strong><span>Restauration — réservations</span></figcaption>
       </figure>
       <figure class="vignette">
-        <div class="vignette-image" role="img" aria-label="Capture à venir"></div>
-        <figcaption><strong>Sous accord de confidentialité</strong><span>Artisan — devis automatisés</span></figcaption>
+        <div class="vignette-image" role="img" aria-label="Maquette à venir"></div>
+        <figcaption><strong>[MAQUETTE 3]</strong><span>Artisan — devis</span></figcaption>
       </figure>
     </div>
+    <p class="mention">[À REMPLACER PAR LES VRAIES CAPTURES]</p>
   </section>
 
   <section class="section" id="methode">
@@ -180,7 +181,7 @@
       <li>
         <span class="etape-numero">01</span>
         <h3>L'échange</h3>
-        <p>Vingt minutes au téléphone.</p>
+        <p>Deux ou trois messages, pas un rendez-vous.</p>
       </li>
       <li>
         <span class="etape-numero">02</span>
@@ -204,21 +205,21 @@
     <p class="oeil">04 — Prestations</p>
     <h2>Chaque commerce a ses besoins. <em>Chaque devis aussi.</em></h2>
     <div class="offres">
-      <article class="offre">
+      <a class="offre" href="#contact" data-agent>
         <h3>Site agentique</h3>
         <p>Le site, l'agent dedans, les rendez-vous dans votre agenda.</p>
-        <p class="prix">Sur devis</p>
-      </article>
-      <article class="offre">
+        <span class="prix">Sur devis <span class="fleche" aria-hidden="true">→</span></span>
+      </a>
+      <a class="offre" href="#contact" data-agent>
         <h3>L'agent seul</h3>
         <p>Votre site vous plaît ? On y greffe l'agent, sans y toucher.</p>
-        <p class="prix">Sur devis</p>
-      </article>
-      <article class="offre offre-vedette">
+        <span class="prix">Sur devis <span class="fleche" aria-hidden="true">→</span></span>
+      </a>
+      <a class="offre offre-vedette" href="#contact" data-agent>
         <h3>Le suivi</h3>
         <p>Chaque mois : les conversations relues, l'agent corrigé.</p>
-        <p class="prix">Sur demande</p>
-      </article>
+        <span class="prix">Sur demande <span class="fleche" aria-hidden="true">→</span></span>
+      </a>
     </div>
     <p class="mention">Le devis arrive après le premier échange. Les maquettes, elles, sont gratuites.</p>
   </section>
@@ -240,21 +241,21 @@
 
       <details class="question">
         <summary>
-          <span>Et si je veux répondre moi-même ?</span>
+          <span>Qu'est-ce que j'ai à faire, moi ?</span>
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="reponse">
-          <p>Depuis votre téléphone, quand vous voulez. Dès que vous écrivez, l'agent se tait.</p>
+          <p>Deux ou trois messages au départ, vos informations, et vous choisissez une maquette. Ensuite vous n'y touchez plus : les demandes vous arrivent déjà remplies, il ne reste qu'à rappeler le client.</p>
         </div>
       </details>
 
       <details class="question">
         <summary>
-          <span>Je suis propriétaire de quoi, à la fin ?</span>
+          <span>Ça marche pour mon métier ?</span>
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="reponse">
-          <p>Du site, du domaine, des accès et des conversations. Tout est à votre nom dès le premier jour.</p>
+          <p>Si vous recevez toujours les mêmes questions — horaires, prix, disponibilités, devis — oui. Restauration, artisanat, beauté, automobile, événementiel : ce sont les métiers où le téléphone sonne pendant qu'on travaille.</p>
         </div>
       </details>
     </div>
@@ -263,8 +264,8 @@
   <section class="final" id="contact">
     <div class="lueur lueur-basse" aria-hidden="true"></div>
     <div class="final-contenu">
-      <h2>Le temps ne s'écoule plus. <em>Il s'accumule.</em></h2>
-      <p class="chapo">Dites-moi ce que vous vendez. Je vous montre quatre maquettes.</p>
+      <h2>Combien d'heures par semaine passez-vous à répondre <em>aux mêmes questions</em> ?</h2>
+      <p class="chapo">Sablio s'en charge. Vous faites autre chose.</p>
       <div class="final-actions">
         <a class="bouton bouton-plein bouton-large" href="#contact" data-agent>Recevoir mes 4 maquettes</a>
         <p class="coordonnees">Écrivez à <strong>[TON EMAIL]</strong> — ou sur Instagram, <strong>@sablio.fr</strong></p>
@@ -280,10 +281,10 @@
   <span><a href="#haut">Haut de page</a></span>
 </footer>
 
-<script src="assets/sable.js?v=7"></script>
-<script src="assets/motion.js?v=7"></script>
-<script src="assets/assistant.js?v=7"></script>
-<script src="assets/assistant-sablio.js?v=7"></script>
+<script src="assets/sable.js?v=8"></script>
+<script src="assets/motion.js?v=8"></script>
+<script src="assets/assistant.js?v=8"></script>
+<script src="assets/assistant-sablio.js?v=8"></script>
 
 </body>
 </html>
