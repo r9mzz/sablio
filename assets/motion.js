@@ -93,14 +93,14 @@
      donc que le visiteur ait commencé à descendre. */
   if (window.matchMedia('(max-width: 560px)').matches) {
     var guetteur = function () {
-      if (window.scrollY > 320) {
+      if (window.scrollY > 160) {
         window.removeEventListener('scroll', guetteur);
         amorcer();
       }
     };
     window.addEventListener('scroll', guetteur, { passive: true });
   } else {
-    setTimeout(amorcer, 5200);
+    setTimeout(amorcer, 2000);
   }
 
   /* ---------------- Les apparitions ---------------- */

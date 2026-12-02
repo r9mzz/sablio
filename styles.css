@@ -379,15 +379,15 @@ body .msb-dot { width: 11px; height: 11px; }
 .agent-amorce {
   position: fixed;
   right: 22px;
-  bottom: 84px;
+  bottom: 92px;
   z-index: 89;
-  max-width: 272px;
-  padding: 16px 18px;
-  border-radius: 18px 18px 6px 18px;
+  max-width: 330px;
+  padding: 20px 22px;
+  border-radius: 20px 20px 6px 20px;
   background: var(--surface);
   border: 1px solid var(--trait);
-  box-shadow: 0 18px 44px rgba(26, 23, 19, 0.18);
-  font-size: 16px;
+  box-shadow: 0 20px 50px rgba(26, 23, 19, 0.2);
+  font-size: 17px;
   line-height: 1.45;
   opacity: 0;
   transform: translateY(10px) scale(.97);
@@ -396,7 +396,7 @@ body .msb-dot { width: 11px; height: 11px; }
   transition: opacity 460ms ease, transform 520ms cubic-bezier(.16, .84, .3, 1);
 }
 .agent-amorce.visible { opacity: 1; transform: none; pointer-events: auto; }
-.agent-amorce strong { display: block; font-weight: 600; margin-bottom: 3px; }
+.agent-amorce strong { display: block; font-weight: 600; font-size: 18px; margin-bottom: 5px; }
 .agent-amorce span { color: var(--doux); }
 .agent-amorce button {
   position: absolute;
@@ -466,7 +466,7 @@ body .msb-dot { width: 11px; height: 11px; }
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: min(640px, 50%);
+  max-width: min(900px, 54%);
   margin: 0;
   text-align: left;
   display: flex;
@@ -474,8 +474,10 @@ body .msb-dot { width: 11px; height: 11px; }
   align-items: flex-start;
   gap: clamp(18px, 2.2vw, 28px);
 }
-.hero h1 { font-size: clamp(40px, 4.6vw, 72px); max-width: 14ch; }
-.hero .chapo { max-width: 42ch; font-size: clamp(17px, 1.3vw, 19px); }
+/* Le plafond du clamp suit l'écran : bloqué à 72 px, le titre paraissait
+   minuscule sur un 2 000 px alors qu'il remplissait un 1 400 px. */
+.hero h1 { font-size: clamp(44px, 5.6vw, 106px); max-width: 13ch; }
+.hero .chapo { max-width: 40ch; font-size: clamp(18px, 1.5vw, 23px); }
 
 /* Le filet sous le titre : il tient le bloc ensemble et donne sa largeur à
    la composition, comme sur monsite.studio. */
