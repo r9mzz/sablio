@@ -30,14 +30,31 @@ Pour enrichir les réponses : ajouter une entrée dans `SAVOIR`, avec ses mots-c
 
 ## L'identité
 
-- **Fond** blanc chaud `#F7F5F1`, **encre** `#141210`, **gris** `#6E675E`
-- **Une seule couleur : le sable.** Doré clair `#EFD08A` en surface, or `#C99A2E`, bronze `#8A6212` en profondeur. Pour le texte, `#7E5E12`, qui passe les contrastes sur le fond clair.
-- Les boutons sont noirs. La couleur ne sert qu'au sable du logo, à la lueur derrière les titres et à un mot par grand titre.
-- **Une seule famille** : Schibsted Grotesk, en 800 pour les titres et 500 pour le reste.
+Toute la palette est **relevée au compte-gouttes sur `img/sablier.jpg`**, la photo du sablier. Le fond de la page est celui du fond de la photo, et les trois étages du sable sont ceux de l'objet. C'est pour cela que l'image se pose dans la page sans découpe ni détourage.
 
-## Le logo
+| Rôle | Valeur | Relevé sur |
+|---|---|---|
+| Papier | `#ECE6DA` | le fond de la photo |
+| Encre | `#1A1713` | — |
+| Gris | `#6B6256` | — |
+| Sable, surface | `#AF9874` | le cône de la chambre haute |
+| Sable, cœur | `#84613F` | le monticule du bas |
+| Sable, fond | `#503A28` | la base du monticule |
+| Laiton | `#946D38` | la monture basse |
+| Accent texte | `#6E5026` | — |
 
-Le sablier coule en continu : le sable descend d'une chambre à l'autre sur huit secondes, sa teinte dérive du doré au bronze, puis le sablier se retourne et recommence. Tout est en CSS, dans `styles.css` (`@keyframes retourner`, `vider`, `remplir`, `teinte-surface`, `teinte-fond`, `couler`).
+Les boutons sont noirs. La couleur ne sert qu'au sable, à la lueur derrière les titres et à un mot par grand titre.
+
+**Une seule famille** : Schibsted Grotesk, en 800 pour les titres et 500 pour le reste.
+
+## Les deux sabliers
+
+La page en montre deux, et c'est voulu : chacun fait ce que l'autre ne sait pas faire.
+
+1. **La photo ouvre la page** (`img/sablier.jpg`, 103 Ko). Elle porte le premium et la matière — le verre, le laiton, le grain du sable. Un masque radial fond les bords du carré dans le papier.
+2. **Le dessin ferme la page**, dans la section finale, et c'est lui qui vit. Le sable descend d'une chambre à l'autre sur huit secondes, les trois étages de teinte dérivent sur 8, 11 et 13 secondes — trois durées qui ne se resynchronisent jamais — puis le verre bascule avec sa propre courbe d'accélération et ça recommence. Une seconde nappe de lueur respire sur le même cycle de onze secondes, donc le fond de la page change de nuance en même temps que le sable.
+
+Le dessin est aussi le signe du bandeau, en petit. Tout est en CSS, dans `styles.css` (`@keyframes retourner`, `vider`, `remplir`, `teinte-surface`, `teinte-coeur`, `teinte-fond`, `couler`, `tomber`, `respire`).
 
 L'animation s'arrête d'elle-même si le visiteur a demandé moins de mouvement dans son système (`prefers-reduced-motion`).
 

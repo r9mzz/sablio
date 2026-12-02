@@ -8,6 +8,7 @@
 <meta property="og:title" content="Sablio — le site qui répond quand vous dormez">
 <meta property="og:description" content="Des sites web agentiques pour les commerces et les indépendants.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://r9mzz.github.io/sablio/img/sablier.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
@@ -60,39 +61,9 @@
     <div class="lueur" aria-hidden="true"></div>
     <div class="lueur lueur-chaude" aria-hidden="true"></div>
     <div class="hero-contenu">
-      <span class="sablier-hero" aria-hidden="true">
-        <svg viewBox="0 0 100 120" focusable="false">
-          <defs>
-            <linearGradient id="sable-hero" x1="0" y1="1" x2="0" y2="0">
-              <stop class="sable-fond" offset="0%"></stop>
-              <stop class="sable-coeur" offset="52%"></stop>
-              <stop class="sable-haut" offset="100%"></stop>
-            </linearGradient>
-            <clipPath id="haute-hero"><path d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15 Z"></path></clipPath>
-            <clipPath id="basse-hero"><path d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105 Z"></path></clipPath>
-            <linearGradient id="reflet" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".55"></stop>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
-            </linearGradient>
-          </defs>
-          <g clip-path="url(#haute-hero)">
-            <rect class="grain-haut" x="20" y="15" width="60" height="45" fill="url(#sable-hero)"></rect>
-            <rect class="reflet" x="29" y="15" width="7" height="45" fill="url(#reflet)"></rect>
-          </g>
-          <g clip-path="url(#basse-hero)">
-            <rect class="grain-bas" x="20" y="60" width="60" height="45" fill="url(#sable-hero)"></rect>
-            <rect class="reflet" x="29" y="60" width="7" height="45" fill="url(#reflet)"></rect>
-          </g>
-          <circle class="grain g1" cx="50" cy="62" r="1.5"></circle>
-          <circle class="grain g2" cx="50" cy="62" r="1.2"></circle>
-          <circle class="grain g3" cx="50" cy="62" r="1"></circle>
-          <line class="filet" x1="50" y1="57" x2="50" y2="67"></line>
-          <path class="verre" d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15"></path>
-          <path class="verre" d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105"></path>
-          <rect class="monture" x="17" y="7" width="66" height="8" rx="4"></rect>
-          <rect class="monture" x="17" y="105" width="66" height="8" rx="4"></rect>
-        </svg>
-      </span>
+      <figure class="sablier-photo">
+        <img src="img/sablier.jpg" alt="Un sablier de verre et de laiton, le sable en train de tomber d'une chambre à l'autre" width="1024" height="1024">
+      </figure>
       <h1>Le site qui répond quand vous <em>dormez</em>.</h1>
       <p class="chapo">Il renseigne vos clients, qualifie les demandes et pose les rendez-vous dans votre agenda. La nuit, le dimanche, pendant le coup de feu.</p>
       <a class="bouton bouton-plein bouton-large" href="#agent" data-agent>Essayer l'agent</a>
@@ -253,6 +224,39 @@
     <div class="lueur lueur-basse" aria-hidden="true"></div>
     <div class="lueur lueur-basse lueur-chaude" aria-hidden="true"></div>
     <div class="final-contenu">
+      <span class="sablier-anime" aria-hidden="true">
+        <svg viewBox="0 0 100 120" focusable="false">
+          <defs>
+            <linearGradient id="sable-fin" x1="0" y1="1" x2="0" y2="0">
+              <stop class="sable-fond" offset="0%"></stop>
+              <stop class="sable-coeur" offset="52%"></stop>
+              <stop class="sable-haut" offset="100%"></stop>
+            </linearGradient>
+            <clipPath id="haute-fin"><path d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15 Z"></path></clipPath>
+            <clipPath id="basse-fin"><path d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105 Z"></path></clipPath>
+            <linearGradient id="reflet-fin" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".5"></stop>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#haute-fin)">
+            <rect class="grain-haut" x="20" y="15" width="60" height="45" fill="url(#sable-fin)"></rect>
+            <rect class="reflet" x="29" y="15" width="7" height="45" fill="url(#reflet-fin)"></rect>
+          </g>
+          <g clip-path="url(#basse-fin)">
+            <rect class="grain-bas" x="20" y="60" width="60" height="45" fill="url(#sable-fin)"></rect>
+            <rect class="reflet" x="29" y="60" width="7" height="45" fill="url(#reflet-fin)"></rect>
+          </g>
+          <circle class="grain g1" cx="50" cy="62" r="1.5"></circle>
+          <circle class="grain g2" cx="50" cy="62" r="1.2"></circle>
+          <circle class="grain g3" cx="50" cy="62" r="1"></circle>
+          <line class="filet" x1="50" y1="57" x2="50" y2="67"></line>
+          <path class="verre" d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15"></path>
+          <path class="verre" d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105"></path>
+          <rect class="monture" x="17" y="7" width="66" height="8" rx="4"></rect>
+          <rect class="monture" x="17" y="105" width="66" height="8" rx="4"></rect>
+        </svg>
+      </span>
       <h2>Le temps ne s'écoule plus. <em>Il s'accumule.</em></h2>
       <p class="chapo">Dites-moi ce que vous vendez. Je vous montre quatre pages d'accueil, sans engagement et sans prix.</p>
       <div class="final-actions">

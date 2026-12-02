@@ -3,17 +3,21 @@
    Le sable est doré en surface, bronze en profondeur, et il tombe en continu. */
 
 :root {
-  --papier: #F7F5F1;
-  --surface: #FFFFFF;
-  --encre: #141210;
-  --doux: #6E675E;
-  --trait: #E2DDD4;
-  --creme: #ECE8E0;
+  /* Relevés au compte-gouttes sur la photo du sablier (img/sablier.jpg) :
+     le fond, le laiton et les trois étages du sable viennent de l'objet
+     lui-même, pour que la photo se pose dans la page sans découpe. */
+  --papier: #ECE6DA;
+  --surface: #F7F3EA;
+  --encre: #1A1713;
+  --doux: #6B6256;
+  --trait: #D9D2C3;
+  --creme: #E2DACB;
 
-  --or-clair: #EFD08A;
-  --or: #C99A2E;
-  --bronze: #8A6212;
-  --accent: #7E5E12;
+  --or-clair: #AF9874;
+  --or: #84613F;
+  --bronze: #503A28;
+  --laiton: #946D38;
+  --accent: #6E5026;
 
   --marge: clamp(20px, 5vw, 72px);
   --colonne: 1280px;
@@ -66,24 +70,40 @@ img { max-width: 100%; }
 /* Les trois étages du sable. Chacun dérive à son rythme, donc la teinte
    d'ensemble ne se répète jamais tout à fait : doré en surface, bronze au
    cœur, brun au fond. */
-.sable-haut { stop-color: #EFD08A; }
-.sable-coeur { stop-color: #B07E22; }
-.sable-fond { stop-color: #6B4A12; }
+.sable-haut { stop-color: #AF9874; }
+.sable-coeur { stop-color: #84613F; }
+.sable-fond { stop-color: #503A28; }
 
 .marque-mot { font-weight: 700; font-size: 20px; letter-spacing: -0.03em; }
 
-/* Le grand sablier du hero : le même dessin, en signature. */
-.sablier-hero { display: block; width: clamp(88px, 13vw, 158px); margin-bottom: clamp(10px, 2vw, 22px); }
-.sablier-hero svg { display: block; width: 100%; height: auto; overflow: visible; }
-.sablier-hero .verre { stroke-width: 3.4; }
-.sablier-hero .filet { stroke-width: 2.2; }
+/* La photo du sablier ouvre la page. Son fond a été relevé au
+   compte-gouttes et reporté sur --papier, donc l'image se pose sans découpe ;
+   le masque radial achève de fondre les bords du carré. */
+.sablier-photo {
+  margin: 0 0 clamp(4px, 1.5vw, 14px);
+  width: clamp(150px, 19vw, 236px);
+  max-width: 100%;
+}
+.sablier-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 70% 76% at 50% 48%, #000 56%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 76% at 50% 48%, #000 56%, transparent 100%);
+}
+
+/* Le sablier dessiné ferme la page : c'est lui qui coule et qui se retourne. */
+.sablier-anime { display: block; width: clamp(84px, 11vw, 132px); margin-bottom: clamp(10px, 2vw, 22px); }
+.sablier-anime svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sablier-anime .verre { stroke-width: 3.4; }
+.sablier-anime .filet { stroke-width: 2.2; }
 
 .grain { fill: #B07E22; opacity: 0; }
 
 /* Le retournement a son propre rythme : le sable tombe à vitesse constante,
    le verre bascule avec une accélération, comme une vraie pièce qu'on retourne. */
 .marque-signe svg,
-.sablier-hero svg {
+.sablier-anime svg {
   animation: retourner 8s cubic-bezier(.7, 0, .25, 1) infinite;
   transform-box: fill-box;
   transform-origin: 50% 50%;
@@ -112,19 +132,19 @@ img { max-width: 100%; }
   84%, 100% { transform: translateY(0); }
 }
 @keyframes teinte-surface {
-  0%, 100% { stop-color: #F2D9A4; }
-  33% { stop-color: #D9AE45; }
-  66% { stop-color: #C08A2A; }
+  0%, 100% { stop-color: #C2AC88; }
+  33% { stop-color: #AF9874; }
+  66% { stop-color: #9A8260; }
 }
 @keyframes teinte-coeur {
-  0%, 100% { stop-color: #B07E22; }
-  40% { stop-color: #8A6212; }
-  70% { stop-color: #A06E1C; }
+  0%, 100% { stop-color: #946D38; }
+  40% { stop-color: #84613F; }
+  70% { stop-color: #6E5026; }
 }
 @keyframes teinte-fond {
-  0%, 100% { stop-color: #6B4A12; }
-  45% { stop-color: #4F360D; }
-  75% { stop-color: #7A5416; }
+  0%, 100% { stop-color: #503A28; }
+  45% { stop-color: #3D2B1C; }
+  75% { stop-color: #5E4530; }
 }
 @keyframes couler {
   0%, 2% { opacity: 0; }
@@ -140,7 +160,7 @@ img { max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marque-signe svg, .sablier-hero svg,
+  .marque-signe svg, .sablier-anime svg,
   .grain-haut, .grain-bas,
   .sable-haut, .sable-coeur, .sable-fond,
   .filet, .grain, .lueur-chaude { animation: none; }
@@ -193,9 +213,9 @@ img { max-width: 100%; }
   aspect-ratio: 3 / 2;
   transform: translateX(-50%);
   background: radial-gradient(ellipse at center,
-    rgba(239, 208, 138, 0.70) 0%,
-    rgba(201, 154, 46, 0.22) 42%,
-    rgba(247, 245, 241, 0) 72%);
+    rgba(214, 192, 154, 0.75) 0%,
+    rgba(148, 109, 56, 0.20) 42%,
+    rgba(236, 230, 218, 0) 72%);
   pointer-events: none;
   z-index: 0;
 }
@@ -205,9 +225,9 @@ img { max-width: 100%; }
    sable : le fond de la page change de nuance en même temps que le sablier. */
 .lueur-chaude {
   background: radial-gradient(ellipse at center,
-    rgba(176, 126, 34, 0.42) 0%,
-    rgba(107, 74, 18, 0.16) 44%,
-    rgba(247, 245, 241, 0) 72%);
+    rgba(148, 109, 56, 0.40) 0%,
+    rgba(80, 58, 40, 0.15) 44%,
+    rgba(236, 230, 218, 0) 72%);
   opacity: 0;
   animation: respire 11s ease-in-out infinite;
 }
@@ -220,7 +240,7 @@ img { max-width: 100%; }
 
 /* ---------- Hero ---------- */
 
-.hero { position: relative; padding: clamp(56px, 10vw, 130px) var(--marge) clamp(60px, 9vw, 110px); overflow: hidden; }
+.hero { position: relative; padding: clamp(28px, 4vw, 52px) var(--marge) clamp(48px, 7vw, 76px); overflow: hidden; }
 .hero-contenu {
   position: relative;
   z-index: 1;
@@ -230,13 +250,13 @@ img { max-width: 100%; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: clamp(18px, 2.2vw, 26px);
 }
-.hero h1 { font-size: clamp(42px, 7.4vw, 82px); line-height: 0.98; }
+.hero h1 { font-size: clamp(40px, 6.6vw, 74px); line-height: 0.98; }
 
 h1 em, h2 em {
   font-style: normal;
-  background: linear-gradient(100deg, var(--or-clair) 0%, var(--or) 45%, var(--bronze) 100%);
+  background: linear-gradient(100deg, #8A6436 0%, #6E5026 48%, #4A351F 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
