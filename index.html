@@ -49,7 +49,7 @@
     <a href="#travaux">Travaux</a>
     <a href="#methode">Méthode</a>
     <a href="#tarifs">Tarifs</a>
-    <a class="bouton bouton-plein" href="#contact">Parler à l'agent</a>
+    <a class="bouton bouton-plein" href="#contact" data-agent>Parler à l'agent</a>
   </nav>
 </header>
 
@@ -60,7 +60,7 @@
     <div class="hero-contenu">
       <h1>Le site qui répond quand vous <em>dormez</em>.</h1>
       <p class="chapo">Il renseigne vos clients, qualifie les demandes et pose les rendez-vous dans votre agenda. La nuit, le dimanche, pendant le coup de feu.</p>
-      <a class="bouton bouton-plein bouton-large" href="#agent">Essayer l'agent</a>
+      <a class="bouton bouton-plein bouton-large" href="#agent" data-agent>Essayer l'agent</a>
       <ul class="preuves">
         <li>4 maquettes avant de signer</li>
         <li>En ligne en deux semaines</li>
@@ -110,6 +110,8 @@
           <span class="jeton">2 min</span>
         </div>
       </div>
+
+      <p class="demo-essai">Cette conversation est un exemple. <button type="button" class="lien-agent" data-agent>Posez-lui vos propres questions</button> — il répond tout de suite.</p>
 
       <aside class="demo-notes">
         <div class="note">
@@ -218,7 +220,7 @@
       <h2>Le temps ne s'écoule plus. <em>Il s'accumule.</em></h2>
       <p class="chapo">Dites-moi ce que vous vendez. Je vous montre quatre pages d'accueil, sans engagement et sans prix.</p>
       <div class="final-actions">
-        <a class="bouton bouton-plein bouton-large" href="#contact">Recevoir mes 4 maquettes</a>
+        <a class="bouton bouton-plein bouton-large" href="#contact" data-agent>Recevoir mes 4 maquettes</a>
         <p class="coordonnees">Écrivez à <strong>[TON EMAIL]</strong> — ou sur Instagram, <strong>@sablio.fr</strong></p>
       </div>
     </div>
@@ -231,6 +233,9 @@
   <span>sablio.com</span>
   <span><a href="#haut">Haut de page</a></span>
 </footer>
+
+<script src="assets/assistant.js"></script>
+<script src="assets/assistant-sablio.js"></script>
 
 </body>
 </html>

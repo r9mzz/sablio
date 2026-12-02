@@ -228,6 +228,18 @@ h1 em, h2 em {
 .conversation-pied { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid #EFEBE4; padding-top: 15px; margin-top: 4px; font-size: 16px; font-weight: 500; }
 .jeton { background: var(--encre); color: var(--papier); padding: 7px 15px; border-radius: 999px; font-size: 15px; }
 
+.demo-essai { flex: 1 1 100%; order: 3; font-size: 17px; color: var(--doux); }
+.lien-agent {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  padding: 0;
+  cursor: pointer;
+}
+.lien-agent:hover { color: var(--encre); }
+
 .demo-notes { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .note { border: 1px solid var(--trait); border-radius: 18px; padding: 22px; }
 .note-chiffre { font-size: 34px; font-weight: 800; letter-spacing: -0.035em; }
