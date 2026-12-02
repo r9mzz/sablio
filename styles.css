@@ -455,9 +455,9 @@ body .msb-dot { width: 11px; height: 11px; }
      dans la moitié de la largeur : le reste de l'écran est laissé vide.
      Collé au bord et étalé sur deux tiers, le bloc n'avait plus d'air autour.
      La hauteur est 100vh moins le bandeau, sinon le bas sort de l'écran. */
-  /* La marge gauche vaut environ 14 % de la largeur : le bloc est franchement
+  /* La marge gauche vaut environ 21 % de la largeur : le bloc est franchement
      décalé vers l'intérieur, et ce n'est plus un texte posé contre le bord. */
-  padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 112px) clamp(56px, 8vw, 96px) clamp(24px, 14vw, 300px);
+  padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 112px) clamp(56px, 8vw, 96px) clamp(24px, 21vw, 430px);
   min-height: calc(100vh - 118px);
   display: flex;
   align-items: center;
