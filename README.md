@@ -100,6 +100,20 @@ Trois pièges résolus au passage, à ne pas réintroduire :
 - Le bandeau porte `z-index: 90`, au-dessus du panneau : sans ça le burger passe dessous et on ne peut plus refermer ce qu'on vient d'ouvrir.
 - **Pas de verrou de défilement sur `body`.** Le passer en `overflow: hidden` en fait un conteneur de défilement dimensionné par la vague de 190 vw, et le bandeau centré par `margin: 0 auto` se décalait de 146 px hors écran. Le panneau couvre tout, il n'y a rien à verrouiller.
 
+### Le sable dans l'interface
+
+Le sable ne reste pas en fond, il se retrouve dans les gestes :
+
+- **Les boutons se remplissent par le bas.** Le haut du dégradé s'efface, donc la crête n'est pas une ligne nette qui remonte mais un tas qui s'amoncelle, et la courbe part vite puis se pose.
+- **Les cartes de prestation prennent le sable au survol** : un voile doré monte, le filet passe à l'or, le titre se réchauffe.
+- **Le mot fort des titres dérive** du brun profond à l'or clair, au rythme publié par le canvas.
+
+### La mise en page
+
+- Le bandeau est **pleine largeur**, pas dans la colonne : sur un grand écran le logo se retrouvait à 360 px du bord.
+- Le hero se pose **en bas à gauche** (`min-height` + `align-items: flex-end`) : le haut de l'écran reste à la tempête.
+- **Aucun filet entre les sections.** C'est le vide qui les sépare ; les traits gris en travers revenaient à souligner chaque respiration.
+
 ### Les apparitions
 
 Les titres et les blocs montent de 18 px en entrant dans l'écran, via un `IntersectionObserver`. La liste des blocs concernés est dans `motion.js`, pas en attributs dans le HTML.

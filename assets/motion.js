@@ -47,6 +47,43 @@
     });
   }
 
+  /* ---------------- L'amorce de l'agent ----------------
+     Le lanceur seul se confond avec un bouton de cookies. Une phrase posée
+     au-dessus, quelques secondes après l'arrivée, dit ce qu'il fait. */
+
+  setTimeout(function () {
+    if (document.querySelector('.msb-panel.msb-open')) return;
+
+    var bulle = document.createElement('div');
+    bulle.className = 'agent-amorce';
+    bulle.innerHTML = '<strong>Une question sur votre site ?</strong>'
+      + '<span>Posez-la-moi en toutes lettres, je réponds tout de suite.</span>'
+      + '<button type="button" aria-label="Fermer">×</button>';
+    document.body.appendChild(bulle);
+
+    requestAnimationFrame(function () { bulle.classList.add('visible'); });
+
+    var fermer = function () {
+      bulle.classList.remove('visible');
+      setTimeout(function () { bulle.remove(); }, 600);
+    };
+
+    bulle.querySelector('button').addEventListener('click', function (e) {
+      e.stopPropagation();
+      fermer();
+    });
+
+    /* Cliquer la bulle ouvre l'agent, comme le lanceur. */
+    bulle.addEventListener('click', function () {
+      if (window.__msb) window.__msb.open();
+      fermer();
+    });
+
+    /* Et elle s'efface dès que l'agent s'ouvre par ailleurs. */
+    var lanceur = document.querySelector('.msb-launcher');
+    if (lanceur) lanceur.addEventListener('click', fermer);
+  }, 5200);
+
   /* ---------------- Les apparitions ---------------- */
 
   /* Les blocs qui montent à l'entrée dans l'écran. La liste est ici et non en

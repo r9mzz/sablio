@@ -98,7 +98,7 @@
   /* La rafale : un front qui traverse l'écran de gauche à droite, encore et
      encore, et dont l'intensité enfle puis retombe. */
   function front(t) {
-    var cycle = 13000;
+    var cycle = 7600;
     return ((t % cycle) / cycle) * (L + 900) - 450;
   }
 
@@ -122,8 +122,10 @@
 
       /* Proximité du front : les grains qu'il traverse sont plus visibles et
          filent plus vite. Ailleurs, ils ne font que flotter. */
+      /* Le souffle porte loin : réglé trop serré, la tempête n'était visible
+         que sur une bande et le reste de l'écran paraissait vide. */
       var d = Math.abs(g.x - fx);
-      var souffle = Math.max(0, 1 - d / 520);
+      var souffle = Math.max(0, 1 - d / 1100);
       souffle *= souffle;
 
       var poussee = vent(t, g.y) * (1 + souffle * 3.2) / g.masse;
@@ -136,7 +138,9 @@
       if (g.x - g.r > L) g.x = -g.r;
       if (g.x + g.r < 0) g.x = L + g.r;
 
-      var a = g.alpha * (0.5 + souffle * 0.7);
+      /* Le plancher est haut : hors rafale, les grains doivent rester
+         nettement visibles, sinon on ne comprend pas que c'est du sable. */
+      var a = g.alpha * (0.78 + souffle * 0.5);
       if (a < 0.035) continue;
       if (a > 1) a = 1;
 
@@ -164,10 +168,12 @@
     var position = Math.max(0, Math.min(100, (fx / Math.max(L, 1)) * 100));
     racine.style.setProperty('--vent', position.toFixed(1));
 
-    var chaleur = 0.5 + 0.5 * Math.sin(t * 0.00042);
-    var r = Math.round(138 + chaleur * 48);
-    var v = Math.round(92 + chaleur * 44);
-    var b = Math.round(28 + chaleur * 22);
+    /* L'écart entre les deux bouts est large à dessein : resserré, la dérive
+       du mot fort passait inaperçue. Il va du brun profond à l'or clair. */
+    var chaleur = 0.5 + 0.5 * Math.sin(t * 0.00082);
+    var r = Math.round(110 + chaleur * 112);
+    var v = Math.round(70 + chaleur * 102);
+    var b = Math.round(20 + chaleur * 66);
     racine.style.setProperty('--sable-vif', 'rgb(' + r + ',' + v + ',' + b + ')');
 
     image = requestAnimationFrame(dessiner);
