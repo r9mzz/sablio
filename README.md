@@ -49,12 +49,17 @@ Les boutons sont noirs. La couleur ne sert qu'au sable, à la lueur derrière le
 
 ## Les deux sabliers
 
-La page en montre deux, et c'est voulu : chacun fait ce que l'autre ne sait pas faire.
+Il y en a deux, et chacun fait ce que l'autre ne sait pas faire.
 
-1. **La photo ouvre la page** (`img/sablier.jpg`, 103 Ko). Elle porte le premium et la matière — le verre, le laiton, le grain du sable. Un masque radial fond les bords du carré dans le papier.
-2. **Le dessin ferme la page**, dans la section finale, et c'est lui qui vit. Le sable descend d'une chambre à l'autre sur huit secondes, les trois étages de teinte dérivent sur 8, 11 et 13 secondes — trois durées qui ne se resynchronisent jamais — puis le verre bascule avec sa propre courbe d'accélération et ça recommence. Une seconde nappe de lueur respire sur le même cycle de onze secondes, donc le fond de la page change de nuance en même temps que le sable.
+1. **La photo est le logo**, en haut à gauche du bandeau. `img/sablier.jpg` est la source ; `img/marque-32.png`, `-64` et `-180` en sont des recadrages serrés sur l'objet, qui servent aussi de favicon et d'icône iOS. Elle porte la matière — le verre, le laiton, le grain.
+2. **Le dessin ouvre la page**, en grand dans le hero, et c'est lui qui vit. Le sable descend d'une chambre à l'autre sur huit secondes, les trois étages de teinte dérivent sur 8, 11 et 13 secondes — trois durées qui ne se resynchronisent jamais — puis le verre bascule avec sa propre courbe d'accélération et ça recommence. Une seconde nappe de lueur respire sur le même cycle de onze secondes, donc le fond de la page change de nuance en même temps que le sable.
 
-Le dessin est aussi le signe du bandeau, en petit. Tout est en CSS, dans `styles.css` (`@keyframes retourner`, `vider`, `remplir`, `teinte-surface`, `teinte-coeur`, `teinte-fond`, `couler`, `tomber`, `respire`).
+Tout le mouvement est en CSS, dans `styles.css` (`@keyframes retourner`, `vider`, `remplir`, `teinte-surface`, `teinte-coeur`, `teinte-fond`, `couler`, `tomber`, `respire`).
+
+## Deux pièges déjà rencontrés
+
+- **Le mode sombre forcé.** Chrome sur Android assombrit d'office les pages qui ne déclarent rien : le papier devenait noir et le titre en dégradé virait au rouge illisible. Corrigé par `color-scheme: light` sur `:root` et `<meta name="color-scheme" content="light">`. Ne pas les retirer.
+- **La lueur tranchée.** Un `overflow: hidden` sur `.hero` coupait la nappe au ras du bandeau et laissait une ligne horizontale en travers de l'écran. Elle doit pouvoir remonter derrière le bandeau ; c'est `overflow-x` sur `body` qui retient le débordement latéral.
 
 L'animation s'arrête d'elle-même si le visiteur a demandé moins de mouvement dans son système (`prefers-reduced-motion`).
 
