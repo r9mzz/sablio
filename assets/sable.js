@@ -136,10 +136,12 @@
     var t = maintenant - debut;
     placerDunes(t);
 
-    /* Le curseur, rattrapé avec du retard. */
+    /* Le curseur, rattrapé avec juste ce qu'il faut de retard. À 0,12 la tache
+       claire se faisait distancer et paraissait décrochée ; à 0,34 elle colle
+       au curseur tout en gardant une traîne. */
     if (souris.actif) {
-      souris.tx += (souris.x - souris.tx) * 0.12;
-      souris.ty += (souris.y - souris.ty) * 0.12;
+      souris.tx += (souris.x - souris.tx) * 0.34;
+      souris.ty += (souris.y - souris.ty) * 0.34;
     }
 
     ctx.clearRect(0, 0, L, H);

@@ -451,34 +451,22 @@ body .msb-dot { width: 11px; height: 11px; }
    de l'écran reste à la tempête, le texte arrive dessous. */
 .hero {
   position: relative;
-  /* Même gouttière que le bandeau, et pas la colonne centrée : le titre doit
-     commencer à l'aplomb du logo. Dans une colonne de 1280 px centrée, il
-     repartait vers le milieu dès que l'écran dépassait cette largeur. */
-  padding: clamp(28px, 4vw, 52px) clamp(18px, 2.6vw, 40px) clamp(56px, 8vw, 96px);
-
-  /* Un quadrillage de trois sur trois. Le bloc de texte occupe les deux
-     premières colonnes de la rangée basse et se cale sur l'angle inférieur
-     gauche de cette case : ni collé au bord, ni ramené vers le milieu. */
-  /* 100vh moins la hauteur du bandeau : sinon le hero commence sous lui et
-     sa rangée basse tombe juste en dessous de l'écran, emportant le bouton. */
+  /* Calé à gauche mais avec une vraie marge, centré en hauteur, et contenu
+     dans la moitié de la largeur : le reste de l'écran est laissé vide.
+     Collé au bord et étalé sur deux tiers, le bloc n'avait plus d'air autour.
+     La hauteur est 100vh moins le bandeau, sinon le bas sort de l'écran. */
+  padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 112px) clamp(56px, 8vw, 96px);
   min-height: calc(100vh - 118px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* Les deux rangées hautes se partagent le vide, la rangée basse se règle
-     sur son contenu. Avec trois rangées égales, un bloc de 470 px en imposait
-     1 400 à la grille et le bouton tombait sous l'écran. */
-  grid-template-rows: 1fr 1fr auto;
+  display: flex;
+  align-items: center;
 }
 /* Aligné à gauche, sur toute la colonne : centré, le hero donnait une page
    de téléphone agrandie au milieu d'un grand écran. */
 .hero-contenu {
   position: relative;
   z-index: 1;
-  grid-column: 1 / 3;
-  grid-row: 3;
-  align-self: end;
   width: 100%;
-  max-width: none;
+  max-width: min(640px, 50%);
   margin: 0;
   text-align: left;
   display: flex;
@@ -486,8 +474,30 @@ body .msb-dot { width: 11px; height: 11px; }
   align-items: flex-start;
   gap: clamp(18px, 2.2vw, 28px);
 }
-.hero h1 { font-size: clamp(46px, 8.4vw, 108px); max-width: 13ch; }
-.hero .chapo { max-width: 46ch; }
+.hero h1 { font-size: clamp(40px, 4.6vw, 72px); max-width: 14ch; }
+.hero .chapo { max-width: 42ch; font-size: clamp(17px, 1.3vw, 19px); }
+
+/* Le filet sous le titre : il tient le bloc ensemble et donne sa largeur à
+   la composition, comme sur monsite.studio. */
+.filet-hero {
+  width: 100%;
+  height: 1px;
+  background: var(--trait);
+  margin: clamp(4px, 1vw, 10px) 0;
+}
+
+.lien-souligne {
+  color: var(--encre);
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--encre);
+  transition: color 240ms ease, border-color 240ms ease;
+}
+.lien-souligne:hover { color: var(--accent); border-color: var(--or); }
+
+.bouton .fleche { margin-left: 4px; }
 
 .hero-actions {
   display: flex;
@@ -771,8 +781,8 @@ h1 em, h2 em {
   .vignette-large { grid-column: span 1; }
   .etapes { grid-template-columns: 1fr; }
   /* Sur téléphone, le quadrillage n'a plus de sens : une seule colonne. */
-  .hero { min-height: calc(100vh - 120px); grid-template-columns: 1fr; }
-  .hero-contenu { grid-column: 1; grid-row: 3; }
+  .hero { min-height: calc(100vh - 120px); }
+  .hero-contenu { max-width: none; }
   .hero-contenu, .final-contenu { text-align: left; align-items: flex-start; }
   .trainee { display: none; }
   .bouton-large { width: 100%; }

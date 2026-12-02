@@ -24,7 +24,7 @@
      dix minutes et on se retrouve avec le nouveau HTML sur l'ancienne CSS :
      police d'avant, accordéon non stylé, menu sans hiérarchie.
      À incrémenter à chaque modification de styles.css. -->
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <!-- Posé avant le premier rendu : la mise en scène est conditionnée à cette
      classe, donc les blocs qui montent à l'écran partent déjà masqués plutôt
      que d'apparaître puis disparaître. Sans JavaScript, rien n'est masqué. -->
@@ -97,10 +97,11 @@
   <section class="hero" id="haut">
     <div class="hero-contenu">
       <h1>Le site qui répond quand vous <em>dormez</em>.</h1>
+      <div class="filet-hero" aria-hidden="true"></div>
       <p class="chapo">Il répond, qualifie la demande et pose le rendez-vous. <strong>Vous récupérez les heures que vous y passiez.</strong></p>
       <div class="hero-actions">
-        <a class="bouton bouton-plein bouton-large" href="#agent" data-agent>Essayer l'agent</a>
-        <p class="mention">Quatre maquettes gratuites avant de signer.</p>
+        <a class="bouton bouton-plein bouton-large" href="#agent" data-agent>Essayer l'agent <span class="fleche" aria-hidden="true">→</span></a>
+        <a class="lien-souligne" href="#methode">Voir la méthode</a>
       </div>
     </div>
   </section>
@@ -265,7 +266,7 @@
 
   <section class="final" id="contact">
     <div class="final-contenu">
-      <h2>Tout ce qui vous prend du temps, <em>votre site peut le faire</em>.</h2>
+      <h2>Tout ce qui vous prend du temps, <em>nous pouvons le faire à votre place</em>.</h2>
       <p class="chapo">Répondre, qualifier, chiffrer, poser les rendez-vous, relancer ceux qui n'ont pas répondu. Pendant que vous travaillez.</p>
       <div class="final-actions">
         <a class="bouton bouton-plein bouton-large" href="#contact" data-agent>Recevoir mes 4 maquettes</a>
@@ -282,10 +283,10 @@
   <span><a href="#haut">Haut de page</a></span>
 </footer>
 
-<script src="assets/sable.js?v=9"></script>
-<script src="assets/motion.js?v=9"></script>
-<script src="assets/assistant.js?v=9"></script>
-<script src="assets/assistant-sablio.js?v=9"></script>
+<script src="assets/sable.js?v=10"></script>
+<script src="assets/motion.js?v=10"></script>
+<script src="assets/assistant.js?v=10"></script>
+<script src="assets/assistant-sablio.js?v=10"></script>
 
 </body>
 </html>

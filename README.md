@@ -125,7 +125,9 @@ Le sable ne reste pas en fond, il se retrouve dans les gestes :
 ### La mise en page
 
 - Le bandeau est **pleine largeur**, pas dans la colonne : sur un grand écran le logo se retrouvait à 360 px du bord.
-- Le hero est bâti sur un **quadrillage de trois sur trois**. Le bloc de texte occupe les deux premières colonnes de la rangée basse et se cale sur l'angle inférieur gauche de cette case. Deux pièges : il prend la gouttière du bandeau et non la colonne centrée de 1280 px (sinon le titre repart vers le milieu sur grand écran) ; et la rangée basse se dimensionne sur son contenu (`1fr 1fr auto`) — avec trois rangées égales, un bloc de 470 px imposait 1 400 px à la grille et le bouton tombait sous l'écran.
+- **Le hero suit la composition de monsite.studio** : bloc calé à gauche avec une vraie marge (80 px sur grand écran, pas collé au bord), **centré en hauteur**, et tenu dans la moitié de la largeur — 40 % en pratique, donc 860 px de vide à droite. Titre, filet, sous-titre, puis deux actions : une pilule pleine et un lien souligné.
+
+  Trois états ont été essayés avant celui-ci : centré (page de téléphone agrandie), collé au bord gauche (sans air), et un quadrillage de trois sur trois dont le bloc occupait la rangée basse (trop bas, et trois rangées égales imposaient 1 400 px de hauteur à la grille). Celui-ci est le bon.
 - Dans la conversation, **le client écrit en blanc et l'agent dans le sable**. Les deux teintes d'avant étaient trop proches : on ne voyait plus qui parlait.
 - **Aucun filet entre les sections.** C'est le vide qui les sépare ; les traits gris en travers revenaient à souligner chaque respiration.
 
