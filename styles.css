@@ -455,7 +455,9 @@ body .msb-dot { width: 11px; height: 11px; }
      dans la moitié de la largeur : le reste de l'écran est laissé vide.
      Collé au bord et étalé sur deux tiers, le bloc n'avait plus d'air autour.
      La hauteur est 100vh moins le bandeau, sinon le bas sort de l'écran. */
-  padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 112px) clamp(56px, 8vw, 96px);
+  /* La marge gauche vaut environ 14 % de la largeur : le bloc est franchement
+     décalé vers l'intérieur, et ce n'est plus un texte posé contre le bord. */
+  padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 112px) clamp(56px, 8vw, 96px) clamp(24px, 14vw, 300px);
   min-height: calc(100vh - 118px);
   display: flex;
   align-items: center;
@@ -613,13 +615,16 @@ h1 em, h2 em {
 
 /* ---------- Travaux ---------- */
 
-.galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); margin-top: clamp(30px, 4vw, 52px); }
-.vignette { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+/* Deux colonnes, la première vignette prenant toute la largeur : à quatre
+   colonnes, chaque capture tenait dans 300 px et on n'y voyait rien. */
+.galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px); margin-top: clamp(30px, 4vw, 52px); }
+.vignette { margin: 0; display: flex; flex-direction: column; gap: 18px; }
 .vignette-large { grid-column: span 2; }
-.vignette-image { aspect-ratio: 4 / 3; background: var(--creme); border-radius: 16px; }
-.vignette figcaption { display: flex; flex-direction: column; gap: 4px; }
-.vignette figcaption strong { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-.vignette figcaption span { font-size: 16px; color: var(--doux); }
+.vignette-large .vignette-image { aspect-ratio: 16 / 9; }
+.vignette-image { aspect-ratio: 4 / 3; background: var(--creme); border-radius: 20px; }
+.vignette figcaption { display: flex; flex-direction: column; gap: 5px; }
+.vignette figcaption strong { font-size: clamp(19px, 1.6vw, 23px); font-weight: 700; letter-spacing: -0.025em; }
+.vignette figcaption span { font-size: 17px; color: var(--doux); }
 
 /* ---------- Méthode ---------- */
 
@@ -783,7 +788,8 @@ h1 em, h2 em {
   .vignette-large { grid-column: span 1; }
   .etapes { grid-template-columns: 1fr; }
   /* Sur téléphone, le quadrillage n'a plus de sens : une seule colonne. */
-  .hero { min-height: calc(100vh - 120px); }
+  /* Sur téléphone, pas de décalage : la largeur manque déjà. */
+  .hero { min-height: calc(100vh - 120px); padding-left: 24px; }
   .hero-contenu { max-width: none; }
   .hero-contenu, .final-contenu { text-align: left; align-items: flex-start; }
   .trainee { display: none; }
