@@ -1,351 +1,337 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Sans cette ligne, Chrome sur Android inverse de force toute la page :
-     le papier devient noir et le titre en dégradé vire au rouge illisible. -->
-<meta name="color-scheme" content="light">
-<title>Sablio — le site qui répond quand vous dormez</title>
-<meta name="description" content="Sablio conçoit des sites web agentiques pour les commerces et les indépendants : un site qui renseigne vos clients, qualifie les demandes et pose les rendez-vous dans votre agenda, 24 h sur 24.">
-<meta property="og:title" content="Sablio — le site qui répond quand vous dormez">
-<meta property="og:description" content="Des sites web agentiques pour les commerces et les indépendants.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://r9mzz.github.io/sablio/img/sablier.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-<!-- Favicon vectoriel : net à toutes les tailles, contrairement à un
-     recadrage de la photo, qui devient illisible sous 48 px. -->
+<title>Sablio</title>
+<meta name="description" content="Sablio construit des agents ia qui répondent, trient et relancent à votre place.">
 <link rel="icon" type="image/svg+xml" href="img/marque.svg">
 <link rel="apple-touch-icon" href="img/marque-180.png">
-<!-- Le numéro de version force le navigateur à reprendre la feuille de style
-     à chaque mise en ligne. Sans lui, GitHub Pages la sert en cache pendant
-     dix minutes et on se retrouve avec le nouveau HTML sur l'ancienne CSS :
-     police d'avant, accordéon non stylé, menu sans hiérarchie.
-     À incrémenter à chaque modification de styles.css. -->
-<link rel="stylesheet" href="styles.css?v=15">
-<!-- Posé avant le premier rendu : la mise en scène est conditionnée à cette
-     classe, donc les blocs qui montent à l'écran partent déjà masqués plutôt
-     que d'apparaître puis disparaître. Sans JavaScript, rien n'est masqué. -->
-<script>document.documentElement.classList.add('anime');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : calme, sûr, peu de mots, tout en minuscules comme une maison de design (esprit tekiyo).
+   IDEA   : le sablier. le temps qui file chez le client, que les agents lui rendent.
+   PICTURE: la peinture des dunes au sablier doré, plein écran, qui suit la souris ; du sable qui passe.
+   COLOUR : sable clair dominant, brun d'encre, or du sablier en accent ; la nuit = même idée, brun profond.
+   TYPE   : inter 400/500 serré (-0.05em) ; variante #serif : cormorant garamond pour les titres.
+   LAYOUT : coins fixés (logo, menu, contact), contenu centré étroit, beaucoup d'air. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f0e6,#15110c);--bg2:light-dark(#efe5d4,#1d1710);--ink:light-dark(#2a2118,#f1e7d6);
+ --mute:light-dark(rgba(42,33,24,.58),rgba(241,231,214,.6));--line:light-dark(rgba(42,33,24,.12),rgba(241,231,214,.14));
+ --or:light-dark(#a8741f,#e0b05c);--pill:light-dark(rgba(255,250,240,.62),rgba(30,24,16,.55));
+ --titre:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.serif{--titre:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.03em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--or);color:#fff}
+
+/* coins fixés */
+.coin{position:fixed;z-index:20;display:flex;gap:6px;align-items:center}
+.c-hg{top:20px;left:max(3vw,16px)}.c-hd{top:20px;right:max(3vw,16px)}.c-bd{bottom:20px;right:max(3vw,16px)}.c-bg{bottom:22px;left:max(3vw,16px)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 15px;border-radius:99px;background:var(--pill);border:1px solid var(--line);
+ backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);font-size:13.5px;text-decoration:none;color:var(--ink);transition:background .3s,transform .3s}
+.pill:hover{background:light-dark(rgba(255,250,240,.9),rgba(40,32,22,.8))}
+.pill:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.pill.verre-liquide{background:light-dark(rgba(255,250,240,.45),rgba(30,24,16,.4))}
+.logo{gap:10px;padding:0 16px 0 8px}
+.logo svg{width:22px;height:22px}
+.nav{gap:2px;padding:0 4px}.nav a{padding:8px 11px;border-radius:99px;text-decoration:none;opacity:.75}.nav a:hover{opacity:1}
+.c-bg{font-size:12.5px;color:var(--mute);transition:opacity .4s}
+.point{width:6px;height:6px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 var(--or);animation:pouls 2.4s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* accueil */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#d9b47a}
+.couche{position:absolute;inset:-3%;will-change:transform;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.couche img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,70% 50%);display:block;filter:saturate(1.02)}
+.couche canvas,.vent{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vent{z-index:2}
+.voile{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,236,210,.42),rgba(250,236,210,0) 55%),linear-gradient(0deg,var(--bg) 0,transparent 16%)}
+.texte{position:absolute;z-index:3;left:max(8vw,22px);top:50%;translate:0 -58%;max-width:min(460px,80vw);color:#2a1e12;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.texte h1{font:500 clamp(44px,6.4vw,92px)/1 var(--titre);letter-spacing:-.06em;margin:0 0 18px}
+:root.serif .texte h1{font-weight:400;letter-spacing:-.03em;font-size:clamp(52px,7.4vw,108px)}
+.texte p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.45;color:rgba(42,30,18,.72);text-wrap:balance}
+.texte .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.texte .pill{color:#2a1e12;background:rgba(255,248,235,.55);border-color:rgba(60,40,15,.14)}
+.pill.plein{background:#2a1e12;color:#f6ecda;border-color:#2a1e12}.pill.plein:hover{background:#3b2a19}
+.defile{position:absolute;z-index:3;left:50%;bottom:26px;translate:-50% 0;font-size:12px;color:rgba(42,30,18,.6);display:flex;flex-direction:column;align-items:center;gap:8px}
+.defile i{width:1px;height:34px;background:linear-gradient(rgba(42,30,18,.5),transparent);animation:goutte 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes goutte{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* sections */
+.band{padding:clamp(64px,9vw,130px) max(6vw,20px)}
+.etroit{max-width:640px;margin:0 auto}
+.large{max-width:1080px;margin:0 auto}
+.manifeste{text-align:center;font:400 clamp(24px,3vw,38px)/1.25 var(--titre);letter-spacing:-.045em;text-wrap:balance;margin:0 auto}
+:root.serif .manifeste{letter-spacing:-.02em;font-size:clamp(28px,3.4vw,44px)}
+.manifeste span{color:var(--mute)}
+.etiq{font-size:13px;color:var(--mute);margin:0 0 14px}
+h2{font:500 clamp(30px,3.6vw,48px)/1.05 var(--titre);letter-spacing:-.055em;margin:0 0 18px;text-wrap:balance}
+:root.serif h2{font-weight:400;letter-spacing:-.02em;font-size:clamp(36px,4.2vw,56px)}
+.intro{color:var(--mute);max-width:520px;margin:0}
+
+.agents{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:start}
+.liste{margin-top:44px;border-top:1px solid var(--line)}
+.ag{border-bottom:1px solid var(--line)}
+.ag button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:20px 2px;cursor:pointer;min-height:44px}
+.ag svg{width:22px;height:22px;stroke:var(--or);fill:none;stroke-width:1.4}
+.ag b{font-weight:500;font-size:17px}
+.ag small{font-size:13px;color:var(--mute);white-space:nowrap}
+.ag .plus{display:block;max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .4s;opacity:0;color:var(--mute);padding-left:42px}
+.ag.ouvert .plus{max-height:160px;opacity:1;padding-bottom:20px}
+
+.chat{position:sticky;top:96px;border-radius:28px;background:var(--bg2);border:1px solid var(--line);padding:18px;box-shadow:0 30px 60px -30px rgba(80,50,10,.28)}
+.chat header{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.chat header svg{width:28px;height:28px}
+.chat header span{color:var(--mute);font-size:12.5px;margin-left:auto;display:flex;align-items:center;gap:6px}
+.fil{display:flex;flex-direction:column;gap:10px;padding:18px 4px 6px;min-height:340px}
+.bulle{max-width:84%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.45;opacity:0;translate:0 8px;transition:opacity .5s,translate .5s}
+.bulle.vu{opacity:1;translate:0 0}
+.bulle.cl{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:6px}
+.bulle.ia{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bulle.note{align-self:center;background:none;color:var(--mute);font-size:12.5px;padding:2px}
+.tape{align-self:flex-start;display:none;gap:4px;padding:12px 14px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.tape.on{display:flex}.tape i{width:5px;height:5px;border-radius:50%;background:var(--mute);animation:saut 1s infinite}
+.tape i:nth-child(2){animation-delay:.15s}.tape i:nth-child(3){animation-delay:.3s}
+@keyframes saut{50%{transform:translateY(-4px)}}
+.chat .legende{font-size:12px;color:var(--mute);margin:10px 6px 2px}
+
+.etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:56px}
+.etape{padding-top:22px;border-top:1px solid var(--line)}
+.etape svg{width:44px;height:44px;margin-bottom:18px}
+.etape h3{font:500 19px/1.2 var(--titre);letter-spacing:-.04em;margin:0 0 8px}
+:root.serif .etape h3{font-size:23px;letter-spacing:-.01em}
+.etape p{margin:0;color:var(--mute);font-size:15px}
+
+.temps{background:var(--bg2)}
+.temps .large{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.tableau{aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative}
+.tableau img{width:100%;height:100%;object-fit:cover;object-position:88% 55%;transform:scale(1.25);transform-origin:88% 55%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.tableau.vu img{transform:scale(1.12)}
+.temps ul{list-style:none;padding:0;margin:28px 0 0}
+.temps li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);color:var(--mute)}
+.temps li b{color:var(--ink);font-weight:500;min-width:7.5em}
+
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 2px;display:flex;justify-content:space-between;gap:16px;font-weight:500;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--or);font-weight:400;font-size:20px;line-height:1;transition:rotate .3s}
+details[open] summary::after{rotate:45deg}
+details p{margin:0 0 22px;color:var(--mute);max-width:560px}
+
+.fin{position:relative;overflow:hidden;text-align:center;color:#f6ecda;background:#1a130c}
+.fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 80%;opacity:.38;filter:saturate(.9)}
+.fin::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent,rgba(20,14,8,.75));z-index:1}
+.fin .etroit{position:relative;z-index:2}
+.fin h2{color:#f6ecda}
+.fin p{color:rgba(246,236,218,.72);margin:0 auto 30px;max-width:440px}
+.fin .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.fin .pill{color:#f6ecda;background:rgba(255,240,215,.1);border-color:rgba(255,240,215,.2)}
+.fin .pill.clair{background:#f6ecda;color:#1a130c}
+.fin small{display:block;margin-top:26px;font-size:12.5px;color:rgba(246,236,218,.5)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px max(6vw,20px) 84px;font-size:12.5px;color:var(--mute)}
+
+/* apparitions */
+.rv{opacity:0;translate:0 22px;filter:blur(6px);transition:opacity 1s ease,translate 1s cubic-bezier(.2,.7,.2,1),filter 1s ease;transition-delay:var(--d,0s)}
+.rv.vu{opacity:1;translate:0 0;filter:none}
+
+@media(max-width:860px){.agents,.temps .large{grid-template-columns:minmax(0,1fr)}.chat{position:relative;top:0}.etapes{grid-template-columns:minmax(0,1fr)}.tableau{aspect-ratio:5/4}}
+@media(max-width:600px){
+ .nav a:not(.cta){display:none}.c-bg{display:none}
+ .hero{--pos:100% 50%}
+ .voile{background:linear-gradient(0deg,rgba(38,24,10,.82) 0,rgba(38,24,10,.55) 26%,rgba(38,24,10,0) 50%)}
+ .texte{color:#f8ecd6}.texte p{color:rgba(248,236,214,.82)}
+ .texte .pill.plein{background:#f8ecd6;color:#2a1e12;border-color:#f8ecd6}
+ .texte{top:auto;bottom:92px;translate:0 0;left:22px;right:22px}
+ .defile{display:none}
+ .ag small{display:none}.ag button{grid-template-columns:28px minmax(0,1fr)}
+ .temps li{flex-direction:column;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:0 0;filter:none}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sab" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M9 19.2c1-1.6 2-2.3 3-2.3s2 .7 3 2.3z" fill="currentColor"/></symbol>
+</svg>
 
-<canvas class="tempete" aria-hidden="true"></canvas>
-<div class="nuage nuage-1" aria-hidden="true"></div>
-<div class="nuage nuage-2" aria-hidden="true"></div>
-<div class="nuage nuage-3" aria-hidden="true"></div>
-<div class="trainee" aria-hidden="true"></div>
+<a class="coin c-hg pill logo" href="#haut" aria-label="sablio, retour en haut"><svg><use href="#sab"/></svg>sablio</a>
+<nav class="coin c-hd pill nav" aria-label="menu">
+ <a href="#agents">agents</a><a href="#methode">méthode</a><a href="#questions">questions</a><a class="cta" href="#contact" data-agent>parler à l'agent</a>
+</nav>
 
-<a class="skip" href="#contenu">Aller au contenu</a>
-
-<header class="bandeau">
-  <a class="marque" href="#haut" aria-label="Sablio, accueil">
-    <span class="marque-signe" aria-hidden="true">
-      <svg viewBox="0 0 100 120" focusable="false">
-        <defs>
-          <linearGradient id="sable" x1="0" y1="1" x2="0" y2="0">
-            <stop class="sable-fond" offset="0%"></stop>
-            <stop class="sable-coeur" offset="52%"></stop>
-            <stop class="sable-haut" offset="100%"></stop>
-          </linearGradient>
-          <clipPath id="chambre-haute"><path d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15 Z"></path></clipPath>
-          <clipPath id="chambre-basse"><path d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105 Z"></path></clipPath>
-        </defs>
-        <g clip-path="url(#chambre-haute)">
-          <rect class="grain-haut" x="20" y="15" width="60" height="45" fill="url(#sable)"></rect>
-        </g>
-        <g clip-path="url(#chambre-basse)">
-          <rect class="grain-bas" x="20" y="60" width="60" height="45" fill="url(#sable)"></rect>
-        </g>
-        <line class="filet" x1="50" y1="57" x2="50" y2="67"></line>
-        <path class="verre" d="M25,15 C25,38 41,50 50,60 C59,50 75,38 75,15"></path>
-        <path class="verre" d="M25,105 C25,82 41,70 50,60 C59,70 75,82 75,105"></path>
-        <rect class="monture" x="17" y="7" width="66" height="8" rx="4"></rect>
-        <rect class="monture" x="17" y="105" width="66" height="8" rx="4"></rect>
-      </svg>
-    </span>
-    <span class="marque-mot">Sablio</span>
-  </a>
-
-  <nav class="navigation" aria-label="Navigation principale">
-    <a class="lien-nav" href="#travaux">Travaux</a>
-    <a class="lien-nav" href="#methode">Méthode</a>
-    <a class="bouton bouton-contour" href="#contact" data-agent>Parler à l'agent</a>
-  </nav>
-
-  <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
-    <span class="burger-trait"></span>
-    <span class="burger-trait"></span>
-  </button>
+<header class="hero" id="haut">
+ <div class="couche" id="fond"><img src="img/dunes.webp" alt="peinture d'un désert doré, un grand sablier orné posé dans les dunes" fetchpriority="high"><canvas id="filet"></canvas></div>
+ <div class="voile"></div>
+ <canvas class="vent" id="vent"></canvas>
+ <div class="texte" id="texte">
+  <h1>sablio</h1>
+  <p>des agents ia qui travaillent à votre place. vous récupérez le temps qui filait.</p>
+  <div class="actions"><a class="pill plein" href="#contact" data-agent>parler à l'agent</a></div>
+ </div>
+ <div class="defile" aria-hidden="true">défiler<i></i></div>
 </header>
 
-<div class="menu-mobile" id="menu-mobile" hidden>
-  <nav class="menu-liens" aria-label="Menu">
-    <a href="#agent">La démonstration</a>
-    <a href="#travaux">Travaux</a>
-    <a href="#methode">Méthode</a>
-    <a href="#tarifs">Prestations</a>
-    <a href="#questions">Questions</a>
-  </nav>
-  <a class="bouton bouton-plein bouton-large" href="#contact" data-agent>Parler à l'agent</a>
-</div>
+<main>
+<section class="band">
+ <p class="manifeste etroit rv">chaque message sans réponse, c'est du sable qui coule. <span>nos agents s'en occupent.</span></p>
+</section>
 
-<main id="contenu">
+<section class="band" id="agents" style="padding-top:0">
+ <div class="large agents">
+  <div>
+   <p class="etiq rv">ce qu'on construit</p>
+   <h2 class="rv">quatre agents, faits pour vous.</h2>
+   <div class="liste rv" id="liste"></div>
+  </div>
+  <div class="chat rv" style="--d:.15s" aria-label="exemple de conversation avec un agent">
+   <header><svg><use href="#sab"/></svg>assistant de la boutique<span><i class="point"></i>en ligne</span></header>
+   <div class="fil" id="fil"><div class="tape" id="tape"><i></i><i></i><i></i></div></div>
+   <p class="legende">exemple pour montrer le principe, pas une vraie conversation client.</p>
+  </div>
+ </div>
+</section>
 
-  <section class="hero" id="haut">
-    <div class="hero-contenu">
-      <h1>Le site qui répond quand vous <em>dormez</em>.</h1>
-      <div class="filet-hero" aria-hidden="true"></div>
-      <p class="chapo">Il répond, qualifie la demande et pose le rendez-vous. <strong>Vous récupérez les heures que vous y passiez.</strong></p>
-      <div class="hero-actions">
-        <a class="bouton bouton-plein bouton-large" href="#agent" data-agent>Essayer l'agent <span class="fleche" aria-hidden="true">→</span></a>
-        <a class="lien-souligne" href="#methode">Voir la méthode</a>
-      </div>
-    </div>
-  </section>
+<section class="band" id="methode" style="padding-top:0">
+ <div class="large">
+  <p class="etiq rv">méthode</p>
+  <h2 class="rv">trois étapes, c'est tout.</h2>
+  <div class="etapes" id="etapes"></div>
+ </div>
+</section>
 
-  <section class="section" id="agent">
-    <p class="oeil">01 — La démonstration</p>
-    <h2>Une commande prise à 3 h 12 du matin, sans vous réveiller.</h2>
 
-    <div class="demo">
-      <div class="conversation">
-        <div class="conversation-tete">
-          <span class="conversation-titre">Exemple de conversation</span>
-          <span class="statut"><span class="pastille" aria-hidden="true"></span> En ligne</span>
-        </div>
+<section class="band" id="questions">
+ <div class="etroit">
+  <p class="etiq rv">questions</p>
+  <h2 class="rv">ce qu'on nous demande.</h2>
+  <div class="rv" id="faq" style="margin-top:36px"></div>
+ </div>
+</section>
 
-        <div class="bulle bulle-client">
-          <p>Vous faites des gâteaux pour 30 personnes ?</p>
-          <span class="heure">03:12</span>
-        </div>
-        <div class="bulle bulle-agent">
-          <p>Oui, un entremets de 28 cm. Pour quelle date ?</p>
-          <span class="heure">03:12 · Agent</span>
-        </div>
-        <div class="bulle bulle-client">
-          <p>Samedi 14.</p>
-          <span class="heure">03:13</span>
-        </div>
-        <div class="bulle bulle-agent">
-          <p>C'est libre. Un prénom, un numéro, et je bloque le créneau.</p>
-          <span class="heure">03:13 · Agent</span>
-        </div>
-        <div class="conversation-pied">
-          <span>Créneau bloqué, demande transmise</span>
-          <span class="jeton">2 min</span>
-        </div>
-      </div>
-
-      <p class="demo-essai">Cette conversation est un exemple. <button type="button" class="lien-agent" data-agent>Posez-lui vos propres questions</button> — il répond tout de suite.</p>
-
-      <aside class="demo-notes">
-        <div class="note">
-          <p class="note-chiffre">0 min</p>
-          <p class="note-libelle">de votre temps</p>
-        </div>
-        <div class="note">
-          <p class="note-chiffre">24 h / 24</p>
-          <p class="note-libelle">boutique fermée comprise</p>
-        </div>
-        <div class="note note-texte">
-          <p>Ce qu'il ignore, il ne l'invente pas : il vous le passe.</p>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section" id="travaux">
-    <p class="oeil">02 — Travaux</p>
-    <h2>Des sites faits pour vendre, pas pour décorer.</h2>
-    <div class="galerie">
-
-      <figure class="vignette vignette-large">
-        <div class="vignette-image ecran demo-site" role="img" aria-label="Démonstration : page d'accueil d'une pâtisserie avec l'agent en bas à droite">
-          <div class="demo-barre"><span></span><span></span><span></span></div>
-          <div class="demo-page">
-            <div class="demo-entete">
-              <span class="demo-logo">Maison Lenoir</span>
-              <span class="demo-liens"><i></i><i></i><i></i></span>
-              <span class="demo-cta">Commander</span>
-            </div>
-            <div class="demo-hero">
-              <p class="demo-titre">Pâtisserie<br>fait maison.</p>
-              <p class="demo-texte">Commandes et événements, toute la semaine.</p>
-              <span class="demo-bouton">Voir la carte</span>
-            </div>
-            <div class="demo-grille"><i></i><i></i><i></i><i></i></div>
-            <div class="demo-bulle">
-              <span class="demo-point"></span>
-              Bonjour ! Une commande pour combien de personnes ?
-            </div>
-          </div>
-        </div>
-        <figcaption><strong>Site agentique</strong><span>Démonstration — le site et l'agent, d'un seul tenant</span></figcaption>
-      </figure>
-
-      <figure class="vignette">
-        <div class="vignette-image ecran demo-greffe" role="img" aria-label="Démonstration : agent ajouté sur le site existant d'un garage">
-          <div class="demo-barre demo-barre-sombre"><span></span><span></span><span></span></div>
-          <div class="demo-page">
-            <div class="demo-entete">
-              <span class="demo-logo">Garage Vallin</span>
-              <span class="demo-cta demo-cta-rouge">Devis</span>
-            </div>
-            <div class="demo-hero">
-              <p class="demo-titre">Votre véhicule,<br>entre de bonnes mains.</p>
-              <span class="demo-bouton demo-bouton-rouge">Prendre rendez-vous</span>
-            </div>
-            <div class="demo-greffon">
-              <span class="demo-etiquette">Ajouté par Sablio</span>
-              <div class="demo-bulle demo-bulle-claire">
-                <span class="demo-point"></span>
-                Révision ou carrosserie ?
-              </div>
-            </div>
-          </div>
-        </div>
-        <figcaption><strong>L'agent seul</strong><span>Démonstration — greffé sur un site existant</span></figcaption>
-      </figure>
-
-      <figure class="vignette">
-        <div class="vignette-image ecran demo-suivi" role="img" aria-label="Démonstration : tableau de suivi des conversations et des rendez-vous">
-          <div class="demo-barre"><span></span><span></span><span></span></div>
-          <div class="demo-page">
-            <div class="demo-entete">
-              <span class="demo-logo">Suivi — novembre</span>
-            </div>
-            <div class="demo-chiffres">
-              <div><b>34</b><em>demandes</em></div>
-              <div><b>19</b><em>rendez-vous</em></div>
-              <div><b>6 h</b><em>rendues</em></div>
-            </div>
-            <ul class="demo-liste">
-              <li><span></span><i>Camille — samedi 14</i><b>Confirmé</b></li>
-              <li><span></span><i>Hugo — devis carrosserie</i><b>Transmis</b></li>
-              <li><span></span><i>Sarah — 30 personnes</i><b>Confirmé</b></li>
-            </ul>
-          </div>
-        </div>
-        <figcaption><strong>Le suivi</strong><span>Démonstration — ce qui est passé par l'agent</span></figcaption>
-      </figure>
-
-    </div>
-    <p class="mention">Ces trois écrans sont des démonstrations, pas des sites de clients. Les premières réalisations les remplaceront.</p>
-  </section>
-
-  <section class="section" id="methode">
-    <p class="oeil">03 — Méthode</p>
-    <h2>Quatre maquettes. Vous en gardez <em>une</em>.</h2>
-    <ol class="etapes">
-      <li>
-        <span class="etape-numero">01</span>
-        <h3>L'échange</h3>
-        <p>Deux ou trois messages, pas un rendez-vous.</p>
-      </li>
-      <li>
-        <span class="etape-numero">02</span>
-        <h3>Les maquettes</h3>
-        <p>Quatre pages d'accueil. Vous en gardez une.</p>
-      </li>
-      <li>
-        <span class="etape-numero">03</span>
-        <h3>L'agent</h3>
-        <p>Vos produits, vos horaires, et ses limites.</p>
-      </li>
-      <li>
-        <span class="etape-numero">04</span>
-        <h3>La mise en ligne</h3>
-        <p>Deux semaines, puis trente jours de réglages.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="section" id="tarifs">
-    <p class="oeil">04 — Prestations</p>
-    <h2>Chaque commerce a ses besoins. <em>Chaque devis aussi.</em></h2>
-    <div class="offres">
-      <a class="offre" href="#contact" data-agent>
-        <h3>Site agentique</h3>
-        <p>Le site, l'agent dedans, les rendez-vous dans votre agenda.</p>
-        <span class="prix">Sur devis <span class="fleche" aria-hidden="true">→</span></span>
-      </a>
-      <a class="offre" href="#contact" data-agent>
-        <h3>L'agent seul</h3>
-        <p>Votre site vous plaît ? On y greffe l'agent, sans y toucher.</p>
-        <span class="prix">Sur devis <span class="fleche" aria-hidden="true">→</span></span>
-      </a>
-      <a class="offre offre-vedette" href="#contact" data-agent>
-        <h3>Le suivi</h3>
-        <p>Chaque mois : les conversations relues, l'agent corrigé.</p>
-        <span class="prix">Sur demande <span class="fleche" aria-hidden="true">→</span></span>
-      </a>
-    </div>
-    <p class="mention">Le devis arrive après le premier échange. Les maquettes, elles, sont gratuites.</p>
-  </section>
-
-  <section class="section section-etroite" id="questions">
-    <p class="oeil">05 — Questions fréquentes</p>
-    <h2>Les trois questions qu'on me pose <em>toujours</em>.</h2>
-
-    <div class="faq">
-      <details class="question">
-        <summary>
-          <span>Et s'il raconte n'importe quoi à mes clients ?</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="reponse">
-          <p>Il ne travaille que sur vos informations. En dehors, il ne devine pas : il dit qu'il transmet, et il transmet. On lui apprend aussi ce qu'il n'a pas le droit de promettre.</p>
-        </div>
-      </details>
-
-      <details class="question">
-        <summary>
-          <span>Qu'est-ce que j'ai à faire, moi ?</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="reponse">
-          <p>Deux ou trois messages au départ, vos informations, et vous choisissez une maquette. Ensuite vous n'y touchez plus : les demandes vous arrivent déjà remplies, il ne reste qu'à rappeler le client.</p>
-        </div>
-      </details>
-
-      <details class="question">
-        <summary>
-          <span>Ça marche pour mon métier ?</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="reponse">
-          <p>Si vous recevez toujours les mêmes questions — horaires, prix, disponibilités, devis — oui. Restauration, artisanat, beauté, automobile, événementiel : ce sont les métiers où le téléphone sonne pendant qu'on travaille.</p>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <section class="final" id="contact">
-    <div class="final-contenu">
-      <h2>Tout ce qui vous prend du temps, <em>nous pouvons le faire à votre place</em>.</h2>
-      <p class="chapo">Répondre, qualifier, chiffrer, poser les rendez-vous, relancer ceux qui n'ont pas répondu. Pendant que vous travaillez.</p>
-      <div class="final-actions">
-        <a class="bouton bouton-plein bouton-large" href="#contact" data-agent>Recevoir mes 4 maquettes</a>
-        <p class="coordonnees">Écrivez à <strong>[TON EMAIL]</strong> — ou sur Instagram, <strong>@sablio.fr</strong></p>
-      </div>
-    </div>
-  </section>
-
+<section class="band fin" id="contact">
+ <img src="img/dunes.webp" alt="" aria-hidden="true">
+ <div class="etroit">
+  <h2 class="rv">on en parle ?</h2>
+  <p class="rv">dites-nous ce qui vous prend du temps. on vous dit franchement si un agent peut s'en charger.</p>
+  <div class="actions rv"><a class="pill clair" href="#contact" data-agent>parler à l'agent</a><a class="pill" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
+ </div>
+</section>
 </main>
+<footer><span>sablio, studio d'agents ia</span><span>mentions légales</span></footer>
 
-<footer class="pied">
-  <span>Sablio — [TA VILLE]</span>
-  <span>sablio.com</span>
-  <span><a href="#haut">Haut de page</a></span>
-</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(location.hash==='#serif')document.documentElement.classList.add('serif');
+addEventListener('hashchange',()=>document.documentElement.classList.toggle('serif',location.hash==='#serif'));
 
-<script src="assets/sable.js?v=15"></script>
-<script src="assets/motion.js?v=15"></script>
-<script src="assets/assistant.js?v=15"></script>
-<script src="assets/assistant-sablio.js?v=15"></script>
+/* contenu */
+const ico={
+ site:'<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M7 9h6M7 12h9"/>',
+ dm:'<path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H10l-4 4v-4.2A3 3 0 0 1 4 13z"/><path d="M8 9h8M8 12h5"/>',
+ devis:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ relance:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/><path d="M12 8v4l3 2"/>'
+};
+const agents=[
+ ['site','l\'assistant de votre site','répond à vos visiteurs, jour et nuit, avec vos mots.'],
+ ['dm','l\'agent instagram','répond aux questions qui reviennent, vous garde le reste.'],
+ ['devis','l\'agent devis et réservation','prépare le devis ou le créneau. vous validez.'],
+ ['relance','les relances','rappelle les clients au bon moment, sans être lourd.']
+];
+$('#liste').innerHTML=agents.map(([i,t,d],k)=>`<div class="ag${k===0?' ouvert':''}"><button aria-expanded="${k===0}"><svg viewBox="0 0 24 24">${ico[i]}</svg><b>${t}</b><small>sur devis</small></button><span class="plus">${d}</span></div>`).join('');
+$('#liste').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ag=b.parentNode,o=!ag.classList.contains('ouvert');
+ document.querySelectorAll('.ag').forEach(a=>{a.classList.remove('ouvert');a.firstChild.setAttribute('aria-expanded','false')});
+ if(o){ag.classList.add('ouvert');b.setAttribute('aria-expanded','true')}});
 
+const sab=n=>{const h=100-n*40;return`<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" style="color:var(--or)"><path d="M12 6h20M12 38h20M14 6c0 9 8 11 8 16s-8 7-8 16M30 6c0 9-8 11-8 16s8 7 8 16" stroke-linecap="round"/><clipPath id="h${n}"><path d="M14 6c0 9 8 11 8 16s-8 7-8 16h16c0-9-8-11-8-16s8-7 8-16z"/></clipPath><g clip-path="url(#h${n})" fill="currentColor" stroke="none" opacity=".75"><rect x="10" y="${6+16*(1-h/100)}" width="24" height="${16*h/100}"/><rect x="10" y="${38-16*(1-h/100)}" width="24" height="${16*(1-h/100)}"/></g></svg>`};
+$('#etapes').innerHTML=[
+ ['on écoute','un appel pour voir ce qui vous prend du temps.'],
+ ['on construit','l\'agent apprend vos mots, vos prix, vos règles. vous testez.'],
+ ['ça tourne','il travaille. ce qu\'il ne sait pas, il vous le passe.']
+].map(([t,d],k)=>`<div class="etape rv" style="--d:${k*.12}s">${sab(k)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+
+$('#faq').innerHTML=[
+ ['et s\'il ne sait pas répondre ?','il ne devine pas. il le dit au client, garde la question et vous la passe.'],
+ ['combien ça coûte ?','sur devis : le prix dépend de ce que l\'agent doit faire. on vous le donne après le premier appel, sans engagement.'],
+ ['et mes données ?','avant de lancer quoi que ce soit, on vous explique ce qui est gardé, où, et pendant combien de temps.']
+].map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('');
+
+/* apparitions */
+const vu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');vu.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+const observer=()=>document.querySelectorAll('.rv,.tableau').forEach(el=>vu.observe(el));observer();
+
+/* conversation d'exemple */
+const msgs=[['cl','bonsoir, vous livrez samedi ?'],['ia','bonsoir ! oui, samedi on livre entre 10 h et 18 h. c\'est pour combien de personnes ?'],['cl','une quinzaine, pour un anniversaire'],['ia','parfait. je vous prépare un devis : vous préférez sucré, salé ou les deux ?'],['cl','les deux 🙂'],['ia','c\'est noté. je transmets votre demande, vous aurez le devis demain matin.'],['note','demande transmise à la boutique']];
+const fil=$('#fil'),tape=$('#tape');let parti=false;
+const attendre=ms=>new Promise(r=>setTimeout(r,ms));
+async function jouer(){for(;;){fil.querySelectorAll('.bulle').forEach(b=>b.remove());
+ for(const [q,t] of msgs){if(q==='ia'){fil.appendChild(tape);tape.classList.add('on');await attendre(reduit?0:1100);tape.classList.remove('on')}
+  const b=document.createElement('div');b.className='bulle '+q;b.textContent=t;fil.insertBefore(b,tape);await attendre(30);b.classList.add('vu');await attendre(reduit?0:q==='cl'?1300:1700)}
+ if(reduit)return;await attendre(5000)}}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!parti){parti=true;o.disconnect();jouer()}},{threshold:.3}).observe(fil);
+
+/* parallaxe souris (et défilement) */
+const fond=$('#fond'),texte=$('#texte'),hero=$('.hero');let mx=0,my=0,sy=0;
+function bouger(){const p=Math.min(sy/innerHeight,1);
+ fond.style.transform=`translate3d(${mx*-18}px,${my*-12+sy*.25}px,0) scale(${1+p*.04})`;
+ texte.style.transform=`translate3d(${mx*10}px,${my*8-sy*.12}px,0)`;texte.style.opacity=1-p*1.3}
+if(!reduit){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;bouger()},{passive:true});
+ addEventListener('scroll',()=>{sy=scrollY;if(sy<innerHeight*1.2)bouger();0},{passive:true})}
+
+/* sable : filet dans le sablier + grains portés par le vent */
+const IW=1672,IH=941,COU={x:1475,y:446},TAS={y:648},HAUT={y:318};
+const filet=$('#filet'),vent=$('#vent'),cf=filet.getContext('2d'),cv=vent.getContext('2d');
+let W,H,dpr,map;
+function taille(){dpr=Math.min(devicePixelRatio||1,2);
+ for(const c of [filet,vent]){c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr}
+ const cw=filet.clientWidth,ch=filet.clientHeight,s=Math.max(cw/IW,ch/IH);
+ const pos=getComputedStyle(hero).getPropertyValue('--pos').trim()||'70% 50%';const px=parseFloat(pos)/100,py=parseFloat(pos.split(' ')[1]||'50')/100;
+ const ox=(cw-IW*s)*px,oy=(ch-IH*s)*py;map=(x,y)=>[(ox+x*s)*dpr,(oy+y*s)*dpr,s*dpr];W=vent.width;H=vent.height}
+taille();addEventListener('resize',taille);
+const grains=[],chute=[];let pointer={x:-999,y:-999};
+hero.addEventListener('pointermove',e=>{const r=vent.getBoundingClientRect();pointer={x:(e.clientX-r.left)*dpr,y:(e.clientY-r.top)*dpr}});
+hero.addEventListener('pointerleave',()=>pointer={x:-999,y:-999});
+const n=()=>Math.round(Math.min(innerWidth,1600)/9);
+function grain(debut){const [cx,cy]=map(COU.x,COU.y+120);const depuisSablier=Math.random()<.45;
+ return{x:depuisSablier?cx+(Math.random()-.5)*80*dpr:(debut?Math.random()*W:W+Math.random()*60*dpr),
+  y:depuisSablier?cy+Math.random()*180*dpr:H*(.35+Math.random()*.6),
+  vx:-(0.25+Math.random()*.9)*dpr,vy:(Math.random()-.6)*.25*dpr,r:(Math.random()*1.6+.5)*dpr,a:Math.random()*.5+.4,ph:Math.random()*6.28,
+  c:Math.random()<.5?'196,140,60':'255,240,205'}}
+for(let i=0;i<n();i++)grains.push(grain(true));
+let t=0,vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+function frame(){requestAnimationFrame(frame);if(!vis)return;t+=.016;
+ /* filet */
+ cf.clearRect(0,0,filet.width,filet.height);const [x0,y0,s]=map(COU.x,COU.y),[,y1]=map(COU.x,TAS.y);
+ cf.fillStyle='rgba(214,160,80,.55)';cf.fillRect(x0-.8*s,y0,1.6*s,y1-y0);
+ if(chute.length<70)chute.push({y:y0,v:Math.random()*2*s+1*s,dx:(Math.random()-.5)*1.4*s});
+ for(let i=chute.length-1;i>=0;i--){const g=chute[i];g.y+=g.v;g.v+=.08*s;
+  cf.fillStyle='rgba(255,226,160,.9)';cf.fillRect(x0+g.dx-.6*s,g.y,1.2*s,1.2*s);
+  if(g.y>y1){cf.fillStyle='rgba(255,235,190,.5)';cf.beginPath();cf.arc(x0+g.dx*3+(Math.random()-.5)*10*s,y1+Math.random()*2*s,1*s,0,7);cf.fill();chute.splice(i,1)}}
+ /* vent */
+ cv.clearRect(0,0,W,H);const raf=Math.sin(t*.4)*.35+1;
+ for(let i=0;i<grains.length;i++){const g=grains[i];
+  const dx=g.x-pointer.x,dy=g.y-pointer.y,d2=dx*dx+dy*dy,R=120*dpr;
+  if(d2<R*R){const f=(1-Math.sqrt(d2)/R)*.9;g.vx+=dx/Math.sqrt(d2+1)*f*dpr;g.vy+=dy/Math.sqrt(d2+1)*f*dpr}
+  g.vx+=(-(0.6)*dpr*raf-g.vx)*.02;g.vy+=(Math.sin(t+g.ph)*.12*dpr-g.vy)*.03;
+  g.x+=g.vx;g.y+=g.vy;
+  if(g.x<-20||g.y<-20||g.y>H+20)grains[i]=grain(false);
+  cv.fillStyle=`rgba(${g.c},${g.a})`;cv.beginPath();cv.arc(g.x,g.y,g.r,0,7);cv.fill()}}
+if(!reduit)frame();
+}
+</script>
+<script src="assets/assistant.js"></script>
+<script src="assets/assistant-sablio.js"></script>
+<script type="module">
+import { verre } from './assets/verre-liquide.js';
+verre('.coin.pill');verre('.texte .pill:not(.plein)');verre('.msb-launcher');
+</script>
 </body>
 </html>
