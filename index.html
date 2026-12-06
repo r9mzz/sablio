@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sablio</title>
-<meta name="description" content="Sablio construit des agents ia qui répondent, trient et relancent à votre place.">
+<meta name="description" content="Sablio crée des sites web et des agents ia qui répondent, trient et relancent à votre place.">
 <link rel="icon" type="image/svg+xml" href="img/marque.svg">
 <link rel="apple-touch-icon" href="img/marque-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,7 @@ a{color:inherit}
 .couche img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,70% 50%);display:block;filter:saturate(1.02)}
 .vent{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .vent{z-index:2}
+.vent-page{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;opacity:0;transition:opacity .9s}.vent-page.on{opacity:1}
 .voile{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,236,210,.42),rgba(250,236,210,0) 55%),linear-gradient(0deg,rgba(60,38,14,.28) 0,transparent 22%)}
 .texte{position:absolute;z-index:3;left:max(8vw,22px);top:50%;translate:0 -58%;max-width:min(460px,80vw);color:#2a1e12}
 .texte h1{font:500 clamp(44px,6.4vw,92px)/1 var(--titre);letter-spacing:-.06em;margin:0 0 18px}
@@ -88,6 +89,7 @@ h2{font:500 clamp(30px,3.6vw,48px)/1.05 var(--titre);letter-spacing:-.055em;marg
 
 .agents{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:start}
 .liste{margin-top:44px;border-top:1px solid var(--line)}
+.site-ex{margin:0}.site-ex img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block;box-shadow:0 40px 80px -40px rgba(80,50,10,.45)}.site-ex figcaption{font-size:14px;color:var(--mute);margin-top:12px}
 .ag{border-bottom:1px solid var(--line)}
 .ag button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:20px 2px;cursor:pointer;min-height:44px}
 .ag svg{width:22px;height:22px;stroke:var(--or);fill:none;stroke-width:1.4}
@@ -234,16 +236,17 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
 
 <a class="coin c-hg pill logo" href="#haut" aria-label="sablio, retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="tour"><clipPath id="vh"><path d="M7.4 3.6c.3 4 4.6 5.2 4.6 8.4 0-3.2 4.3-4.4 4.6-8.4z"/></clipPath><clipPath id="vb"><path d="M7.4 20.4c.3-4 4.6-5.2 4.6-8.4 0 3.2 4.3 4.4 4.6 8.4z"/></clipPath><g clip-path="url(#vh)"><rect class="haut" x="6" y="6" width="12" height="6" fill="#b47d24"/></g><g clip-path="url(#vb)"><rect class="bas" x="6" y="15" width="12" height="6" fill="#b47d24"/></g><line class="grain" x1="12" y1="12" x2="12" y2="20" stroke="#b47d24" stroke-width=".6"/><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g></svg>sablio</a>
 <nav class="coin c-hd pill nav" aria-label="menu">
- <a href="#agents">agents</a><a href="#methode">méthode</a><a href="#questions">questions</a><a class="cta" href="#contact" data-agent>parler à l'agent</a>
+ <a href="#agents">agents</a><a href="#sites">sites</a><a href="#methode">méthode</a><a href="#questions">questions</a><a class="cta" href="#contact" data-agent>parler à l'agent</a>
 </nav>
 
+<canvas class="vent-page" id="ventPage" aria-hidden="true"></canvas>
 <header class="hero" id="haut">
  <div class="couche" id="fond"><img src="img/dunes.webp" alt="peinture d'un désert doré, un grand sablier orné posé dans les dunes" fetchpriority="high"></div>
  <div class="voile"></div>
  <canvas class="vent" id="vent"></canvas>
  <div class="texte" id="texte">
   <h1>sablio</h1>
-  <p>des agents ia qui travaillent à votre place. vous récupérez le temps qui filait.</p>
+  <p>des sites web et des agents ia qui travaillent à votre place. vous récupérez le temps qui filait.</p>
   <div class="actions"><a class="pill plein" href="#contact" data-agent>parler à l'agent</a></div>
  </div>
  <div class="defile" aria-hidden="true">défiler<i></i></div>
@@ -274,6 +277,17 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
  </div>
 </section>
 
+<section class="band" id="sites" style="padding-top:0">
+ <div class="large agents">
+  <div>
+   <p class="etiq rv">et pas que des agents</p>
+   <h2 class="rv">on crée aussi votre site.</h2>
+   <div class="liste rv" id="liste-sites"></div>
+  </div>
+  <figure class="site-ex rv" style="--d:.15s"><img src="img/maquettes/e2-douceurs-ines.webp" alt="exemple de site pour une pâtisserie" loading="lazy"><figcaption>exemple de site, avec son agent de commande.</figcaption></figure>
+ </div>
+</section>
+
 <section class="band" id="methode" style="padding-top:0">
  <div class="large">
   <p class="etiq rv">méthode</p>
@@ -298,7 +312,7 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
   <p class="rv">écrivez-nous ce qui vous prend du temps. on vous dit franchement si un agent peut s'en charger.</p>
   <div class="actions rv"><a class="pill clair" href="#contact" data-agent>parler à l'agent</a><a class="pill" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
  </div>
- <footer><span>sablio, studio d'agents ia</span><span class="liens"><a href="mentions-legales.html" data-panneau>mentions légales</a><a href="confidentialite.html" data-panneau>confidentialité</a></span></footer>
+ <footer><span>sablio, sites web et agents ia</span><span class="liens"><a href="mentions-legales.html" data-panneau>mentions légales</a><a href="confidentialite.html" data-panneau>confidentialité</a></span></footer>
 </section>
 </main>
 
@@ -323,21 +337,27 @@ const agents=[
  ['relance','les relances','renvoie un message aux clients qui n\'ont pas répondu, au bon moment, sans être lourd.']
 ];
 $('#liste').innerHTML=agents.map(([i,t,d],k)=>`<div class="ag"><button aria-expanded="false"><svg viewBox="0 0 24 24">${ico[i]}</svg><b>${t}</b><small>sur devis</small></button><span class="plus">${d}</span></div>`).join('');
-$('#liste').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ag=b.parentNode,o=!ag.classList.contains('ouvert');
- document.querySelectorAll('.ag').forEach(a=>{a.classList.remove('ouvert');a.firstChild.setAttribute('aria-expanded','false')});
- if(o){ag.classList.add('ouvert');b.setAttribute('aria-expanded','true')}});
+const sites=[
+ ['site','le site vitrine','une page claire, à votre image, qui donne envie d\'écrire. sur téléphone d\'abord.'],
+ ['devis','le site de commande ou de réservation','vos clients choisissent, commandent ou réservent en ligne. vous recevez tout, propre.'],
+ ['relance','la refonte','votre site existe déjà mais ne vous ressemble plus : on le reprend.']
+];
+$('#liste-sites').innerHTML=sites.map(([i,t,d])=>`<div class="ag"><button aria-expanded="false"><svg viewBox="0 0 24 24">${ico[i]}</svg><b>${t}</b><small>sur devis</small></button><span class="plus">${d}</span></div>`).join('');
+document.querySelectorAll('#liste,#liste-sites').forEach(l=>l.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ag=b.parentNode,o=!ag.classList.contains('ouvert');
+ l.querySelectorAll('.ag').forEach(a=>{a.classList.remove('ouvert');a.firstChild.setAttribute('aria-expanded','false')});
+ if(o){ag.classList.add('ouvert');b.setAttribute('aria-expanded','true')}}));
 
 const sab=n=>{const h=100-n*40;return`<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" style="color:var(--or)"><path d="M12 6h20M12 38h20M14 6c0 9 8 11 8 16s-8 7-8 16M30 6c0 9-8 11-8 16s8 7 8 16" stroke-linecap="round"/><clipPath id="h${n}"><path d="M14 6c0 9 8 11 8 16s-8 7-8 16h16c0-9-8-11-8-16s8-7 8-16z"/></clipPath><g clip-path="url(#h${n})" fill="currentColor" stroke="none" opacity=".75"><rect x="10" y="${6+16*(1-h/100)}" width="24" height="${16*h/100}"/><rect x="10" y="${38-16*(1-h/100)}" width="24" height="${16*(1-h/100)}"/></g></svg>`};
 $('#etapes').innerHTML=[
  ['on échange','par message, pas d\'appel : vous nous dites ce qui vous prend du temps.'],
- ['on construit','l\'agent apprend vos mots, vos prix, vos règles. vous testez.'],
+ ['on construit','votre site, votre agent : ils apprennent vos mots, vos prix, vos règles. vous testez.'],
  ['ça tourne','il travaille. ce qu\'il ne sait pas, il vous le passe.']
 ].map(([t,d],k)=>`<div class="etape rv" style="--d:${k*.12}s">${sab(k)}<h3>${t}</h3><p>${d}</p></div>`).join('');
 
 
 $('#faq').innerHTML=[
  ['et s\'il ne sait pas répondre ?','il ne devine pas. il le dit au client, garde la question et vous la passe.'],
- ['combien ça coûte ?','sur devis : le prix dépend de ce que l\'agent doit faire. on vous le donne après un premier échange par message, sans engagement.'],
+ ['combien ça coûte ?','sur devis : le prix dépend de ce que le site ou l\'agent doit faire. on vous le donne après un premier échange par message, sans engagement.'],
  ['et mes données ?','avant de lancer quoi que ce soit, on vous explique ce qui est gardé, où, et pendant combien de temps.']
 ].map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('');
 
@@ -400,6 +420,18 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;t+=.016;
   if(g.x<-30||g.y>H+20)grains[i]=grain(false);
   cv.strokeStyle=`rgba(${g.c},${g.a})`;cv.lineWidth=g.r*2;cv.beginPath();cv.moveTo(g.x,g.y);cv.lineTo(g.x-g.vx*raf*3.5,g.y-g.vy*3.5);cv.stroke()}}
 if(!reduit)frame();
+
+/* sable sur toute la page (hors accueil) */
+{const c=$('#ventPage'),x=c.getContext('2d');let w,h,d;
+function tl(){d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;w=c.width;h=c.height}tl();addEventListener('resize',tl);
+const nb=Math.round(Math.min(innerWidth,1600)/26),G=[];
+const gr=deb=>{const v=(2.5+Math.random()*4.5)*d;return{x:deb?Math.random()*w:w+Math.random()*w*.4,y:Math.random()*h,vx:-v,vy:(Math.random()*.5+.05)*d,r:(Math.random()*.5+.25)*d,a:Math.random()*.25+.18,c:Math.random()<.8?'176,122,44':'214,170,96'}};
+for(let i=0;i<nb;i++)G.push(gr(true));
+let on=false,tt=0;new IntersectionObserver(e=>{on=!e[0].isIntersecting;c.classList.toggle('on',on)},{threshold:.05}).observe(hero);
+function f(){requestAnimationFrame(f);if(!on)return;tt+=.016;x.clearRect(0,0,w,h);const k=1+Math.sin(tt*.7)*.3;x.lineCap='round';
+ for(let i=0;i<G.length;i++){const g=G[i];g.x+=g.vx*k;g.y+=g.vy+Math.sin(tt*2+i)*.15*d;if(g.x<-30||g.y>h+20)G[i]=gr(false);
+  x.strokeStyle=`rgba(${g.c},${g.a})`;x.lineWidth=g.r*2;x.beginPath();x.moveTo(g.x,g.y);x.lineTo(g.x-g.vx*k*3.5,g.y-g.vy*3.5);x.stroke()}}
+if(!reduit)f();}
 }
 </script>
 <div class="panneau" id="panneau" aria-hidden="true"><div class="fond"></div><div class="feuille" role="dialog" aria-modal="true" aria-label="informations"><header><button class="fermer" aria-label="fermer">×</button></header><div class="contenu" id="panneau-contenu"></div></div></div>
