@@ -179,7 +179,13 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 .cote{width:min(60vw,760px);aspect-ratio:16/9;border-radius:18px;opacity:calc(var(--o,0)*.55);box-shadow:0 40px 80px -40px rgba(80,50,10,.35);transition:opacity .6s}
 .zoom-rang .cote:first-child{margin-left:-62vw}.zoom-rang .cote:last-child{margin-right:-62vw}
 .zoom-legende{margin:0;font-size:15px;color:var(--mute);opacity:var(--o,0);transition:opacity .3s}
-@media(max-width:600px){.zoom{height:150vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 220px) + 180px);aspect-ratio:3/4}.cote{display:none}}
+@media(max-width:600px){.zoom{height:150vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 200px) + 176px);aspect-ratio:16/9}.cote{display:none}}
+.zoom-carte img,.cote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.zoom-carte img{opacity:0;transition:opacity .7s}.zoom-carte img.on{opacity:1}
+button.cote{border:0;padding:0;cursor:pointer;overflow:hidden;filter:blur(2px) saturate(.9)}
+.zoom-legende{display:flex;align-items:center;gap:16px}
+.fl{width:46px;height:46px;border-radius:50%;border:1px solid rgba(42,33,24,.14);background:rgba(255,250,240,.7);color:#2a2118;font-size:17px;cursor:pointer;font-family:inherit}.fl:hover{background:#fff}
+.pts{display:flex;gap:6px}.pts button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(42,33,24,.2);cursor:pointer}.pts button.on{background:rgba(42,33,24,.7)}
 footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{color:#f6ecda}
 .panneau{position:fixed;inset:0;z-index:200;pointer-events:none}
 .panneau .fond{position:absolute;inset:0;background:rgba(26,19,12,.35);opacity:0;transition:opacity .4s}
@@ -249,8 +255,8 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
 </section>
 
 <section class="zoom" id="zoom" aria-label="le sablier">
- <div class="zoom-colle"><div class="zoom-rang"><div class="page cote" aria-hidden="true"><i></i></div><div class="zoom-carte page" id="carte" aria-label="emplacement d'une maquette"><i></i></div><div class="page cote" aria-hidden="true"><i></i></div></div>
- <p class="zoom-legende" id="legende">nos maquettes arrivent ici.</p></div>
+ <div class="zoom-colle"><div class="zoom-rang"><button class="page cote" id="prec" aria-label="maquette précédente" tabindex="-1"></button><div class="zoom-carte page" id="carte" role="region" aria-roledescription="carrousel" aria-label="exemples de sites avec agent"></div><button class="page cote" id="suiv" aria-label="maquette suivante" tabindex="-1"></button></div>
+ <p class="zoom-legende" id="legende"><button class="fl" id="fl-g" aria-label="maquette précédente">←</button><span id="leg-nom">exemple</span><span class="pts" id="pts"></span><button class="fl" id="fl-d" aria-label="maquette suivante">→</button></p></div>
 </section>
 
 <section class="band" id="agents">
@@ -366,6 +372,16 @@ function zoomer(){const r=zoom.getBoundingClientRect(),course=zoom.offsetHeight-
  const p=Math.max(0,Math.min(1,-r.top/course*1.15));const e=1-Math.pow(1-p,3);
  carte.style.setProperty('--z',e.toFixed(4));zoom.style.setProperty('--o',p>.85?1:0)}
 if(reduit){carte.style.setProperty('--z',1);zoom.style.setProperty('--o',1)}else{addEventListener('scroll',zoomer,{passive:true});addEventListener('resize',zoomer);zoomer()}
+{const M=[['t1-atelier-ondes','atelier ondes · céramiste'],['t2-maison-fauve','maison fauve · parfumerie'],['t3-cabinet-lumen','cabinet lumen · kiné et ostéo'],['t4-table-sel','sel · restaurant'],['s1-lalla-nour','lalla nour · négafa'],['s2-douceurs-ines','les douceurs d\'inès · pâtisserie'],['s3-garage-atlas','garage atlas · mécanique'],['s4-saveurs-fes','saveurs de fès · traiteur']];
+const src=n=>'img/maquettes/'+n+'.webp',carte=$('#carte'),prec=$('#prec'),suiv=$('#suiv'),nom=$('#leg-nom'),pts=$('#pts');
+const imgs=M.map(([n,t],i)=>{const im=new Image();im.src=src(n);im.alt='exemple de site avec agent : '+t;im.loading=i?'lazy':'eager';im.decoding='async';carte.appendChild(im);return im});
+const dots=M.map((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','maquette '+(i+1));b.onclick=()=>aller(i,1);pts.appendChild(b);return b});
+const pi=document.createElement('img'),si=document.createElement('img');pi.alt=si.alt='';prec.appendChild(pi);suiv.appendChild(si);
+let k=0;function aller(i){k=(i+M.length)%M.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===k));dots.forEach((d,j)=>d.classList.toggle('on',j===k));
+ nom.textContent='exemple · '+M[k][1];pi.src=src(M[(k+M.length-1)%M.length][0]);si.src=src(M[(k+1)%M.length][0]);}
+prec.onclick=$('#fl-g').onclick=()=>aller(k-1);suiv.onclick=$('#fl-d').onclick=()=>aller(k+1);
+addEventListener('keydown',e=>{if(getComputedStyle(zoom).getPropertyValue('--o').trim()!=='1')return;if(e.key==='ArrowLeft')aller(k-1);if(e.key==='ArrowRight')aller(k+1)});aller(0)}
+
 
 /* sable : grains rapides portés par le vent */
 const vent=$('#vent'),cv=vent.getContext('2d');let W,H,dpr;
