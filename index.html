@@ -38,8 +38,16 @@ a{color:inherit}
 .pill:hover{background:light-dark(rgba(255,250,240,.9),rgba(40,32,22,.8))}
 .pill:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .pill.verre-liquide{background:light-dark(rgba(255,250,240,.45),rgba(30,24,16,.4))}
-.logo{gap:10px;padding:0 16px 0 8px}
-.logo svg{width:22px;height:22px}
+.logo{gap:10px;padding:0 20px 0 10px;min-height:46px;font-size:18px;font-weight:500;letter-spacing:-.05em}
+.logo svg{width:30px;height:30px;overflow:visible}
+.logo .tour{transform-origin:12px 12px;animation:tourne 7s cubic-bezier(.7,0,.3,1) infinite}
+.logo .haut{transform-origin:12px 12px;animation:vide 7s linear infinite}
+.logo .bas{transform-origin:12px 21px;animation:remplit 7s linear infinite}
+.logo .grain{animation:coule 7s linear infinite}
+@keyframes tourne{0%,86%{rotate:0deg}100%{rotate:180deg}}
+@keyframes vide{0%{scale:1 1}84%,100%{scale:1 0}}
+@keyframes remplit{0%{scale:1 0}84%,100%{scale:1 1}}
+@keyframes coule{0%,82%{opacity:1}84%,100%{opacity:0}}
 .nav{gap:2px;padding:0 4px}.nav a{padding:8px 11px;border-radius:99px;text-decoration:none;opacity:.75}.nav a:hover{opacity:1}
 .c-bg{font-size:12.5px;color:var(--mute);transition:opacity .4s}
 .point{width:6px;height:6px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 var(--or);animation:pouls 2.4s infinite}
@@ -47,20 +55,21 @@ a{color:inherit}
 
 /* accueil */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#d9b47a}
-.couche{position:absolute;inset:-3%;will-change:transform;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.couche{position:absolute;inset:0}
 .couche img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,70% 50%);display:block;filter:saturate(1.02)}
-.couche canvas,.vent{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vent{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .vent{z-index:2}
-.voile{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,236,210,.42),rgba(250,236,210,0) 55%),linear-gradient(0deg,var(--bg) 0,transparent 16%)}
-.texte{position:absolute;z-index:3;left:max(8vw,22px);top:50%;translate:0 -58%;max-width:min(460px,80vw);color:#2a1e12;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.voile{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,236,210,.42),rgba(250,236,210,0) 55%),linear-gradient(0deg,rgba(60,38,14,.28) 0,transparent 22%)}
+.texte{position:absolute;z-index:3;left:max(8vw,22px);top:50%;translate:0 -58%;max-width:min(460px,80vw);color:#2a1e12}
 .texte h1{font:500 clamp(44px,6.4vw,92px)/1 var(--titre);letter-spacing:-.06em;margin:0 0 18px}
 :root.serif .texte h1{font-weight:400;letter-spacing:-.03em;font-size:clamp(52px,7.4vw,108px)}
 .texte p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.45;color:rgba(42,30,18,.72);text-wrap:balance}
 .texte .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.logo .tour{transform-box:view-box}
 .texte .pill{color:#2a1e12;background:rgba(255,248,235,.55);border-color:rgba(60,40,15,.14)}
 .pill.plein{background:#2a1e12;color:#f6ecda;border-color:#2a1e12}.pill.plein:hover{background:#3b2a19}
-.defile{position:absolute;z-index:3;left:50%;bottom:26px;translate:-50% 0;font-size:12px;color:rgba(42,30,18,.6);display:flex;flex-direction:column;align-items:center;gap:8px}
-.defile i{width:1px;height:34px;background:linear-gradient(rgba(42,30,18,.5),transparent);animation:goutte 2.2s ease-in-out infinite;transform-origin:top}
+.defile{position:absolute;z-index:3;left:50%;bottom:26px;translate:-50% 0;font-size:13px;color:#fff;text-shadow:0 1px 8px rgba(60,35,10,.55);display:flex;flex-direction:column;align-items:center;gap:8px}
+.defile i{width:1.5px;height:38px;background:linear-gradient(#fff,rgba(255,255,255,0));animation:goutte 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes goutte{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 /* sections */
@@ -70,6 +79,8 @@ a{color:inherit}
 .manifeste{text-align:center;font:400 clamp(24px,3vw,38px)/1.25 var(--titre);letter-spacing:-.045em;text-wrap:balance;margin:0 auto}
 :root.serif .manifeste{letter-spacing:-.02em;font-size:clamp(28px,3.4vw,44px)}
 .manifeste span{color:var(--mute)}
+.mot{font-style:normal;display:inline-block;opacity:0;translate:0 .35em;filter:blur(8px);transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+.lu .mot{opacity:1;translate:0 0;filter:none}
 .etiq{font-size:13px;color:var(--mute);margin:0 0 14px}
 h2{font:500 clamp(30px,3.6vw,48px)/1.05 var(--titre);letter-spacing:-.055em;margin:0 0 18px;text-wrap:balance}
 :root.serif h2{font-weight:400;letter-spacing:-.02em;font-size:clamp(36px,4.2vw,56px)}
@@ -124,9 +135,9 @@ summary::after{content:"+";color:var(--or);font-weight:400;font-size:20px;line-h
 details[open] summary::after{rotate:45deg}
 details p{margin:0 0 22px;color:var(--mute);max-width:560px}
 
-.fin{position:relative;overflow:hidden;text-align:center;color:#f6ecda;background:#1a130c}
-.fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 80%;opacity:.38;filter:saturate(.9)}
-.fin::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent,rgba(20,14,8,.75));z-index:1}
+.fin{position:relative;overflow:hidden;text-align:center;color:#f6ecda;background:#1a130c;min-height:88svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:0}
+.fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 70%;opacity:.72}
+.fin::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,19,12,.55),rgba(26,19,12,.2) 45%,rgba(26,19,12,.7));z-index:1}
 .fin .etroit{position:relative;z-index:2}
 .fin h2{color:#f6ecda}
 .fin p{color:rgba(246,236,218,.72);margin:0 auto 30px;max-width:440px}
@@ -134,7 +145,9 @@ details p{margin:0 0 22px;color:var(--mute);max-width:560px}
 .fin .pill{color:#f6ecda;background:rgba(255,240,215,.1);border-color:rgba(255,240,215,.2)}
 .fin .pill.clair{background:#f6ecda;color:#1a130c}
 .fin small{display:block;margin-top:26px;font-size:12.5px;color:rgba(246,236,218,.5)}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px max(6vw,20px) 84px;font-size:12.5px;color:var(--mute)}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:clamp(60px,10vw,120px) 0 26px;font-size:12.5px;color:rgba(246,236,218,.6);margin-top:auto;text-align:left;padding-right:190px}
+@media(max-width:600px){footer{padding-right:0;padding-bottom:90px}.defile{display:none}.fin img{object-position:90% 60%}}
+.fin .etroit{margin-top:auto}
 
 /* apparitions */
 .rv{opacity:0;translate:0 22px;filter:blur(6px);transition:opacity 1s ease,translate 1s cubic-bezier(.2,.7,.2,1),filter 1s ease;transition-delay:var(--d,0s)}
@@ -148,10 +161,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
  .texte{color:#f8ecd6}.texte p{color:rgba(248,236,214,.82)}
  .texte .pill.plein{background:#f8ecd6;color:#2a1e12;border-color:#f8ecd6}
  .texte{top:auto;bottom:92px;translate:0 0;left:22px;right:22px}
- .defile{display:none}
  .ag small{display:none}.ag button{grid-template-columns:28px minmax(0,1fr)}
  .temps li{flex-direction:column;gap:2px}
 }
+/* agent aux couleurs du site */
+.msb-chip:hover{background:rgba(168,116,31,.08)!important}
+.msb-panel{box-shadow:0 30px 70px -20px rgba(80,50,10,.35)!important}
+.msb-launcher{letter-spacing:-.03em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:0 0;filter:none}}
 </style>
 </head>
@@ -160,13 +176,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
  <symbol id="sab" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M9 19.2c1-1.6 2-2.3 3-2.3s2 .7 3 2.3z" fill="currentColor"/></symbol>
 </svg>
 
-<a class="coin c-hg pill logo" href="#haut" aria-label="sablio, retour en haut"><svg><use href="#sab"/></svg>sablio</a>
+<a class="coin c-hg pill logo" href="#haut" aria-label="sablio, retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="tour"><clipPath id="vh"><path d="M7.4 3.6c.3 4 4.6 5.2 4.6 8.4 0-3.2 4.3-4.4 4.6-8.4z"/></clipPath><clipPath id="vb"><path d="M7.4 20.4c.3-4 4.6-5.2 4.6-8.4 0 3.2 4.3 4.4 4.6 8.4z"/></clipPath><g clip-path="url(#vh)"><rect class="haut" x="6" y="6" width="12" height="6" fill="#b47d24"/></g><g clip-path="url(#vb)"><rect class="bas" x="6" y="15" width="12" height="6" fill="#b47d24"/></g><line class="grain" x1="12" y1="12" x2="12" y2="20" stroke="#b47d24" stroke-width=".6"/><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g></svg>sablio</a>
 <nav class="coin c-hd pill nav" aria-label="menu">
  <a href="#agents">agents</a><a href="#methode">méthode</a><a href="#questions">questions</a><a class="cta" href="#contact" data-agent>parler à l'agent</a>
 </nav>
 
 <header class="hero" id="haut">
- <div class="couche" id="fond"><img src="img/dunes.webp" alt="peinture d'un désert doré, un grand sablier orné posé dans les dunes" fetchpriority="high"><canvas id="filet"></canvas></div>
+ <div class="couche" id="fond"><img src="img/dunes.webp" alt="peinture d'un désert doré, un grand sablier orné posé dans les dunes" fetchpriority="high"></div>
  <div class="voile"></div>
  <canvas class="vent" id="vent"></canvas>
  <div class="texte" id="texte">
@@ -179,7 +195,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 
 <main>
 <section class="band">
- <p class="manifeste etroit rv">chaque message sans réponse, c'est du sable qui coule. <span>nos agents s'en occupent.</span></p>
+ <p class="manifeste etroit" id="manifeste">chaque message en attente de réponse, c'est du sable qui coule. <span>nos agents s'en occupent.</span></p>
 </section>
 
 <section class="band" id="agents" style="padding-top:0">
@@ -206,7 +222,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 </section>
 
 
-<section class="band" id="questions">
+<section class="band" id="questions" style="padding-bottom:clamp(48px,6vw,90px)">
  <div class="etroit">
   <p class="etiq rv">questions</p>
   <h2 class="rv">ce qu'on nous demande.</h2>
@@ -218,12 +234,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
  <img src="img/dunes.webp" alt="" aria-hidden="true">
  <div class="etroit">
   <h2 class="rv">on en parle ?</h2>
-  <p class="rv">dites-nous ce qui vous prend du temps. on vous dit franchement si un agent peut s'en charger.</p>
+  <p class="rv">écrivez-nous ce qui vous prend du temps. on vous dit franchement si un agent peut s'en charger.</p>
   <div class="actions rv"><a class="pill clair" href="#contact" data-agent>parler à l'agent</a><a class="pill" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
  </div>
+ <footer><span>sablio, studio d'agents ia</span><span>mentions légales</span></footer>
 </section>
 </main>
-<footer><span>sablio, studio d'agents ia</span><span>mentions légales</span></footer>
 
 <script>
 {
@@ -241,18 +257,18 @@ const ico={
 };
 const agents=[
  ['site','l\'assistant de votre site','répond à vos visiteurs, jour et nuit, avec vos mots.'],
- ['dm','l\'agent instagram','répond aux questions qui reviennent, vous garde le reste.'],
+ ['dm','l\'agent instagram','répond aux questions qui reviennent en message privé, vous garde le reste.'],
  ['devis','l\'agent devis et réservation','prépare le devis ou le créneau. vous validez.'],
- ['relance','les relances','rappelle les clients au bon moment, sans être lourd.']
+ ['relance','les relances','renvoie un message aux clients qui n\'ont pas répondu, au bon moment, sans être lourd.']
 ];
-$('#liste').innerHTML=agents.map(([i,t,d],k)=>`<div class="ag${k===0?' ouvert':''}"><button aria-expanded="${k===0}"><svg viewBox="0 0 24 24">${ico[i]}</svg><b>${t}</b><small>sur devis</small></button><span class="plus">${d}</span></div>`).join('');
+$('#liste').innerHTML=agents.map(([i,t,d],k)=>`<div class="ag"><button aria-expanded="false"><svg viewBox="0 0 24 24">${ico[i]}</svg><b>${t}</b><small>sur devis</small></button><span class="plus">${d}</span></div>`).join('');
 $('#liste').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ag=b.parentNode,o=!ag.classList.contains('ouvert');
  document.querySelectorAll('.ag').forEach(a=>{a.classList.remove('ouvert');a.firstChild.setAttribute('aria-expanded','false')});
  if(o){ag.classList.add('ouvert');b.setAttribute('aria-expanded','true')}});
 
 const sab=n=>{const h=100-n*40;return`<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2" style="color:var(--or)"><path d="M12 6h20M12 38h20M14 6c0 9 8 11 8 16s-8 7-8 16M30 6c0 9-8 11-8 16s8 7 8 16" stroke-linecap="round"/><clipPath id="h${n}"><path d="M14 6c0 9 8 11 8 16s-8 7-8 16h16c0-9-8-11-8-16s8-7 8-16z"/></clipPath><g clip-path="url(#h${n})" fill="currentColor" stroke="none" opacity=".75"><rect x="10" y="${6+16*(1-h/100)}" width="24" height="${16*h/100}"/><rect x="10" y="${38-16*(1-h/100)}" width="24" height="${16*(1-h/100)}"/></g></svg>`};
 $('#etapes').innerHTML=[
- ['on écoute','un appel pour voir ce qui vous prend du temps.'],
+ ['on échange','par message, pas d\'appel : vous nous dites ce qui vous prend du temps.'],
  ['on construit','l\'agent apprend vos mots, vos prix, vos règles. vous testez.'],
  ['ça tourne','il travaille. ce qu\'il ne sait pas, il vous le passe.']
 ].map(([t,d],k)=>`<div class="etape rv" style="--d:${k*.12}s">${sab(k)}<h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -260,7 +276,7 @@ $('#etapes').innerHTML=[
 
 $('#faq').innerHTML=[
  ['et s\'il ne sait pas répondre ?','il ne devine pas. il le dit au client, garde la question et vous la passe.'],
- ['combien ça coûte ?','sur devis : le prix dépend de ce que l\'agent doit faire. on vous le donne après le premier appel, sans engagement.'],
+ ['combien ça coûte ?','sur devis : le prix dépend de ce que l\'agent doit faire. on vous le donne après un premier échange par message, sans engagement.'],
  ['et mes données ?','avant de lancer quoi que ce soit, on vous explique ce qui est gardé, où, et pendant combien de temps.']
 ].map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('');
 
@@ -278,52 +294,32 @@ async function jouer(){for(;;){fil.querySelectorAll('.bulle').forEach(b=>b.remov
  if(reduit)return;await attendre(5000)}}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!parti){parti=true;o.disconnect();jouer()}},{threshold:.3}).observe(fil);
 
-/* parallaxe souris (et défilement) */
-const fond=$('#fond'),texte=$('#texte'),hero=$('.hero');let mx=0,my=0,sy=0;
-function bouger(){const p=Math.min(sy/innerHeight,1);
- fond.style.transform=`translate3d(${mx*-18}px,${my*-12+sy*.25}px,0) scale(${1+p*.04})`;
- texte.style.transform=`translate3d(${mx*10}px,${my*8-sy*.12}px,0)`;texte.style.opacity=1-p*1.3}
-if(!reduit){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;bouger()},{passive:true});
- addEventListener('scroll',()=>{sy=scrollY;if(sy<innerHeight*1.2)bouger();0},{passive:true})}
+/* défilement : le texte de l'accueil s'efface doucement */
+const texte=$('#texte'),hero=$('.hero');
+if(!reduit)addEventListener('scroll',()=>{const p=Math.min(scrollY/innerHeight,1);if(p<1.1)texte.style.opacity=1-p*1.4},{passive:true});
 
-/* sable : filet dans le sablier + grains portés par le vent */
-const IW=1672,IH=941,COU={x:1475,y:446},TAS={y:648},HAUT={y:318};
-const filet=$('#filet'),vent=$('#vent'),cf=filet.getContext('2d'),cv=vent.getContext('2d');
-let W,H,dpr,map;
-function taille(){dpr=Math.min(devicePixelRatio||1,2);
- for(const c of [filet,vent]){c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr}
- const cw=filet.clientWidth,ch=filet.clientHeight,s=Math.max(cw/IW,ch/IH);
- const pos=getComputedStyle(hero).getPropertyValue('--pos').trim()||'70% 50%';const px=parseFloat(pos)/100,py=parseFloat(pos.split(' ')[1]||'50')/100;
- const ox=(cw-IW*s)*px,oy=(ch-IH*s)*py;map=(x,y)=>[(ox+x*s)*dpr,(oy+y*s)*dpr,s*dpr];W=vent.width;H=vent.height}
+/* manifeste : les mots apparaissent un par un */
+const man=$('#manifeste');
+man.innerHTML=man.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g,(m,tag,mot)=>tag?tag:`<i class="mot">${mot}</i>`);
+man.querySelectorAll('.mot').forEach((m,i)=>m.style.transitionDelay=(i*.07)+'s');
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){man.classList.add('lu');o.disconnect()}},{threshold:.5}).observe(man);
+
+/* sable : grains rapides portés par le vent */
+const vent=$('#vent'),cv=vent.getContext('2d');let W,H,dpr;
+function taille(){dpr=Math.min(devicePixelRatio||1,2);vent.width=vent.clientWidth*dpr;vent.height=vent.clientHeight*dpr;W=vent.width;H=vent.height}
 taille();addEventListener('resize',taille);
-const grains=[],chute=[];let pointer={x:-999,y:-999};
-hero.addEventListener('pointermove',e=>{const r=vent.getBoundingClientRect();pointer={x:(e.clientX-r.left)*dpr,y:(e.clientY-r.top)*dpr}});
-hero.addEventListener('pointerleave',()=>pointer={x:-999,y:-999});
-const n=()=>Math.round(Math.min(innerWidth,1600)/9);
-function grain(debut){const [cx,cy]=map(COU.x,COU.y+120);const depuisSablier=Math.random()<.45;
- return{x:depuisSablier?cx+(Math.random()-.5)*80*dpr:(debut?Math.random()*W:W+Math.random()*60*dpr),
-  y:depuisSablier?cy+Math.random()*180*dpr:H*(.35+Math.random()*.6),
-  vx:-(0.25+Math.random()*.9)*dpr,vy:(Math.random()-.6)*.25*dpr,r:(Math.random()*1.6+.5)*dpr,a:Math.random()*.5+.4,ph:Math.random()*6.28,
-  c:Math.random()<.5?'196,140,60':'255,240,205'}}
-for(let i=0;i<n();i++)grains.push(grain(true));
+const grains=[];
+function grain(debut){const v=(3+Math.random()*5)*dpr;
+ return{x:debut?Math.random()*W:W+Math.random()*W*.3,y:H*(.25+Math.random()*.75),vx:-v,vy:(Math.random()*.6+.1)*dpr,
+  r:(Math.random()*.55+.25)*dpr,a:Math.random()*.3+.25,c:Math.random()<.75?'196,140,62':'255,236,200'}}
+for(let i=0;i<Math.round(Math.min(innerWidth,1600)/11);i++)grains.push(grain(true));
 let t=0,vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
 function frame(){requestAnimationFrame(frame);if(!vis)return;t+=.016;
- /* filet */
- cf.clearRect(0,0,filet.width,filet.height);const [x0,y0,s]=map(COU.x,COU.y),[,y1]=map(COU.x,TAS.y);
- cf.fillStyle='rgba(214,160,80,.55)';cf.fillRect(x0-.8*s,y0,1.6*s,y1-y0);
- if(chute.length<70)chute.push({y:y0,v:Math.random()*2*s+1*s,dx:(Math.random()-.5)*1.4*s});
- for(let i=chute.length-1;i>=0;i--){const g=chute[i];g.y+=g.v;g.v+=.08*s;
-  cf.fillStyle='rgba(255,226,160,.9)';cf.fillRect(x0+g.dx-.6*s,g.y,1.2*s,1.2*s);
-  if(g.y>y1){cf.fillStyle='rgba(255,235,190,.5)';cf.beginPath();cf.arc(x0+g.dx*3+(Math.random()-.5)*10*s,y1+Math.random()*2*s,1*s,0,7);cf.fill();chute.splice(i,1)}}
- /* vent */
- cv.clearRect(0,0,W,H);const raf=Math.sin(t*.4)*.35+1;
+ cv.clearRect(0,0,W,H);const raf=1+Math.sin(t*.7)*.3;cv.lineCap='round';
  for(let i=0;i<grains.length;i++){const g=grains[i];
-  const dx=g.x-pointer.x,dy=g.y-pointer.y,d2=dx*dx+dy*dy,R=120*dpr;
-  if(d2<R*R){const f=(1-Math.sqrt(d2)/R)*.9;g.vx+=dx/Math.sqrt(d2+1)*f*dpr;g.vy+=dy/Math.sqrt(d2+1)*f*dpr}
-  g.vx+=(-(0.6)*dpr*raf-g.vx)*.02;g.vy+=(Math.sin(t+g.ph)*.12*dpr-g.vy)*.03;
-  g.x+=g.vx;g.y+=g.vy;
-  if(g.x<-20||g.y<-20||g.y>H+20)grains[i]=grain(false);
-  cv.fillStyle=`rgba(${g.c},${g.a})`;cv.beginPath();cv.arc(g.x,g.y,g.r,0,7);cv.fill()}}
+  g.x+=g.vx*raf;g.y+=g.vy+Math.sin(t*2+i)*.15*dpr;
+  if(g.x<-30||g.y>H+20)grains[i]=grain(false);
+  cv.strokeStyle=`rgba(${g.c},${g.a})`;cv.lineWidth=g.r*2;cv.beginPath();cv.moveTo(g.x,g.y);cv.lineTo(g.x-g.vx*raf*3.5,g.y-g.vy*3.5);cv.stroke()}}
 if(!reduit)frame();
 }
 </script>

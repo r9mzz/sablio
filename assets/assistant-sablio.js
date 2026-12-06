@@ -292,16 +292,16 @@
     delay: 480,
 
     theme: {
-      font: '"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif',
-      accent: '#8A6212',
-      onAccent: '#FFFBF2',
-      bg: '#FFFFFF',
-      fg: '#141210',
-      muted: '#6E675E',
-      line: 'rgba(20,18,16,.14)',
-      soft: 'rgba(20,18,16,.05)',
-      glass: 'rgba(255,255,255,.92)',
-      glassLight: 'rgba(255,255,255,.78)'
+      font: '"Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
+      accent: '#a8741f',
+      onAccent: '#fffaf0',
+      bg: '#f6f0e6',
+      fg: '#2a2118',
+      muted: 'rgba(42,33,24,.6)',
+      line: 'rgba(42,33,24,.13)',
+      soft: '#efe5d4',
+      glass: 'rgba(246,240,230,.94)',
+      glassLight: 'rgba(246,240,230,.78)'
     },
 
     steps: steps,
