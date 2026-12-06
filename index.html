@@ -164,6 +164,12 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
  .ag small{display:none}.ag button{grid-template-columns:28px minmax(0,1fr)}
  .temps li{flex-direction:column;gap:2px}
 }
+.zoom{height:220vh;position:relative}
+.zoom-colle{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden}
+.zoom-carte{width:calc(var(--z,0)*86vw + 180px);max-width:1240px;aspect-ratio:16/9;max-height:calc(100svh - 140px);border-radius:calc(28px - var(--z,0)*10px);overflow:hidden;box-shadow:0 40px 80px -40px rgba(80,50,10,.45);will-change:width}
+.zoom-carte img{width:100%;height:100%;object-fit:cover;object-position:80% 50%;display:block}
+.zoom-legende{margin:0;font-size:15px;color:var(--mute);opacity:var(--o,0);transition:opacity .3s}
+@media(max-width:600px){.zoom{height:180vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 160px) + 120px);aspect-ratio:3/4}.zoom-carte img{object-position:88% 50%}}
 /* agent aux couleurs du site */
 .msb-chip:hover{background:rgba(168,116,31,.08)!important}
 .msb-panel{box-shadow:0 30px 70px -20px rgba(80,50,10,.35)!important}
@@ -198,7 +204,12 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
  <p class="manifeste etroit" id="manifeste">chaque message en attente de réponse, c'est du sable qui coule. <span>nos agents s'en occupent.</span></p>
 </section>
 
-<section class="band" id="agents" style="padding-top:0">
+<section class="zoom" id="zoom" aria-label="le sablier">
+ <div class="zoom-colle"><div class="zoom-carte" id="carte"><img src="img/dunes.webp" alt="le sablier doré, le sable tombe" loading="lazy"></div>
+ <p class="zoom-legende" id="legende">le temps qu'on vous rend.</p></div>
+</section>
+
+<section class="band" id="agents">
  <div class="large agents">
   <div>
    <p class="etiq rv">ce qu'on construit</p>
@@ -303,6 +314,13 @@ const man=$('#manifeste');
 man.innerHTML=man.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g,(m,tag,mot)=>tag?tag:`<i class="mot">${mot}</i>`);
 man.querySelectorAll('.mot').forEach((m,i)=>m.style.transitionDelay=(i*.07)+'s');
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){man.classList.add('lu');o.disconnect()}},{threshold:.5}).observe(man);
+
+/* la carte du sablier grandit avec le défilement */
+const zoom=$('#zoom'),carte=$('#carte');
+function zoomer(){const r=zoom.getBoundingClientRect(),course=zoom.offsetHeight-innerHeight;
+ const p=Math.max(0,Math.min(1,-r.top/course*1.15));const e=1-Math.pow(1-p,3);
+ carte.style.setProperty('--z',e.toFixed(4));zoom.style.setProperty('--o',p>.85?1:0)}
+if(reduit){carte.style.setProperty('--z',1);zoom.style.setProperty('--o',1)}else{addEventListener('scroll',zoomer,{passive:true});addEventListener('resize',zoomer);zoomer()}
 
 /* sable : grains rapides portés par le vent */
 const vent=$('#vent'),cv=vent.getContext('2d');let W,H,dpr;
