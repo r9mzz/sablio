@@ -167,9 +167,14 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 .zoom{height:170vh;position:relative}
 .zoom-colle{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden}
 .zoom-carte{width:calc(var(--z,0)*(86vw - 380px) + 380px);max-width:1240px;aspect-ratio:16/9;max-height:calc(100svh - 140px);border-radius:calc(28px - var(--z,0)*10px);overflow:hidden;box-shadow:0 40px 80px -40px rgba(80,50,10,.45);will-change:width}
-.zoom-carte img{width:100%;height:100%;object-fit:cover;object-position:80% 50%;display:block}
+.zoom-rang{display:flex;align-items:center;justify-content:center;gap:24px;width:100%}
+.page{background:#fff;position:relative;flex:none}
+.page i{position:absolute;left:0;right:0;top:0;height:clamp(18px,2.4%,30px);border-bottom:1px solid rgba(42,33,24,.07);background:radial-gradient(circle at 14px 50%,#e7dccb 3px,transparent 3.5px),radial-gradient(circle at 26px 50%,#e7dccb 3px,transparent 3.5px),radial-gradient(circle at 38px 50%,#e7dccb 3px,transparent 3.5px)}
+:root[data-theme=dark] .page,.page{color-scheme:light}
+.cote{width:min(60vw,760px);aspect-ratio:16/9;border-radius:18px;opacity:calc(var(--o,0)*.55);box-shadow:0 40px 80px -40px rgba(80,50,10,.35);transition:opacity .6s}
+.zoom-rang .cote:first-child{margin-left:-62vw}.zoom-rang .cote:last-child{margin-right:-62vw}
 .zoom-legende{margin:0;font-size:15px;color:var(--mute);opacity:var(--o,0);transition:opacity .3s}
-@media(max-width:600px){.zoom{height:150vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 220px) + 180px);aspect-ratio:3/4}.zoom-carte img{object-position:88% 50%}}
+@media(max-width:600px){.zoom{height:150vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 220px) + 180px);aspect-ratio:3/4}.cote{display:none}}
 /* agent aux couleurs du site */
 .msb-chip:hover{background:rgba(168,116,31,.08)!important}
 .msb-panel{box-shadow:0 30px 70px -20px rgba(80,50,10,.35)!important}
@@ -205,8 +210,8 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 </section>
 
 <section class="zoom" id="zoom" aria-label="le sablier">
- <div class="zoom-colle"><div class="zoom-carte" id="carte"><img src="img/dunes.webp" alt="le sablier doré, le sable tombe" loading="lazy"></div>
- <p class="zoom-legende" id="legende">le temps qu'on vous rend.</p></div>
+ <div class="zoom-colle"><div class="zoom-rang"><div class="page cote" aria-hidden="true"><i></i></div><div class="zoom-carte page" id="carte" aria-label="emplacement d'une maquette"><i></i></div><div class="page cote" aria-hidden="true"><i></i></div></div>
+ <p class="zoom-legende" id="legende">nos maquettes arrivent ici.</p></div>
 </section>
 
 <section class="band" id="agents">
