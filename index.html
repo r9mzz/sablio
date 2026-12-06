@@ -164,12 +164,12 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
  .ag small{display:none}.ag button{grid-template-columns:28px minmax(0,1fr)}
  .temps li{flex-direction:column;gap:2px}
 }
-.zoom{height:220vh;position:relative}
+.zoom{height:170vh;position:relative}
 .zoom-colle{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden}
-.zoom-carte{width:calc(var(--z,0)*86vw + 180px);max-width:1240px;aspect-ratio:16/9;max-height:calc(100svh - 140px);border-radius:calc(28px - var(--z,0)*10px);overflow:hidden;box-shadow:0 40px 80px -40px rgba(80,50,10,.45);will-change:width}
+.zoom-carte{width:calc(var(--z,0)*(86vw - 380px) + 380px);max-width:1240px;aspect-ratio:16/9;max-height:calc(100svh - 140px);border-radius:calc(28px - var(--z,0)*10px);overflow:hidden;box-shadow:0 40px 80px -40px rgba(80,50,10,.45);will-change:width}
 .zoom-carte img{width:100%;height:100%;object-fit:cover;object-position:80% 50%;display:block}
 .zoom-legende{margin:0;font-size:15px;color:var(--mute);opacity:var(--o,0);transition:opacity .3s}
-@media(max-width:600px){.zoom{height:180vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 160px) + 120px);aspect-ratio:3/4}.zoom-carte img{object-position:88% 50%}}
+@media(max-width:600px){.zoom{height:150vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 220px) + 180px);aspect-ratio:3/4}.zoom-carte img{object-position:88% 50%}}
 /* agent aux couleurs du site */
 .msb-chip:hover{background:rgba(168,116,31,.08)!important}
 .msb-panel{box-shadow:0 30px 70px -20px rgba(80,50,10,.35)!important}
@@ -200,7 +200,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 </header>
 
 <main>
-<section class="band">
+<section class="band" style="padding-bottom:0">
  <p class="manifeste etroit" id="manifeste">chaque message en attente de réponse, c'est du sable qui coule. <span>nos agents s'en occupent.</span></p>
 </section>
 
@@ -301,7 +301,8 @@ const fil=$('#fil'),tape=$('#tape');let parti=false;
 const attendre=ms=>new Promise(r=>setTimeout(r,ms));
 async function jouer(){for(;;){fil.querySelectorAll('.bulle').forEach(b=>b.remove());
  for(const [q,t] of msgs){if(q==='ia'){fil.appendChild(tape);tape.classList.add('on');await attendre(reduit?0:1100);tape.classList.remove('on')}
-  const b=document.createElement('div');b.className='bulle '+q;b.textContent=t;fil.insertBefore(b,tape);await attendre(30);b.classList.add('vu');await attendre(reduit?0:q==='cl'?1300:1700)}
+  const b=document.createElement('div');b.className='bulle '+q;fil.insertBefore(b,tape);await attendre(30);b.classList.add('vu');
+  if(q==='ia'&&!reduit){const mots=t.split(' ');for(let i=0;i<mots.length;i++){b.textContent=mots.slice(0,i+1).join(' ');await attendre(70)}}else b.textContent=t;await attendre(reduit?0:q==='cl'?1300:1700)}
  if(reduit)return;await attendre(5000)}}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!parti){parti=true;o.disconnect();jouer()}},{threshold:.3}).observe(fil);
 
@@ -313,7 +314,7 @@ if(!reduit)addEventListener('scroll',()=>{const p=Math.min(scrollY/innerHeight,1
 const man=$('#manifeste');
 man.innerHTML=man.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g,(m,tag,mot)=>tag?tag:`<i class="mot">${mot}</i>`);
 man.querySelectorAll('.mot').forEach((m,i)=>m.style.transitionDelay=(i*.07)+'s');
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){man.classList.add('lu');o.disconnect()}},{threshold:.5}).observe(man);
+new IntersectionObserver(es=>man.classList.toggle('lu',es[0].isIntersecting),{threshold:.45}).observe(man);
 
 /* la carte du sablier grandit avec le défilement */
 const zoom=$('#zoom'),carte=$('#carte');
