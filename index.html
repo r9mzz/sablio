@@ -181,6 +181,19 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 .zoom-legende{margin:0;font-size:15px;color:var(--mute);opacity:var(--o,0);transition:opacity .3s}
 @media(max-width:600px){.zoom{height:150vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 220px) + 180px);aspect-ratio:3/4}.cote{display:none}}
 footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{color:#f6ecda}
+.panneau{position:fixed;inset:0;z-index:200;pointer-events:none}
+.panneau .fond{position:absolute;inset:0;background:rgba(26,19,12,.35);opacity:0;transition:opacity .4s}
+.panneau .feuille{position:absolute;top:10px;right:10px;bottom:10px;width:min(620px,calc(100vw - 20px));background:#f6f0e6;color:#2a2118;border-radius:26px;box-shadow:0 30px 80px -20px rgba(40,25,8,.45);transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.panneau.ouvert{pointer-events:auto}.panneau.ouvert .fond{opacity:1}.panneau.ouvert .feuille{transform:none}
+.feuille header{display:flex;justify-content:flex-end;padding:14px 14px 0}
+.feuille .fermer{width:46px;height:46px;border-radius:50%;border:1px solid rgba(42,33,24,.14);background:#fff;font-size:20px;cursor:pointer;color:#2a2118}
+.feuille .contenu{overflow-y:auto;padding:0 clamp(22px,4vw,44px) 40px;overscroll-behavior:contain}
+.feuille h1{font-weight:500;font-size:clamp(32px,4vw,44px);letter-spacing:-.055em;line-height:1.05;margin:6px 0 10px}
+.feuille .maj{color:rgba(42,33,24,.55);font-size:14px;margin:0 0 30px}
+.feuille h2{font-weight:500;font-size:19px;letter-spacing:-.04em;margin:30px 0 8px;padding-top:18px;border-top:1px solid rgba(42,33,24,.12)}
+.feuille p{color:rgba(42,33,24,.78);font-size:16px}
+.feuille .a-completer{background:#f3dfb4;color:#6e4a12;border-radius:6px;padding:1px 7px;font-size:.9em}
+@media(max-width:600px){.panneau .feuille{top:auto;left:10px;height:86svh;width:auto;transform:translateY(105%)}}
 /* agent aux couleurs du site */
 .msb-launcher{letter-spacing:-.03em;font-weight:500!important;min-height:46px;padding:0 20px 0 16px!important;font-size:15px!important;background:#2a2118!important;color:#f6f0e6!important;border-color:#2a2118!important}
 .msb-launcher .msb-dot,.msb-launcher .msb-dot::after{background:#e0b05c!important;border-color:#e0b05c!important}
@@ -279,7 +292,7 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
   <p class="rv">écrivez-nous ce qui vous prend du temps. on vous dit franchement si un agent peut s'en charger.</p>
   <div class="actions rv"><a class="pill clair" href="#contact" data-agent>parler à l'agent</a><a class="pill" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
  </div>
- <footer><span>sablio, studio d'agents ia</span><span class="liens"><a href="mentions-legales.html">mentions légales</a><a href="confidentialite.html">confidentialité</a></span></footer>
+ <footer><span>sablio, studio d'agents ia</span><span class="liens"><a href="mentions-legales.html" data-panneau>mentions légales</a><a href="confidentialite.html" data-panneau>confidentialité</a></span></footer>
 </section>
 </main>
 
@@ -371,6 +384,20 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;t+=.016;
   if(g.x<-30||g.y>H+20)grains[i]=grain(false);
   cv.strokeStyle=`rgba(${g.c},${g.a})`;cv.lineWidth=g.r*2;cv.beginPath();cv.moveTo(g.x,g.y);cv.lineTo(g.x-g.vx*raf*3.5,g.y-g.vy*3.5);cv.stroke()}}
 if(!reduit)frame();
+}
+</script>
+<div class="panneau" id="panneau" aria-hidden="true"><div class="fond"></div><div class="feuille" role="dialog" aria-modal="true" aria-label="informations"><header><button class="fermer" aria-label="fermer">×</button></header><div class="contenu" id="panneau-contenu"></div></div></div>
+<script>
+{
+const pan=document.getElementById('panneau'),cont=document.getElementById('panneau-contenu');let avant=null;
+function fermer(){pan.classList.remove('ouvert');pan.setAttribute('aria-hidden','true');if(avant)avant.focus()}
+pan.querySelector('.fond').onclick=fermer;pan.querySelector('.fermer').onclick=fermer;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pan.classList.contains('ouvert'))fermer()});
+document.addEventListener('click',async e=>{const a=e.target.closest('a[data-panneau]');if(!a)return;e.preventDefault();avant=a;
+ try{const r=await fetch(a.getAttribute('href'));const d=new DOMParser().parseFromString(await r.text(),'text/html');
+  cont.replaceChildren(...[...d.querySelector('main').childNodes].map(n=>document.importNode(n,true)));}
+ catch(err){location.href=a.href;return}
+ cont.scrollTop=0;pan.classList.add('ouvert');pan.setAttribute('aria-hidden','false');pan.querySelector('.fermer').focus()});
 }
 </script>
 <script src="assets/assistant.js"></script>
