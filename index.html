@@ -33,12 +33,12 @@ a{color:inherit}
 /* coins fixés */
 .coin{position:fixed;z-index:20;display:flex;gap:6px;align-items:center}
 .c-hg{top:20px;left:max(3vw,16px)}.c-hd{top:20px;right:max(3vw,16px)}.c-bd{bottom:20px;right:max(3vw,16px)}.c-bg{bottom:22px;left:max(3vw,16px)}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 15px;border-radius:99px;background:var(--pill);border:1px solid var(--line);
- backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);font-size:13.5px;text-decoration:none;color:var(--ink);transition:background .3s,transform .3s}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;font-weight:400;border-radius:99px;background:var(--pill);border:1px solid var(--line);
+ backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);font-size:15px;text-decoration:none;color:var(--ink);transition:background .3s,transform .3s}
 .pill:hover{background:light-dark(rgba(255,250,240,.9),rgba(40,32,22,.8))}
 .pill:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .pill.verre-liquide{background:light-dark(rgba(255,250,240,.45),rgba(30,24,16,.4))}
-.logo{gap:10px;padding:0 20px 0 10px;min-height:46px;font-size:18px;font-weight:500;letter-spacing:-.05em}
+.logo{gap:10px;padding:0 20px 0 10px;font-size:18px;font-weight:500;letter-spacing:-.05em}
 .logo svg{width:30px;height:30px;overflow:visible}
 .logo .tour{transform-origin:12px 12px;animation:tourne 7s cubic-bezier(.7,0,.3,1) infinite}
 .logo .haut{transform-origin:12px 12px;animation:vide 7s linear infinite}
@@ -155,11 +155,11 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 
 @media(max-width:860px){.agents,.temps .large{grid-template-columns:minmax(0,1fr)}.chat{position:relative;top:0}.etapes{grid-template-columns:minmax(0,1fr)}.tableau{aspect-ratio:5/4}}
 @media(max-width:600px){
- .pill{font-size:15px;min-height:44px;padding:0 18px}.nav{padding:0 4px}.nav a{padding:10px 12px}
- .texte h1{font-size:60px;margin-bottom:14px}.texte p{font-size:17px}.texte .pill{min-height:48px;font-size:16px;padding:0 22px}
+ .nav a{padding:10px 12px}
+ .texte h1{font-size:60px;margin-bottom:14px}.texte p{font-size:17px}
  .manifeste{font-size:27px}h2{font-size:34px}.etiq{font-size:14px}
  .ag b{font-size:18px}.ag .plus{font-size:16px}.etape h3{font-size:21px}.etape p{font-size:16px}summary{font-size:17px}details p{font-size:16px}
- .bulle{font-size:15.5px}.fin p{font-size:17px}.fin .pill{min-height:48px;font-size:16px}
+ .bulle{font-size:15.5px}.fin p{font-size:17px}
  .nav a:not(.cta){display:none}.c-bg{display:none}
  .hero{--pos:100% 50%}
  .voile{background:linear-gradient(0deg,rgba(38,24,10,.82) 0,rgba(38,24,10,.55) 26%,rgba(38,24,10,0) 50%)}
@@ -180,8 +180,9 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 .zoom-rang .cote:first-child{margin-left:-62vw}.zoom-rang .cote:last-child{margin-right:-62vw}
 .zoom-legende{margin:0;font-size:15px;color:var(--mute);opacity:var(--o,0);transition:opacity .3s}
 @media(max-width:600px){.zoom{height:150vh}.zoom-carte{width:calc(var(--z,0)*(100vw - 220px) + 180px);aspect-ratio:3/4}.cote{display:none}}
+footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{color:#f6ecda}
 /* agent aux couleurs du site */
-.msb-launcher{letter-spacing:-.03em;font-weight:500!important;background:#2a2118!important;color:#f6f0e6!important;border-color:#2a2118!important}
+.msb-launcher{letter-spacing:-.03em;font-weight:500!important;min-height:46px;padding:0 20px 0 16px!important;font-size:15px!important;background:#2a2118!important;color:#f6f0e6!important;border-color:#2a2118!important}
 .msb-launcher .msb-dot,.msb-launcher .msb-dot::after{background:#e0b05c!important;border-color:#e0b05c!important}
 .msb-panel{box-shadow:0 30px 70px -20px rgba(80,50,10,.4)!important;background:#f6f0e6!important;border-color:rgba(42,33,24,.12)!important;overflow:hidden}
 .msb-head{background:#2a2118;color:#f6f0e6;border-bottom:0!important}
@@ -202,7 +203,6 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 .msb-send:hover{background:#a8741f!important}
 @media(max-width:520px){
  .msb-panel{inset:auto 10px 10px 10px!important;height:min(74svh,620px)!important;max-height:none!important;border-radius:24px!important;border:1px solid rgba(42,33,24,.12)!important;padding-top:0!important}
- .msb-launcher{padding:11px 16px 11px 14px!important;font-size:15px!important}
  .msb-bub{font-size:15px}.msb-chip{font-size:15px!important;padding:11px 15px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:0 0;filter:none}}
@@ -279,7 +279,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   <p class="rv">écrivez-nous ce qui vous prend du temps. on vous dit franchement si un agent peut s'en charger.</p>
   <div class="actions rv"><a class="pill clair" href="#contact" data-agent>parler à l'agent</a><a class="pill" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
  </div>
- <footer><span>sablio, studio d'agents ia</span><span>mentions légales</span></footer>
+ <footer><span>sablio, studio d'agents ia</span><span class="liens"><a href="mentions-legales.html">mentions légales</a><a href="confidentialite.html">confidentialité</a></span></footer>
 </section>
 </main>
 
