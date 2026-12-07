@@ -26,29 +26,38 @@ img{display:block;max-width:100%}
 .btn.clair{background:#fff;color:var(--ink)}.btn.verre{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(10px)}
 .puce{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:7px;background:var(--gris);font-size:12.5px;font-weight:500}
 .puce b{background:var(--ink);color:#fff;border-radius:5px;padding:2px 6px;font-weight:500;font-size:11px}
-/* barre : centrée, pas de bande */
-.nav{position:sticky;top:12px;z-index:50;width:min(760px,calc(100% - 24px));margin:12px auto 0;height:48px;display:flex;align-items:center;gap:6px;padding:0 6px 0 14px;border-radius:13px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line)}
-.nav .marque{font-weight:600;font-size:15px;margin-right:auto;display:flex;align-items:center;gap:8px}
-.nav .marque i{width:9px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 0,55% 50%,100% 100%,0 100%,45% 50%)}
-.nav .liens{display:flex;gap:2px}.nav .liens a{padding:7px 10px;border-radius:8px;color:var(--mute);font-size:14px}.nav .liens a:hover{color:var(--ink);background:var(--gris)}
-.nav .btn{height:36px;min-width:0;padding:0 14px;font-size:13.5px}
-/* accueil */
-.haut{text-align:center;padding:72px 0 40px}
-.haut h1{font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.04em;line-height:1.15;margin:18px auto 12px;max-width:640px}
-.haut p{color:var(--mute);font-size:16px;margin:0 auto;max-width:520px}
-.haut .actions{display:flex;justify-content:center;gap:8px;margin-top:26px}
-.haut small{display:block;margin-top:14px;color:#a39c93;font-size:12.5px}
-.cadre{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#d9b47a}
-.cadre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cadre canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fenetre{position:absolute;left:7%;top:12%;bottom:12%;width:min(440px,60%);background:#fff;border-radius:14px;box-shadow:0 30px 80px -20px rgba(60,35,5,.45);display:flex;flex-direction:column;overflow:hidden;text-transform:none}
-.fenetre header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600}
-.fenetre header .av{width:28px;height:28px;border-radius:50%;background:#efe6d6;display:grid;place-items:center;font-size:12px;color:#8a5c1c}
-.fenetre header small{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
-.fenetre .fil{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:14px;font-size:13.5px;line-height:1.4;overflow:hidden}
-.b{max-width:82%;padding:8px 12px;border-radius:14px;background:var(--gris);align-self:flex-start;opacity:0;translate:0 6px;transition:opacity .4s,translate .4s}
+/* barre : capsule en verre centrée, logo au milieu (inspiration 15) */
+.nav{position:fixed;top:30px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none;transition:top .4s}
+.nav>*{pointer-events:auto}
+.nav .capsule{display:flex;align-items:center;gap:4px;height:44px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);transition:background .4s,border-color .4s}
+.nav .capsule a{padding:7px 13px;border-radius:999px;color:rgba(255,255,255,.86);font-size:14px;transition:color .3s,background .3s}
+.nav .capsule a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.nav .marque{display:flex;align-items:center;gap:7px;font-weight:600;color:#fff!important;margin:0 8px}
+.nav .marque i{width:9px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 0,55% 50%,100% 100%,0 100%,45% 50%)}
+.nav .cta{position:absolute;right:max(52px,calc(4vw + 12px));top:3px;height:38px;min-width:0;padding:0 16px;border-radius:999px;font-size:13.5px}
+.nav.clair{top:14px}
+.nav.clair .capsule{background:rgba(255,255,255,.8);border-color:var(--line);box-shadow:0 8px 30px -14px rgba(27,23,18,.25)}
+.nav.clair .capsule a{color:var(--mute)}.nav.clair .capsule a:hover{color:var(--ink);background:var(--gris)}
+.nav.clair .marque{color:var(--ink)!important}
+.nav.clair .cta{background:var(--ink);color:#fff}
+/* accueil : une seule grande image encadrée, texte en bas à gauche */
+.hero{position:relative;height:calc(100svh - 24px);min-height:560px;margin:12px;border-radius:24px;overflow:hidden;color:#fff;background:#b98a4a}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(38,22,6,.55),rgba(38,22,6,0) 48%),linear-gradient(to bottom,rgba(38,22,6,.28),rgba(38,22,6,0) 22%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero .texte{position:absolute;z-index:2;left:clamp(20px,4vw,60px);bottom:clamp(28px,4.5vw,60px);max-width:560px}
+.hero h1{font-weight:450;font-size:clamp(34px,3.7vw,56px);letter-spacing:-.045em;line-height:1.06;margin:0 0 16px}
+.hero p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.82);max-width:420px;margin:0 0 24px}
+.hero .actions{display:flex;align-items:center;gap:22px}
+.hero .actions .btn{border-radius:999px;min-width:0;padding:0 18px}
+.lien{font-size:14px;color:rgba(255,255,255,.88);border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}.lien:hover{color:#fff;border-color:#fff}
+.hero .cote{position:absolute;z-index:2;right:clamp(20px,4vw,60px);bottom:clamp(28px,4.5vw,60px);width:260px;border-top:1px solid rgba(255,255,255,.4);padding-top:12px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.82)}
+.hero .cote span{display:block;color:#fff;font-weight:500;margin-bottom:3px}.hero .cote p{margin:0;font-size:13px}
+.bulles{position:absolute;z-index:2;left:36%;top:20%;width:min(300px,40%);display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4;text-transform:none}
+.bulles .b{background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 10px 30px -12px rgba(40,22,4,.5);backdrop-filter:blur(6px)}
+.bulles .b.moi{background:rgba(27,23,18,.78);color:#fff}
+.b{max-width:86%;padding:8px 12px;border-radius:14px;background:var(--gris);align-self:flex-start;opacity:0;translate:0 6px;transition:opacity .4s,translate .4s}
 .b.moi{align-self:flex-end;background:var(--ink);color:#fff}.b.vu{opacity:1;translate:0 0}
-.fenetre .saisie{margin:0 12px 12px;height:36px;border-radius:9px;background:var(--gris);display:flex;align-items:center;padding:0 12px;color:#a39c93;font-size:13px}
 .note{position:absolute;right:16px;bottom:14px;font-size:12px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(60,35,5,.5)}
 /* phrase */
 .phrase{padding:110px 0 100px;text-align:center}
@@ -127,11 +136,14 @@ footer .liens{display:flex;gap:16px}
 /* apparitions douces */
 .rv{opacity:0;translate:0 14px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}.rv.vu{opacity:1;translate:0 0}
 @media(max-width:760px){
- .nav .liens{display:none}
- .haut{padding:48px 0 28px}.haut .actions{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
- .cadre{aspect-ratio:4/5;border-radius:18px}.cadre>img{object-position:72% 50%}
- .fenetre{left:5%;right:5%;width:auto;top:auto;bottom:5%;height:66%}
- .duo,.trois{grid-template-columns:1fr}.apercu{padding:12px}
+ .nav{top:16px;justify-content:space-between;padding:0 16px}.nav .capsule{padding:0 4px}.nav .capsule a:not(.marque){display:none}.nav .cta{position:static;height:40px}
+ .hero{margin:8px;border-radius:20px;height:calc(100svh - 16px)}.hero>img{object-position:74% 50%}
+ .hero::after{background:linear-gradient(to top,rgba(38,22,6,.7),rgba(38,22,6,0) 60%),linear-gradient(to bottom,rgba(38,22,6,.3),rgba(38,22,6,0) 20%)}
+ .hero h1{font-size:34px}.hero .cote{display:none}
+ .hero .actions{flex-direction:column;align-items:stretch;gap:14px}.hero .actions .lien{align-self:flex-start}
+ .bulles{left:20px;right:20px;width:auto;top:84px;font-size:12px}.bulles .b:nth-last-child(n+3){display:none}
+ .hero .texte{right:20px}.hero .texte p{font-size:14px}
+  .duo,.trois{grid-template-columns:1fr}.apercu{padding:12px}
  .galerie{border-radius:16px}
  .tete .fleches{display:none}
  .fin .actions{flex-direction:column;width:100%;max-width:320px}
@@ -156,32 +168,23 @@ footer .liens{display:flex;gap:16px}
 </head>
 <body>
 <canvas id="ventPage" aria-hidden="true"></canvas>
-<nav class="nav" aria-label="menu">
- <a class="marque" href="#haut"><i></i>sablio</a>
- <span class="liens"><a href="#agents">agents</a><a href="#exemples">exemples</a><a href="#sites">sites</a><a href="#questions">questions</a></span>
- <a class="btn noir" href="#contact" data-agent>démarrer un projet</a>
+<nav class="nav" id="nav" aria-label="menu">
+ <span class="capsule"><a href="#agents">agents</a><a href="#exemples">exemples</a><a class="marque" href="#haut" aria-label="sablio, accueil"><i></i>sablio</a><a href="#sites">sites</a><a href="#questions">questions</a></span>
+ <a class="btn clair cta" href="#contact" data-agent>démarrer un projet</a>
 </nav>
 
 <main id="haut">
-<header class="haut bloc">
- <span class="puce rv"><b>nouveau</b> l'agent instagram</span>
- <h1 class="rv">un studio qui construit des agents qui répondent à vos clients.</h1>
- <p class="rv">sites et agents conversationnels pour les indépendants. vos clients ont une réponse tout de suite, vous gardez votre temps.</p>
- <div class="actions rv"><a class="btn noir" href="#contact" data-agent>démarrer un projet</a><a class="btn" href="#exemples">voir des exemples</a></div>
- <small class="rv">sur devis · sans engagement · on échange par message</small>
-</header>
-<div class="bloc rv">
- <div class="cadre" id="cadre">
-  <img src="img/dunes.webp" alt="peinture d'un désert doré avec un grand sablier" fetchpriority="high">
-  <canvas id="vent" aria-hidden="true"></canvas>
-  <div class="fenetre" aria-label="exemple de conversation avec un agent">
-   <header><span class="av">L</span><span>Lalla Nour, négafa<small>répond en ce moment · 23:12</small></span></header>
-   <div class="fil" id="fil"></div>
-   <div class="saisie">écrire un message…</div>
-  </div>
-  <span class="note">exemple</span>
+<header class="hero" id="cadre">
+ <img src="img/dunes.webp" alt="peinture d'un désert doré avec un grand sablier" fetchpriority="high">
+ <canvas id="vent" aria-hidden="true"></canvas>
+ <div class="bulles" id="fil" aria-label="exemple de conversation avec un agent"></div>
+ <div class="texte">
+  <h1>vos clients ont une réponse.<br>vous gardez votre temps.</h1>
+  <p>sablio construit des agents qui répondent à vos clients sur instagram, whatsapp et votre site. et les sites qui vont avec.</p>
+  <div class="actions"><a class="btn clair" href="#contact" data-agent>démarrer un projet <span aria-hidden="true">→</span></a><a class="lien" href="#exemples">voir des exemples</a></div>
  </div>
-</div>
+ <div class="cote"><span>nouveau</span><p>l'agent instagram répond à vos dm, même à 23 h. sur devis.</p></div>
+</header>
 
 <div class="phrase etroit"><p id="phrase">chaque message en attente de réponse, c'est du sable qui coule. <span class="or">nos agents s'en occupent.</span></p></div>
 
@@ -246,8 +249,11 @@ const conv=[['moi',"salam, vous êtes dispo le 14 juin à lyon ? c'est pour 3 te
 const fil=$('#fil');let ci=0;
 function suite(){if(ci>=conv.length){setTimeout(()=>{fil.innerHTML='';ci=0;suite()},5000);return}
  const [q,t]=conv[ci++];const d=document.createElement('div');d.className='b'+(q?' moi':'');d.textContent=t;fil.appendChild(d);requestAnimationFrame(()=>d.classList.add('vu'));
- while(fil.children.length>5)fil.firstChild.remove();setTimeout(suite,q?1300:1900)}
+ while(fil.children.length>3)fil.firstChild.remove();setTimeout(suite,q?1300:1900)}
 if(reduit)conv.forEach(([q,t])=>{const d=document.createElement('div');d.className='b vu'+(q?' moi':'');d.textContent=t;fil.appendChild(d)});else setTimeout(suite,700);
+
+/* barre : verre sur l'image, claire ensuite */
+{const n=$('#nav'),h=$('#cadre');const f=()=>n.classList.toggle('clair',h.getBoundingClientRect().bottom<70);addEventListener('scroll',f,{passive:true});f()}
 
 /* phrase : les mots s'allument au fil du défilement, sans coupure */
 const ph=$('#phrase');
