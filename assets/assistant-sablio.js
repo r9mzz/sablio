@@ -15,6 +15,10 @@
      1. Ce que l'agent sait
      ------------------------------------------------------------------ */
 
+  var EN = window.LANG && window.LANG !== 'fr';
+  function t(fr, en) { return EN ? en : fr; }
+
+  if (!EN) {
   var SAVOIR = [
     {
       sujet: 'agent',
@@ -124,6 +128,45 @@
   var JE_NE_SAIS_PAS = 'Là, je préfère ne pas inventer : je n’ai pas la réponse sous la main.\n\n'
     + 'Je la transmets telle quelle et vous aurez une réponse de vive voix — c’est plus honnête qu’une approximation.';
 
+  }
+  if (EN) {
+  var SAVOIR = [
+    { sujet: 'agent', mots: ['agent', 'agents', 'chatbot', 'bot', 'ai', 'artificial', 'robot', 'assistant', 'automatic', 'autonomous'],
+      reponse: 'An agent is a website that answers back. It informs your clients, sorts their requests and books appointments in your calendar, at any hour.\n\n'
+        + 'It works on YOUR information: your products, your hours, your prices. What it does not know, it does not make up — it passes it on to you.' },
+    { sujet: 'prix', mots: ['price', 'prices', 'cost', 'costs', 'how much', 'budget', 'expensive', 'quote', 'pay', 'pricing'],
+      reponse: 'It is a custom quote, and that is not a way to dodge: the price depends on what there is to do, and I would rather not throw a random number at you.\n\n'
+        + 'What I can tell you: the first mockups are free and with no commitment. You see them first, the quote comes after we have talked.' },
+    { sujet: 'maquettes', mots: ['mockup', 'mockups', 'example', 'examples', 'preview', 'design', 'proposal', 'see'],
+      reponse: 'You get several homepages that are genuinely different, made for your business. Free, no price attached, editable. You keep one, no hard feelings about the others.' },
+    { sujet: 'delai', mots: ['time', 'when', 'how long', 'fast', 'quick', 'week', 'weeks', 'delay', 'deadline'],
+      reponse: 'Usually about two weeks between our first exchange and going live, then a month of fine-tuning included — an agent gets better with real clients.' },
+    { sujet: 'propriete', mots: ['own', 'owner', 'ownership', 'access', 'domain', 'leave', 'cancel', 'quit', 'mine'],
+      reponse: 'Everything is in your name from day one: the website, the domain, the access and the conversation history. If you leave, you leave with it.' },
+    { sujet: 'erreurs', mots: ['mistake', 'wrong', 'invent', 'nonsense', 'reliable', 'trust', 'control', 'dangerous', 'risk', 'hallucinate', 'lie'],
+      reponse: 'That is the first thing we set up. The agent only works with the information you give it. Outside of that, it does not guess: it says it will pass the question on, and it does.\n\n'
+        + 'We also teach it what it is not allowed to promise.' },
+    { sujet: 'rendezvous', mots: ['appointment', 'appointments', 'calendar', 'booking', 'book', 'reservation', 'slot', 'schedule', 'availability'],
+      reponse: 'Yes. The agent can offer your free slots, hold a date and send you the request already filled in. It connects to the calendar you already use.' },
+    { sujet: 'instagram', mots: ['instagram', 'insta', 'dm', 'dms', 'message', 'social', 'facebook', 'whatsapp'],
+      reponse: 'The agent can also reply in your Instagram and WhatsApp messages, not only on your website. You can find us there too: @sablio.fr' },
+    { sujet: 'site-existant', mots: ['already have', 'current site', 'my website', 'my site', 'redo', 'redesign', 'add', 'wordpress', 'wix', 'shopify', 'squarespace'],
+      reponse: 'If you like your website, we leave it alone and simply add the agent. If it needs redoing, we start from fresh mockups.' },
+    { sujet: 'langues', mots: ['language', 'languages', 'english', 'french', 'spanish', 'german', 'italian', 'translate', 'international', 'country'],
+      reponse: 'Yes, we work internationally. Your website and your agent can speak several languages, and the agent answers each client in their own.' },
+    { sujet: 'photos', mots: ['photo', 'photos', 'picture', 'image', 'logo', 'text', 'content', 'copy', 'writing'],
+      reponse: 'We start from what you have — your Instagram photos are usually enough. No logo, no copy? We take care of it.' },
+    { sujet: 'zone', mots: ['city', 'where', 'location', 'meet', 'remote', 'distance', 'travel'],
+      reponse: 'Everything happens remotely, by message. It works wherever you are.' },
+    { sujet: 'donnees', mots: ['data', 'gdpr', 'privacy', 'private', 'security', 'stored', 'sold', 'confidential'],
+      reponse: 'Conversations stay yours and you have access to them. We only collect what is needed to answer you, and nothing is sold.' }
+  ];
+
+  var JE_NE_SAIS_PAS = 'I would rather not make something up: I do not have that answer at hand.\n\n'
+    + 'I will pass it on as it is and you will get a real answer — more honest than a guess.';
+
+  }
+
   /* ------------------------------------------------------------------
      2. Trouver la bonne réponse à une question libre
      ------------------------------------------------------------------ */
@@ -162,35 +205,36 @@
      ------------------------------------------------------------------ */
 
   var besoins = [
-    { label: 'Un site avec un agent dedans', value: 'site' },
-    { label: 'Un agent sur mon site actuel', value: 'agent' },
-    { label: 'Je ne sais pas encore', value: 'flou' }
+    { label: t('Un site avec un agent dedans', 'A website with an agent inside'), value: 'site' },
+    { label: t('Un agent sur mon site actuel', 'An agent on my current website'), value: 'agent' },
+    { label: t('Je ne sais pas encore', 'I am not sure yet'), value: 'flou' }
   ];
 
   var steps = [
     {
       id: 'accueil', type: 'message',
-      say: 'Bonjour 👋 Je suis l’agent de Sablio — le même genre que celui qu’on installe chez vous.\n\n'
-        + 'Posez-moi vos questions, ou laissez-moi préparer votre demande en deux minutes.',
+      say: t('Bonjour 👋 Je suis l’agent de Sablio — le même genre que celui qu’on installe chez vous.\n\n'
+        + 'Posez-moi vos questions, ou laissez-moi préparer votre demande en deux minutes.', 'Hello 👋 I am Sablio’s agent — the same kind we set up for our clients.\n\n'
+        + 'Ask me anything, or let me prepare your request in two minutes.'),
       next: 'depart'
     },
     {
       id: 'depart', key: 'depart', type: 'choices',
-      say: 'Par quoi on commence ?',
+      say: t('Par quoi on commence ?', 'Where shall we start?'),
       choices: [
-        { label: 'J’ai une question', value: 'question', next: 'question', main: true },
-        { label: 'Parler de mon projet', value: 'projet', next: 'besoin' },
-        { label: 'Les maquettes gratuites', value: 'maquettes', next: 'besoin' }
+        { label: t('J’ai une question', 'I have a question'), value: 'question', next: 'question', main: true },
+        { label: t('Parler de mon projet', 'Talk about my project'), value: 'projet', next: 'besoin' },
+        { label: t('Les maquettes gratuites', 'The free mockups'), value: 'maquettes', next: 'besoin' }
       ]
     },
 
     /* ---- Questions libres ---- */
     {
       id: 'question', key: 'question', type: 'text',
-      say: 'Allez-y, écrivez-la comme elle vient.',
-      placeholder: 'Ex. : est-ce qu’il gère les réservations ?',
+      say: t('Allez-y, écrivez-la comme elle vient.', 'Go ahead, write it however it comes.'),
+      placeholder: t('Ex. : est-ce qu’il gère les réservations ?', 'E.g. can it handle bookings?'),
       validate: function (v) {
-        return sansAccents(v).length < 4 ? 'Quelques mots de plus, pour que je comprenne.' : null;
+        return sansAccents(v).length < 4 ? t('Quelques mots de plus, pour que je comprenne.', 'A few more words, so I understand.') : null;
       },
       next: 'reponse'
     },
@@ -198,85 +242,86 @@
       id: 'reponse', key: 'apres_reponse', type: 'choices',
       say: function (a) { return repondre(a.question); },
       choices: [
-        { label: 'Une autre question', value: 'autre', next: 'question' },
-        { label: 'Parler de mon projet', value: 'projet', next: 'besoin', main: true },
-        { label: 'C’est bon, merci', value: 'fin', next: 'au_revoir' }
+        { label: t('Une autre question', 'Another question'), value: 'autre', next: 'question' },
+        { label: t('Parler de mon projet', 'Talk about my project'), value: 'projet', next: 'besoin', main: true },
+        { label: t('C’est bon, merci', 'All good, thanks'), value: 'fin', next: 'au_revoir' }
       ]
     },
     {
       id: 'au_revoir', type: 'message',
-      say: 'Avec plaisir. Revenez quand vous voulez, ou écrivez-nous sur Instagram : @sablio.fr',
+      say: t('Avec plaisir. Revenez quand vous voulez, ou écrivez-nous sur Instagram : @sablio.fr', 'My pleasure. Come back anytime, or message us on Instagram: @sablio.fr'),
       next: null
     },
 
     /* ---- Qualification ---- */
     {
       id: 'besoin', key: 'besoin', type: 'choices',
-      say: 'C’est pour quoi ?',
+      say: t('C’est pour quoi ?', 'What is it for?'),
       choices: besoins,
       next: 'activite'
     },
     {
       id: 'activite', key: 'activite', type: 'text',
-      say: 'Quelle est votre activité, et dans quelle ville ?',
-      placeholder: 'Ex. : pâtisserie à Melun',
-      validate: function (v) { return v.length < 3 ? 'En quelques mots, ça suffit.' : null; },
+      say: t('Quelle est votre activité, et dans quelle ville ?', 'What is your business, and in which city?'),
+      placeholder: t('Ex. : pâtisserie à Melun', 'E.g. bakery in Manchester'),
+      validate: function (v) { return v.length < 3 ? t('En quelques mots, ça suffit.', 'A few words is enough.') : null; },
       next: 'existant'
     },
     {
       id: 'existant', key: 'existant', type: 'choices',
-      say: 'Avez-vous déjà quelque chose en ligne ?',
+      say: t('Avez-vous déjà quelque chose en ligne ?', 'Do you already have something online?'),
       choices: [
-        { label: 'Un site', value: 'un site' },
-        { label: 'Seulement Instagram', value: 'Instagram seulement' },
-        { label: 'Rien du tout', value: 'rien' }
+        { label: t('Un site', 'A website'), value: 'un site' },
+        { label: t('Seulement Instagram', 'Only Instagram'), value: 'Instagram seulement' },
+        { label: t('Rien du tout', 'Nothing at all'), value: 'rien' }
       ],
       next: 'charge'
     },
     {
       id: 'charge', key: 'charge', type: 'choices',
-      say: 'Et qu’est-ce qui vous prend le plus de temps aujourd’hui ?',
+      say: t('Et qu’est-ce qui vous prend le plus de temps aujourd’hui ?', 'And what takes up most of your time today?'),
       choices: [
-        { label: 'Répondre aux mêmes questions', value: 'questions répétitives' },
-        { label: 'Caler les rendez-vous', value: 'prise de rendez-vous' },
-        { label: 'Les devis', value: 'devis' },
-        { label: 'Rien de précis', value: 'rien de précis' }
+        { label: t('Répondre aux mêmes questions', 'Answering the same questions'), value: 'questions répétitives' },
+        { label: t('Caler les rendez-vous', 'Scheduling appointments'), value: 'prise de rendez-vous' },
+        { label: t('Les devis', 'Quotes'), value: 'devis' },
+        { label: t('Rien de précis', 'Nothing specific'), value: 'rien de précis' }
       ],
       next: 'maquettes_gratuites'
     },
     {
       id: 'maquettes_gratuites', type: 'message',
-      say: 'Très clair. Voilà ce qui se passe ensuite : vous recevez quatre pages d’accueil, '
-        + 'gratuites et sans prix. Vous en gardez une, et on parle d’argent seulement après.',
+      say: t('Très clair. Voilà ce qui se passe ensuite : vous recevez quatre pages d’accueil, '
+        + 'gratuites et sans prix. Vous en gardez une, et on parle d’argent seulement après.', 'Very clear. Here is what happens next: you receive several homepages, '
+        + 'free and with no price attached. You keep one, and we only talk money after that.'),
       next: 'prenom'
     },
     {
       id: 'prenom', key: 'prenom', type: 'text',
-      say: 'À quel nom ?',
-      placeholder: 'Votre prénom',
-      validate: function (v) { return v.length < 2 ? 'Votre prénom, simplement.' : null; },
+      say: t('À quel nom ?', 'What name should I put?'),
+      placeholder: t('Votre prénom', 'Your first name'),
+      validate: function (v) { return v.length < 2 ? t('Votre prénom, simplement.', 'Just your first name.') : null; },
       next: 'contact'
     },
     {
       id: 'contact', key: 'contact', type: 'tel',
-      say: 'Et un numéro ou un compte Instagram pour vous répondre ?',
-      placeholder: '06 12 34 56 78 ou @moncompte',
-      note: 'Utilisé uniquement pour répondre à votre demande.',
+      say: t('Et un numéro ou un compte Instagram pour vous répondre ?', 'And a phone number or Instagram account so we can reply?'),
+      placeholder: t('06 12 34 56 78 ou @moncompte', '+44 7700 900123 or @myaccount'),
+      note: t('Utilisé uniquement pour répondre à votre demande.', 'Only used to reply to your request.'),
       validate: function (v) {
         var tel = v.replace(/[\s.\-()]/g, '');
         if (/^@?[A-Za-z0-9._]{3,30}$/.test(v) && !/^\+?\d+$/.test(tel)) return null;
         if (/^(\+33|0)\d{9}$/.test(tel)) return null;
         if (/^\+\d{9,14}$/.test(tel)) return null;
-        return 'Un numéro de téléphone, ou votre @ Instagram.';
+        return t('Un numéro de téléphone, ou votre @ Instagram.', 'A phone number, or your Instagram @.');
       },
       next: null
     }
   ];
 
   var NOMS = {
-    site: 'Site avec agent',
-    agent: 'Agent sur site existant',
-    flou: 'À définir'
+    site: t('Site avec agent', 'Website with agent'),
+    agent: t('Agent sur site existant', 'Agent on existing site'),
+    flou: t('À définir', 'To be defined')
   };
 
   /* ------------------------------------------------------------------
@@ -287,8 +332,9 @@
     name: 'Sablio',
     monogram: 'S',
     monogramDot: true,
-    tagline: 'l’agent de sablio · répond tout de suite',
-    launcher: 'une question ?',
+    tagline: t('l’agent de sablio · répond tout de suite', 'sablio’s agent · replies right away'),
+    sendLabel: t('Envoyer', 'Send'), emptyLabel: t('Merci de répondre.', 'Please answer.'), restartLabel: t('Recommencer', 'Start over'), openLabel: t('Ouvrir l’assistant', 'Open the assistant'), closeLabel: t('Fermer', 'Close'),
+    launcher: t('une question ?', 'a question?'),
     delay: 480,
 
     theme: {
@@ -307,30 +353,32 @@
     steps: steps,
 
     closing: function (a) {
-      var t = 'C’est noté, {{prenom}}, merci.';
+      var t = EN ? 'Got it, {{prenom}}, thank you.' : 'C’est noté, {{prenom}}, merci.';
       if (a.besoin === 'site' || a.besoin === 'flou') {
-        t += ' Vous recevrez vos quatre maquettes gratuites : vous déciderez après les avoir vues.';
+        t += EN ? ' You will receive your free mockups: you decide after seeing them.' : ' Vous recevrez vos quatre maquettes gratuites : vous déciderez après les avoir vues.';
       } else if (a.besoin === 'agent') {
-        t += ' On vous montrera d’abord un agent qui tourne avec votre activité, avant toute décision.';
+        t += EN ? ' We will first show you an agent running with your business, before any decision.' : ' On vous montrera d’abord un agent qui tourne avec votre activité, avant toute décision.';
       }
-      return t + '\n\nPour que la demande arrive tout de suite, envoyez-la : le message est déjà prêt.';
+      return t + (EN ? '\n\nTo get it to us right away, send it: the message is ready.' : '\n\nPour que la demande arrive tout de suite, envoyez-la : le message est déjà prêt.');
     },
 
     /* Rien ne part sans le visiteur : il garde la main jusqu'au bout. */
     handoff: [
       {
         kind: 'instagram',
-        label: 'Envoyer sur Instagram',
+        label: t('Envoyer sur Instagram', 'Send on Instagram'),
         url: 'https://ig.me/m/sablio.fr',
-        message: 'Bonjour, j’ai rempli l’agent sur votre site.\n\n'
+        message: EN ? 'Hello, I filled in the agent on your website.\n\n'
+          + 'Name: {{prenom}}\nBusiness: {{activite}}\nNeed: {{besoin_nom}}\n'
+          + 'Already online: {{existant}}\nWhat takes time: {{charge}}\nContact: {{contact}}' : 'Bonjour, j’ai rempli l’agent sur votre site.\n\n'
           + 'Prénom : {{prenom}}\nActivité : {{activite}}\nBesoin : {{besoin_nom}}\n'
           + 'Déjà en ligne : {{existant}}\nCe qui prend du temps : {{charge}}\nContact : {{contact}}',
-        note: 'Le bouton Instagram copie votre message : il ne reste qu’à le coller et l’envoyer.'
+        note: t('Le bouton Instagram copie votre message : il ne reste qu’à le coller et l’envoyer.', 'The Instagram button copies your message: just paste it and send.')
       }
     ],
 
     onLead: function (lead) {
-      lead.reponses.besoin_nom = NOMS[lead.reponses.besoin] || lead.reponses.besoin || 'Question';
+      lead.reponses.besoin_nom = NOMS[lead.reponses.besoin] || lead.reponses.besoin || t('Question', 'Question');
     }
   });
 

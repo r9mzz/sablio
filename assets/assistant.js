@@ -119,7 +119,7 @@
     this.launcher = el('button', 'msb-launcher');
     this.launcher.appendChild(el('span', 'msb-dot'));
     this.launcher.appendChild(el('span', null, c.launcher || 'Une question ?'));
-    this.launcher.setAttribute('aria-label', 'Ouvrir l’assistant');
+    this.launcher.setAttribute('aria-label', c.openLabel || 'Ouvrir l’assistant');
 
     this.panel = el('div', 'msb-panel');
     this.panel.setAttribute('role', 'dialog');
@@ -135,7 +135,7 @@
     wrap.appendChild(el('div', 'msb-sub', c.tagline || 'Réponse immédiate'));
     head.appendChild(wrap);
     var x = el('button', 'msb-x', '×');
-    x.setAttribute('aria-label', 'Fermer');
+    x.setAttribute('aria-label', c.closeLabel || 'Fermer');
     head.appendChild(x);
 
     this.log = el('div', 'msb-log');
@@ -254,7 +254,7 @@
       : step.type === 'email' ? 'email' : 'text';
     input.placeholder = step.placeholder || 'Votre réponse…';
     if (step.type === 'date') input.min = new Date().toISOString().slice(0, 10);
-    var send = el('button', 'msb-send', step.type === 'date' ? 'OK' : 'Envoyer');
+    var send = el('button', 'msb-send', step.type === 'date' ? 'OK' : (self.cfg.sendLabel || 'Envoyer'));
     form.appendChild(input);
     form.appendChild(send);
     this.foot.appendChild(form);
@@ -264,7 +264,7 @@
     form.onsubmit = function (e) {
       e.preventDefault();
       var v = input.value.trim();
-      var bad = step.validate ? step.validate(v) : (v ? null : 'Merci de répondre.');
+      var bad = step.validate ? step.validate(v) : (v ? null : (self.cfg.emptyLabel || 'Merci de répondre.'));
       var old = self.foot.querySelector('.msb-err');
       if (old) old.remove();
       if (bad) { self.foot.appendChild(el('div', 'msb-err', bad)); return; }
