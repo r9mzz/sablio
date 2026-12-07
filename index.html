@@ -18,8 +18,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overscroll-behavior-y:none}
 body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 "Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:clip;text-transform:lowercase}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.bloc{margin:0 var(--g)}
-.etroit{margin:0 var(--g)}
+.bloc{width:min(1360px,calc(100% - 2 * var(--g)));margin:0 auto}
+.etroit{width:min(1360px,calc(100% - 2 * var(--g)));margin:0 auto}
 /* boutons : une seule taille */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;min-width:150px;border-radius:10px;font:500 14px/1 inherit;font-family:inherit;letter-spacing:-.02em;border:0;cursor:pointer;background:var(--gris);color:var(--ink);transition:background .2s;white-space:nowrap}
 .btn:hover{background:#eceae6}.btn.noir{background:var(--ink);color:#fff}.btn.noir:hover{background:#000}
@@ -45,79 +45,114 @@ img{display:block;max-width:100%}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(38,22,6,.55),rgba(38,22,6,0) 48%),linear-gradient(to bottom,rgba(38,22,6,.28),rgba(38,22,6,0) 22%)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.hero .texte{position:absolute;z-index:2;left:clamp(20px,4vw,60px);bottom:clamp(28px,4.5vw,60px);max-width:560px}
-.hero h1{font-weight:450;font-size:clamp(34px,3.7vw,56px);letter-spacing:-.045em;line-height:1.06;margin:0 0 16px}
-.hero p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.82);max-width:420px;margin:0 0 24px}
+.hero .texte{position:absolute;z-index:2;left:clamp(20px,4vw,64px);bottom:clamp(28px,4.5vw,64px);max-width:720px}
+.hero h1{font-weight:450;font-size:clamp(36px,4.2vw,66px);letter-spacing:-.045em;line-height:1.04;margin:0 0 18px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero .sur{display:inline-block;font-size:14px;font-weight:500;color:rgba(255,255,255,.9);margin-bottom:16px;padding-left:14px;position:relative}.hero .sur::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#f2c46d;box-shadow:0 0 12px #f2c46d}
+/* bouton en verre liquide (kit liquid-glass, réglage fort) */
+.btn-verre{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;color:#fff;font-weight:500;font-size:15.5px;letter-spacing:-.02em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.1),0 10px 30px -10px rgba(30,15,0,.45);backdrop-filter:blur(8px) saturate(1.6);-webkit-backdrop-filter:blur(8px) saturate(1.6);transition:background .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.btn-verre:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.btn-verre.verre-liquide{background:rgba(255,255,255,.08)}
+/* VFX : entrée de film (zoom lent + flou qui se lève), lignes du titre qui montent, grain de pellicule */
+.hero>img{animation:film 2.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes film{from{transform:scale(1.12);filter:blur(10px) brightness(.8)}to{transform:none;filter:none}}
+.hero h1 .l>*,.hero h1 .l{animation:monte 1.2s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .l:nth-child(1){animation-delay:.5s}.hero h1 .l:nth-child(2){animation-delay:.62s}.hero h1 .l:nth-child(3){animation-delay:.74s}
+@keyframes monte{from{clip-path:inset(0 0 100% 0);transform:translateY(40%)}to{clip-path:inset(0 0 -10% 0);transform:none}}
+.hero .sur,.hero .texte p,.hero .actions,.hero .cote{animation:apparait 1s .95s both}
+@keyframes apparait{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+.grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(4%,-6%)}60%{transform:translate(-3%,7%)}80%{transform:translate(7%,2%)}100%{transform:translate(0,0)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,226,170,.22) 48%,transparent 60%);transform:translateX(-100%);animation:lueur 3.2s 1.2s cubic-bezier(.4,0,.2,1) both}
+@keyframes lueur{to{transform:translateX(100%)}}
+.hero p{font-size:17px;line-height:1.5;color:rgba(255,255,255,.86);max-width:480px;margin:0 0 28px}
 .hero .actions{display:flex;align-items:center;gap:22px}
 .hero .actions .btn{border-radius:999px;min-width:0;padding:0 18px}
 .lien{font-size:14px;color:rgba(255,255,255,.88);border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}.lien:hover{color:#fff;border-color:#fff}
-.hero .cote{position:absolute;z-index:2;right:clamp(20px,4vw,60px);bottom:clamp(28px,4.5vw,60px);width:260px;border-top:1px solid rgba(255,255,255,.4);padding-top:12px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.82)}
-.hero .cote span{display:block;color:#fff;font-weight:500;margin-bottom:3px}.hero .cote p{margin:0;font-size:13px}
+.hero .cote{position:absolute;z-index:2;right:clamp(20px,4vw,64px);bottom:clamp(96px,8vw,120px);width:280px;border-top:1px solid rgba(255,255,255,.4);padding-top:12px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.82)}
+.hero .cote span{display:block;color:#fff;font-weight:500;margin-bottom:4px;font-size:14px}.hero .cote p{margin:0;font-size:14px}
 .b{max-width:86%;padding:8px 12px;border-radius:14px;background:var(--gris);align-self:flex-start;opacity:0;translate:0 6px;transition:opacity .4s,translate .4s}
 .b.moi{align-self:flex-end;background:var(--ink);color:#fff}.b.vu{opacity:1;translate:0 0}
 .note{position:absolute;right:16px;bottom:14px;font-size:12px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(60,35,5,.5)}
 /* phrase */
-.phrase{padding:150px 0 130px}
+.phrase{padding:120px 0 70px}
 .phrase p{font-size:clamp(32px,4.6vw,76px);font-weight:450;letter-spacing:-.05em;line-height:1.08;margin:0;max-width:1500px}
 .phrase .m{font-style:normal;color:rgba(27,23,18,.16);transition:color .5s}.phrase .m.on{color:var(--ink)}.phrase .m.or.on{color:var(--or)}
 /* sections */
-section{padding:110px 0}
+section{padding:84px 0}
 .tete{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px}
 h2{font-size:clamp(28px,3.2vw,52px);font-weight:450;letter-spacing:-.045em;line-height:1.05;margin:16px 0 10px}
-.tete p,.sous{color:var(--mute);margin:0;font-size:17px}
+.tete p,.sous{color:var(--mute);margin:0;font-size:18px}
 .fleches{display:flex;gap:8px}.fleches button{width:46px;height:46px;border-radius:50%;border:0;background:var(--gris);cursor:pointer;font:15px inherit;color:var(--ink)}.fleches button:hover{background:#eceae6}
 /* cartes agents */
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.rail::-webkit-scrollbar{display:none}
 .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible}
 .carte-ag{min-width:0}
-.carte-ag .vis{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden}
-.carte-ag .vis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.carte-ag .tag{position:absolute;left:14px;top:14px;z-index:2;background:rgba(255,255,255,.9);border-radius:8px;height:28px;padding:0 10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
-.carte-ag .tag span{color:var(--mute)}
-.carte-ag .ui{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.35;box-shadow:0 20px 40px -20px rgba(40,20,0,.5);text-transform:none}
-.carte-ag .ui .b{opacity:1;translate:0 0;max-width:88%}
-.carte-ag p{margin:14px 2px 0;font-size:16px;color:var(--mute)}.carte-ag p b{color:var(--ink);font-weight:500}
-.carte-ag .prix{color:#a39c93}
-/* exemples : une piste qu'on fait glisser, la suivante dépasse */
-.piste-wrap{position:relative}
-.piste{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--g);scroll-padding:0 var(--g);cursor:grab;overscroll-behavior-x:contain}
-.piste::-webkit-scrollbar{display:none}.piste.tire{cursor:grabbing;scroll-snap-type:none}.piste.tire *{pointer-events:none}
-.piste figure{flex:0 0 min(78vw,1240px);margin:0;scroll-snap-align:start}
-.piste img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:var(--gris);user-select:none;-webkit-user-drag:none;box-shadow:0 30px 60px -40px rgba(27,23,18,.5)}
-.piste figcaption{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-size:16px}.piste figcaption span{color:var(--mute);font-size:14px}
-.piste-wrap .fl{position:absolute;top:calc((min(78vw,1240px) * 9 / 16) / 2);translate:0 -50%;width:54px;height:54px;border-radius:50%;border:0;background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);font-size:18px;cursor:pointer;color:var(--ink);z-index:3;transition:opacity .3s,scale .3s}
-.piste-wrap .fl:hover{scale:1.06}.piste-wrap .fl.g{left:calc(var(--g) + 18px)}.piste-wrap .fl.d{right:calc(var(--g) + 18px)}.piste-wrap .fl[disabled]{opacity:0;pointer-events:none}
-.compteur{display:flex;align-items:center;gap:14px;margin:26px var(--g) 0;font-size:14px;color:var(--mute)}
-.compteur .barre{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}.compteur .barre i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
-.filtres{display:flex;gap:6px}.filtres button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px inherit;font-family:inherit;color:var(--mute);cursor:pointer}.filtres button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.carte-ag .vis{position:relative;min-height:300px;gap:40px;border-radius:22px;overflow:hidden;background:var(--gris);display:flex;flex-direction:column;padding:20px}
+.carte-ag .canal{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:500}
+.carte-ag .canal i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px;background:var(--c,var(--ink))}
+.carte-ag .canal small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+.carte-ag .ui{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4;text-transform:none}
+.carte-ag .ui .b{opacity:1;translate:0 0;max-width:90%;background:#fff;border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px;padding:10px 13px;box-shadow:0 2px 6px -3px rgba(27,23,18,.15)}
+.carte-ag .ui .b.moi{background:var(--ink);border-color:var(--ink);border-radius:16px;border-bottom-right-radius:5px}
+.carte-ag h3{margin:18px 2px 6px;font-weight:500;font-size:24px;letter-spacing:-.04em}
+.carte-ag p{margin:0 2px;font-size:17px;color:var(--mute);line-height:1.45}
+.carte-ag .prix{color:var(--or)}
+/* vitrine : on voit les maquettes d'un coup d'œil, on clique pour les ouvrir */
+.vitrine{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(0,auto);gap:16px}
+.vitrine button,.biblio-grille button{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;position:relative;border-radius:18px;overflow:hidden;background:var(--gris)}
+.vitrine button img,.biblio-grille button img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.vitrine button:hover img,.biblio-grille button:hover img{transform:scale(1.04)}
+.vitrine button .nom,.biblio-grille button .nom{position:absolute;left:12px;bottom:12px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.92);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink);backdrop-filter:blur(8px);opacity:0;translate:0 6px;transition:opacity .3s,translate .3s}
+.vitrine button .nom span,.biblio-grille button .nom span{color:var(--mute);font-weight:400}
+.vitrine button:hover .nom,.vitrine button:focus-visible .nom,.biblio-grille button:hover .nom{opacity:1;translate:0 0}
+.vitrine .grand{grid-column:span 2;grid-row:span 2}
+.vitrine .plus{cursor:pointer;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px;aspect-ratio:16/10}
+.vitrine .plus b{font-size:44px;font-weight:450;letter-spacing:-.05em;line-height:1}.vitrine .plus span{font-size:16px;color:rgba(255,255,255,.75)}
+.vitrine .plus:hover{background:#000}
+/* bibliothèque et visionneuse */
+.biblio,.visio{position:fixed;inset:0;z-index:150;opacity:0;pointer-events:none;transition:opacity .4s}
+.biblio.ouvert,.visio.ouvert{opacity:1;pointer-events:auto}
+.biblio{background:#fff;overflow-y:auto;overscroll-behavior:contain}
+.biblio .tete{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);padding:22px 0 18px;margin:0}
+.biblio-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:10px 0 60px}
+.biblio-grille figure{margin:0}.biblio-grille figcaption{margin-top:10px;font-size:16px}.biblio-grille figcaption span{color:var(--mute);font-size:14px;margin-left:6px}
+.fermer-x{width:46px;height:46px;border-radius:50%;border:0;background:var(--gris);font-size:20px;cursor:pointer;color:var(--ink)}
+.visio{z-index:160;background:rgba(14,10,6,.92);display:flex;align-items:center;justify-content:center;padding:70px 90px}
+.visio img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 40px 100px -30px #000;transform:scale(.96);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.visio.ouvert img{transform:none}
+.visio button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(8px)}
+.visio .vg{left:22px;top:50%;translate:0 -50%}.visio .vd{right:22px;top:50%;translate:0 -50%}.visio .vx{right:22px;top:18px}
+.visio .vleg{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:rgba(255,255,255,.8);font-size:15px}
+.filtres{display:flex;gap:6px;flex-wrap:wrap}.filtres button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14.5px inherit;font-family:inherit;color:var(--mute);cursor:pointer}.filtres button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* sites */
-.duo{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:16px}
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
 .liste{background:var(--gris);border-radius:22px;padding:8px;display:flex;flex-direction:column}
-.liste button{all:unset;box-sizing:border-box;display:block;width:100%;padding:20px 22px;border-radius:14px;cursor:pointer}
-.liste button b{display:block;font-weight:500;font-size:19px;letter-spacing:-.03em;margin-bottom:4px}.liste button span{color:var(--mute);font-size:15px}
+.liste button{all:unset;box-sizing:border-box;display:block;width:100%;padding:26px 26px;border-radius:14px;cursor:pointer}
+.liste button b{display:block;font-weight:500;font-size:clamp(22px,1.8vw,28px);letter-spacing:-.04em;margin-bottom:6px}.liste button span{color:var(--mute);font-size:17px;line-height:1.45}
 .liste button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.liste .pied{margin-top:auto;padding:16px 22px 12px;font-size:14px;color:#a39c93}
-.apercu{background:var(--gris);border-radius:22px;padding:32px;display:flex;align-items:center}
+.liste .pied{margin-top:auto;padding:16px 26px 14px;font-size:15px;color:#a39c93}
+.apercu{background:var(--gris);border-radius:22px;padding:24px;display:flex;align-items:center}
 .apercu img{width:100%;border-radius:12px;box-shadow:0 20px 50px -25px rgba(0,0,0,.35)}
 /* méthode */
 .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.trois div{background:var(--gris);border-radius:22px;padding:32px 30px 36px;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end}
-.trois b{display:block;font-weight:500;font-size:24px;letter-spacing:-.035em;margin-bottom:8px}.trois span{color:var(--mute);font-size:16px;max-width:360px}
+.trois div{background:var(--gris);border-radius:22px;padding:30px 30px 32px}
+.trois i{display:block;font-style:normal;font-size:15px;color:var(--or);font-weight:500;margin-bottom:34px}
+.trois b{display:block;font-weight:500;font-size:clamp(26px,2.3vw,34px);letter-spacing:-.04em;margin-bottom:10px}.trois span{color:var(--mute);font-size:18px;line-height:1.5}
 /* questions */
 .deux{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
-details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}summary{list-style:none;cursor:pointer;padding:24px 0;font-weight:500;font-size:20px;letter-spacing:-.03em;display:flex;justify-content:space-between}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}summary{list-style:none;cursor:pointer;padding:24px 0;font-weight:500;font-size:22px;letter-spacing:-.03em;display:flex;justify-content:space-between}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mute)}details[open] summary::after{content:"–"}
-details p{margin:0 0 24px;color:var(--mute);font-size:17px;max-width:640px}
+details p{margin:0 0 24px;color:var(--mute);font-size:18px;max-width:680px}
 /* fin */
-.fin{position:relative;padding:0;margin:40px 12px 12px;border-radius:24px;color:#fff;text-align:center;overflow:hidden}
-.fin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.fin::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,4,.25),rgba(20,12,4,.55));z-index:1}
-.fin .dedans{position:relative;z-index:2;padding:170px var(--g) 0;min-height:88vh;display:flex;flex-direction:column;align-items:center}
-.fin h2{font-size:clamp(40px,5vw,84px);color:#fff;margin:14px 0 12px}.fin p{color:rgba(255,255,255,.82);margin:0 0 28px;max-width:520px;font-size:17px}
-.fin .puce{background:rgba(255,255,255,.16);color:#fff}
-.fin .actions{display:flex;gap:8px}
-footer{margin-top:auto;width:100%;display:flex;justify-content:space-between;padding:120px 0 30px;font-size:14px;color:rgba(255,255,255,.65)}
-footer .liens{display:flex;gap:16px}
+.fin{position:relative;margin:30px 12px 0;border-radius:24px;overflow:hidden;color:#fff;padding:0;background:#1b1712}
+.fin::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 100% 100%,rgba(214,160,72,.42),transparent 60%),radial-gradient(60% 90% at 0% 0%,rgba(168,116,31,.25),transparent 60%)}
+.fin .dedans{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:90px 0 80px}
+.fin h2{font-size:clamp(40px,5vw,84px);color:#fff;margin:14px 0 12px}.fin p{color:rgba(255,255,255,.78);margin:0;max-width:560px;font-size:18px}
+.fin .puce{background:rgba(255,255,255,.12);color:#fff}
+.fin .actions{display:flex;align-items:center;gap:22px;flex-shrink:0}
+footer{display:flex;justify-content:space-between;gap:20px;padding:26px 0 30px;font-size:14.5px;color:var(--mute)}
+footer .liens{display:flex;gap:22px}footer .liens a{color:var(--ink)}footer .liens a:hover{text-decoration:underline}
 /* sable sur toute la page */
 #ventPage{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 /* panneau légal */
@@ -160,10 +195,10 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
   .hero .texte{right:20px}.hero .texte p{font-size:14px}
   .duo,.trois,.deux{grid-template-columns:1fr}.deux{gap:10px}.apercu{padding:12px}.trois div{min-height:0}
  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--g) * -1);padding:0 var(--g);scroll-padding:0 var(--g)}.carte-ag{flex:0 0 80vw;scroll-snap-align:start}
- .piste figure{flex-basis:86vw}.piste-wrap .fl{display:none}.tete{flex-direction:column;align-items:flex-start}.filtres{flex-wrap:wrap}.compteur span:last-child{display:none}
- section{padding:80px 0}.phrase{padding:110px 0 90px}.fin{margin:30px 8px 8px;border-radius:20px}
+ .tete{flex-direction:column;align-items:flex-start}.vitrine{grid-template-columns:1fr 1fr;gap:10px}.vitrine .grand{grid-column:span 2;grid-row:auto}.vitrine button .nom{opacity:1;translate:0 0;font-size:12.5px;height:28px;left:8px;bottom:8px}.vitrine button:not(.grand):not(.plus) .nom span{display:none}.vitrine .plus b{font-size:28px}.vitrine .plus{padding:14px}.biblio-grille{grid-template-columns:1fr}.visio{padding:60px 10px}.visio .vg,.visio .vd{top:auto;bottom:14px;translate:0 0}.visio .vleg{bottom:30px}
+ section{padding:80px 0}.phrase{padding:110px 0 90px}.fin{margin:20px 8px 0;border-radius:20px}
  .tete .fleches{display:none}
- .fin .actions{flex-direction:column;width:100%;max-width:320px}
+ .fin .dedans{flex-direction:column;align-items:flex-start;padding:60px 0 50px}.fin .actions{flex-direction:column;align-items:flex-start}
  footer{flex-direction:column;gap:10px;padding-bottom:90px}
  .msb-panel{inset:auto 8px 8px 8px!important;width:auto!important;height:min(82svh,640px)!important;max-height:none!important;border-radius:22px!important;transform-origin:bottom center!important}
  .msb-launcher{bottom:14px!important;right:14px!important}
@@ -208,11 +243,13 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
  <img src="img/dunes.webp" alt="peinture d'un désert doré avec un grand sablier" fetchpriority="high">
  <canvas id="vent" aria-hidden="true"></canvas>
  <div class="texte">
-  <h1>vos clients ont une réponse.<br>vous gardez votre temps.</h1>
-  <p>sablio construit des agents qui répondent à vos clients sur instagram, whatsapp et votre site. et les sites qui vont avec.</p>
-  <div class="actions"><a class="btn clair" href="#contact" data-agent>démarrer un projet <span aria-hidden="true">→</span></a><a class="lien" href="#exemples">voir des exemples</a></div>
+  <span class="sur">maison digitale</span>
+  <h1><span class="l">votre site web,</span><span class="l">et l'agent ia qui répond</span><span class="l">à vos clients.</span></h1>
+  <p>on crée des sites sur mesure et des agents qui répondent sur instagram, whatsapp et votre site, même quand vous n'êtes pas là.</p>
+  <div class="actions"><a class="btn-verre" href="#contact" data-agent>démarrer un projet <span aria-hidden="true">→</span></a><a class="lien" href="#exemples">voir nos maquettes</a></div>
  </div>
- <div class="cote"><span>nouveau</span><p>l'agent instagram répond à vos dm, même à 23 h. sur devis.</p></div>
+ <div class="cote"><span>sites · agents ia · automatisation</span><p>pour les indépendants et les commerces. sur devis, sans engagement.</p></div>
+ <div class="grain" aria-hidden="true"></div>
 </header>
 
 <div class="phrase etroit"><p id="phrase">chaque message en attente de réponse, c'est du sable qui coule. <span class="or">nos agents s'en occupent.</span></p></div>
@@ -223,26 +260,25 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
 </div></section>
 
 <section id="exemples"><div class="bloc">
- <div class="tete"><div><span class="puce">exemples</span><h2>des sites et des agents, pour de vrai.</h2><p>exemples réalisés par le studio, entreprises imaginaires.</p></div><div class="filtres" id="filtres"><button class="on" data-f="">tout</button><button data-f="p">premium</button><button data-f="s">simples</button><button data-f="a">agents</button></div></div>
+ <div class="tete"><div><span class="puce">exemples</span><h2>des sites et des agents, pour de vrai.</h2><p>une partie de nos maquettes. cliquez pour les voir en grand.</p></div></div>
+ <div class="vitrine" id="vitrine"></div>
 </div>
-<div class="piste-wrap"><div class="piste" id="piste"></div><button class="fl g" id="fl-g" aria-label="exemple précédent">←</button><button class="fl d" id="fl-d" aria-label="exemple suivant">→</button></div>
-<div class="compteur"><span id="cpt">1 / 13</span><span class="barre"><i id="bar"></i></span><span>glissez ou utilisez les flèches</span></div>
 </section>
 
 <section id="sites"><div class="bloc">
  <div class="tete"><div><span class="puce">sites</span><h2>et votre site, aussi.</h2><p>on ne fait pas que des agents.</p></div></div>
  <div class="duo">
   <div class="liste" id="liste-sites"></div>
-  <div class="apercu"><img id="apercu" src="img/maquettes/s-maison-kenza.webp" alt="aperçu d'un exemple de site" loading="lazy"></div>
+  <div class="apercu"><img id="apercu" src="img/maquettes/p-garage-atlas.webp" alt="aperçu d'un exemple de site" loading="lazy"></div>
  </div>
 </div></section>
 
 <section id="methode"><div class="bloc">
  <div class="tete"><div><span class="puce">méthode</span><h2>trois étapes, c'est tout.</h2></div></div>
  <div class="trois">
-  <div><b>on échange</b><span>par message, pas d'appel. vous nous dites ce qui vous prend du temps.</span></div>
-  <div><b>on construit</b><span>votre site, votre agent : ils apprennent vos mots, vos prix, vos règles. vous testez.</span></div>
-  <div><b>ça tourne</b><span>il travaille. ce qu'il ne sait pas, il vous le passe.</span></div>
+  <div><i>étape 1</i><b>on échange</b><span>par message, pas d'appel. vous nous dites ce qui vous prend du temps.</span></div>
+  <div><i>étape 2</i><b>on construit</b><span>votre site, votre agent : ils apprennent vos mots, vos prix, vos règles. vous testez.</span></div>
+  <div><i>étape 3</i><b>ça tourne</b><span>il travaille. ce qu'il ne sait pas, il vous le passe.</span></div>
  </div>
 </div></section>
 
@@ -255,17 +291,17 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
  </div>
 </div></section>
 
-<section class="fin" id="contact">
- <img src="img/horloges.webp" alt="" aria-hidden="true" loading="lazy">
- <div class="dedans">
-  <span class="puce">contact</span>
-  <h2>on en parle ?</h2>
-  <p>écrivez-nous ce qui vous prend du temps. on vous dit franchement si un agent peut s'en charger.</p>
-  <div class="actions"><a class="btn clair" href="#contact" data-agent>démarrer un projet</a><a class="btn verre" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
-  <footer><span>sablio, sites web et agents conversationnels</span><span class="liens"><a href="mentions-legales.html" data-panneau>mentions légales</a><a href="confidentialite.html" data-panneau>confidentialité</a></span></footer>
- </div>
-</section>
+<section class="fin" id="contact"><div class="bloc dedans">
+  <div><span class="puce">contact</span><h2>on en parle ?</h2><p>écrivez-nous ce qui vous prend du temps. on vous dit franchement si un site ou un agent peut s'en charger.</p></div>
+  <div class="actions"><a class="btn-verre" href="#contact" data-agent>démarrer un projet <span aria-hidden="true">→</span></a><a class="lien" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
+</div></section>
+<footer class="bloc"><span class="liens"><a href="mentions-legales.html" data-panneau>mentions légales</a><a href="confidentialite.html" data-panneau>confidentialité</a></span><span>sablio · maison digitale · sites web et agents ia</span></footer>
 </main>
+<div class="biblio" id="biblio" role="dialog" aria-modal="true" aria-label="toutes nos maquettes"><div class="bloc">
+ <div class="tete"><div><span class="puce">bibliothèque</span><h2>toutes nos maquettes.</h2></div><div style="display:flex;gap:10px;align-items:center"><div class="filtres" id="filtres"><button class="on" data-f="">tout</button><button data-f="p">premium</button><button data-f="s">simples</button><button data-f="a">agents</button></div><button class="fermer-x" id="biblio-x" aria-label="fermer">×</button></div></div>
+ <div class="biblio-grille" id="biblio-grille"></div>
+</div></div>
+<div class="visio" id="visio" role="dialog" aria-modal="true" aria-label="maquette en grand"><img id="visio-img" alt=""><button class="vg" aria-label="précédente">←</button><button class="vd" aria-label="suivante">→</button><button class="vx" aria-label="fermer">×</button><div class="vleg" id="visio-leg"></div></div>
 
 <script>
 {
@@ -284,35 +320,38 @@ const mots=[...ph.querySelectorAll('.m')];
 function lire(){const r=ph.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.55)));const n=Math.round(p*mots.length);mots.forEach((m,i)=>m.classList.toggle('on',i<n))}
 if(reduit)mots.forEach(m=>m.classList.add('on'));else{addEventListener('scroll',lire,{passive:true});lire()}
 
-/* cartes agents */
+/* cartes agents : une vraie interface par canal */
 const ags=[
- ['agent instagram','c-dunes-sablier','répond à vos dm, même à 23 h.','vous êtes dispo samedi ?','oui, samedi 14 h ou 16 h. je vous note laquelle ?'],
- ['assistant du site','c-horloges-d','répond à vos visiteurs avec vos mots.','vous livrez à marseille ?','oui, partout à marseille, 5 € la livraison.'],
- ['devis et réservation','c-dunes-ciel','prépare le devis ou le créneau. vous validez.','clio 4, ça grince au freinage','plaquettes avant : à partir de 89 €. mardi 9 h ?'],
- ['relances','c-horloges-g','renvoie un message au bon moment, sans être lourd.','','petit rappel : rendez-vous demain 18 h. vous confirmez ?']];
-$('#rail').innerHTML=ags.map(([t,img,d,q,r],i)=>`<div class="carte-ag"><div class="vis"><img src="img/${img}.webp" alt="" loading="lazy"><span class="tag">${t}<span>${i+1}/4</span></span><div class="ui">${q?`<div class="b moi">${q}</div>`:''}<div class="b">${r}</div></div></div><p><b>${t}</b>, ${d} <span class="prix">sur devis.</span></p></div>`).join('');
+ ['agent instagram','ig','#d6336c','messages instagram','répond à vos dm, même à 23 h.','vous êtes dispo samedi ?','oui, samedi 14 h ou 16 h. je vous note laquelle ?'],
+ ['assistant du site','·','#1b1712','sur votre site','répond à vos visiteurs avec vos mots.','vous livrez à marseille ?','oui, partout à marseille, 5 € la livraison.'],
+ ['devis et réservation','€','#a8741f','whatsapp ou site','prépare le devis ou le créneau. vous validez.','clio 4, ça grince au freinage','plaquettes avant : à partir de 89 €. mardi 9 h ?'],
+ ['relances','↻','#17784a','sms ou whatsapp','renvoie un message au bon moment, sans être lourd.','','petit rappel : rendez-vous demain 18 h. vous confirmez ?']];
+$('#rail').innerHTML=ags.map(([t,ic,c,canal,d,q,r])=>`<div class="carte-ag"><div class="vis"><span class="canal"><i style="--c:${c}">${ic}</i><span>${t}<small>${canal}</small></span></span><div class="ui">${q?`<div class="b moi">${q}</div>`:''}<div class="b">${r}</div></div></div><h3>${t}</h3><p>${d} <span class="prix">sur devis.</span></p></div>`).join('');
 
-/* exemples */
-const M=[['p-lalla-nour','lalla nour','négafa · premium'],['p-sel','sel','restaurant · premium'],['s-maison-kenza','maison kenza','pâtisserie · simple'],['a1-agent-instagram','agent instagram','négafa · agent'],['p-douceurs-ines','les douceurs d\'inès','pâtisserie · premium'],['s-saveurs-fes','saveurs de fès','traiteur · simple'],['p-garage-atlas','garage atlas','mécanique · premium'],['a2-agent-commandes','agent commandes','pâtisserie · agent'],['p-atelier-ondes','atelier ondes','céramiste · premium'],['s-cabinet-lumen','cabinet lumen','kiné · simple'],['a3-assistant-site','assistant du site','garage · agent'],['p-maison-fauve','maison fauve','parfumerie · premium'],['a4-relances','relances','cabinet de kiné · agent']];
-const pi=$('#piste');let vis=M;
-function remplir(f){vis=M.filter(m=>!f||m[0][0]===f);pi.innerHTML=vis.map(([n,t,d],i)=>`<figure><img src="img/maquettes/${n}.webp" alt="exemple : ${t}, ${d}" loading="${i<2?'eager':'lazy'}" draggable="false"><figcaption>${t}<span>${d}</span></figcaption></figure>`).join('');pi.scrollLeft=0;maj()}
-function pas(){const f=pi.querySelector('figure');return f?f.offsetWidth+18:1}
-function idx(){return Math.round(pi.scrollLeft/pas())}
-function maj(){const i=Math.min(idx(),vis.length-1);$('#cpt').textContent=(i+1)+' / '+vis.length;$('#bar').style.width=((i+1)/vis.length*100)+'%';$('#fl-g').disabled=pi.scrollLeft<10;$('#fl-d').disabled=pi.scrollLeft>pi.scrollWidth-pi.clientWidth-10}
-pi.addEventListener('scroll',()=>requestAnimationFrame(maj),{passive:true});
-$('#fl-g').onclick=()=>pi.scrollTo({left:(idx()-1)*pas(),behavior:'smooth'});$('#fl-d').onclick=()=>pi.scrollTo({left:(idx()+1)*pas(),behavior:'smooth'});
-$('#filtres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#filtres').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));remplir(b.dataset.f)});
-/* glisser à la souris (le doigt marche déjà) */
-{let x0=null,s0=0,bouge=false;pi.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=e.clientX;s0=pi.scrollLeft;bouge=false});
- addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>4){bouge=true;pi.classList.add('tire')}if(bouge)pi.scrollLeft=s0-dx});
- addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;pi.classList.remove('tire');if(bouge){const i=Math.round(s0/pas())+(dx<-60?1:dx>60?-1:0);pi.scrollTo({left:Math.max(0,i)*pas(),behavior:'smooth'})}})}
-addEventListener('keydown',e=>{const r=pi.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight')$('#fl-d').click();if(e.key==='ArrowLeft')$('#fl-g').click()});
-remplir('');
+/* exemples : vitrine, bibliothèque, visionneuse */
+const M=[['p-garage-atlas','garage atlas','mécanique · premium'],['p-lalla-nour','lalla nour','négafa · premium'],['p-sel','sel','restaurant · premium'],['s-maison-kenza','maison kenza','pâtisserie · simple'],['a1-agent-instagram','agent instagram','négafa · agent'],['p-douceurs-ines','les douceurs d\'inès','pâtisserie · premium'],['s-saveurs-fes','saveurs de fès','traiteur · simple'],['a2-agent-commandes','agent commandes','pâtisserie · agent'],['p-atelier-ondes','atelier ondes','céramiste · premium'],['s-cabinet-lumen','cabinet lumen','kiné · simple'],['a3-assistant-site','assistant du site','garage · agent'],['p-maison-fauve','maison fauve','parfumerie · premium'],['a4-relances','relances','cabinet de kiné · agent']];
+const carte=([n,t,d],i,cls='')=>`<button class="${cls}" data-i="${i}" aria-label="voir ${t} en grand"><img src="img/maquettes/${n}.webp" alt="exemple : ${t}, ${d}" loading="lazy"><span class="nom">${t}<span>${d}</span></span></button>`;
+$('#vitrine').innerHTML=M.slice(0,4).map((m,i)=>carte(m,i,i?'':'grand')).join('')+`<button class="plus" id="voir-tout"><b>+${M.length-4}</b><span>voir toutes les maquettes</span></button>`;
+let liste=M.map((m,i)=>i),cur=0;const vi=$('#visio'),vimg=$('#visio-img');
+function voir(i){cur=(i+liste.length)%liste.length;const m=M[liste[cur]];vimg.src='img/maquettes/'+m[0]+'.webp';vimg.alt=m[1];$('#visio-leg').textContent=m[1]+' · '+m[2]+' · '+(cur+1)+'/'+liste.length;vi.classList.add('ouvert');document.body.classList.add('lecture')}
+function fermerVisio(){vi.classList.remove('ouvert');if(!$('#biblio').classList.contains('ouvert'))document.body.classList.remove('lecture')}
+$('#vitrine').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='voir-tout')return ouvrirBiblio();liste=M.map((m,i)=>i);voir(+b.dataset.i)});
+vi.querySelector('.vg').onclick=()=>voir(cur-1);vi.querySelector('.vd').onclick=()=>voir(cur+1);vi.querySelector('.vx').onclick=fermerVisio;
+vi.addEventListener('click',e=>{if(e.target===vi)fermerVisio()});
+{let x0=null;vi.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});vi.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)voir(cur+(dx<0?1:-1));x0=null})}
+const bi=$('#biblio'),bg=$('#biblio-grille');let filtre='';
+function remplir(){const idx=M.map((m,i)=>i).filter(i=>!filtre||M[i][0][0]===filtre);bg.innerHTML=idx.map(i=>`<figure>${carte(M[i],i)}<figcaption>${M[i][1]}<span>${M[i][2]}</span></figcaption></figure>`).join('');return idx}
+function ouvrirBiblio(){remplir();bi.classList.add('ouvert');document.body.classList.add('lecture');bi.scrollTop=0}
+function fermerBiblio(){bi.classList.remove('ouvert');document.body.classList.remove('lecture')}
+$('#biblio-x').onclick=fermerBiblio;
+bg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;liste=M.map((m,i)=>i).filter(i=>!filtre||M[i][0][0]===filtre);voir(liste.indexOf(+b.dataset.i))});
+$('#filtres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#filtres').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));filtre=b.dataset.f;remplir()});
+addEventListener('keydown',e=>{if(vi.classList.contains('ouvert')){if(e.key==='ArrowRight')voir(cur+1);if(e.key==='ArrowLeft')voir(cur-1);if(e.key==='Escape')fermerVisio();return}if(bi.classList.contains('ouvert')&&e.key==='Escape')fermerBiblio()});
 
 /* sites */
-const S=[['le site vitrine','une page claire, à votre image, pensée pour le téléphone.','s-cabinet-lumen'],['commande ou réservation','vos clients choisissent et commandent en ligne. vous recevez tout, propre.','s-maison-kenza'],['le site premium','une grande image, peu de mots, une présence qui se remarque.','p-sel']];
+const S=[['le site vitrine','une page claire, à votre image, pensée pour le téléphone.','s-cabinet-lumen'],['commande ou réservation','vos clients choisissent et commandent en ligne. vous recevez tout, propre.','s-maison-kenza'],['le site premium','une grande image, peu de mots, une présence qui se remarque.','p-garage-atlas']];
 const ls=$('#liste-sites'),ap=$('#apercu');
-ls.innerHTML=S.map(([t,d],i)=>`<button class="${i==1?'on':''}" data-i="${i}"><b>${t}</b><span>${d}</span></button>`).join('')+'<div class="pied">sur devis, avec ou sans agent.</div>';
+ls.innerHTML=S.map(([t,d],i)=>`<button class="${i==2?'on':''}" data-i="${i}"><b>${t}</b><span>${d}</span></button>`).join('')+'<div class="pied">sur devis, avec ou sans agent.</div>';
 ls.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ls.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ap.src='img/maquettes/'+S[b.dataset.i][2]+'.webp'});
 
 /* sable : dans le cadre de l'accueil, et léger sur toute la page */
@@ -342,5 +381,10 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a[data-pan
 </script>
 <script src="assets/assistant.js"></script>
 <script src="assets/assistant-sablio.js"></script>
+<script type="module">
+import { verre } from './assets/verre-liquide.js';
+verre('.btn-verre', { reglage: 'fort' });
+verre('.nav .capsule');
+</script>
 </body>
 </html>
