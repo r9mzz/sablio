@@ -226,6 +226,53 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
  .msb-panel{inset:auto 10px 10px 10px!important;height:min(74svh,620px)!important;max-height:none!important;border-radius:24px!important;border:1px solid rgba(42,33,24,.12)!important;padding-top:0!important}
  .msb-bub{font-size:15px}.msb-chip{font-size:15px!important;padding:11px 15px!important}
 }
+
+/* ===== studio premium : barre, boutons, menu, accueil téléphone ===== */
+html{overscroll-behavior-y:none;background:#1a130c}
+.barre{position:fixed;top:0;left:0;right:0;z-index:60;height:72px;display:flex;align-items:center;gap:28px;padding:0 max(4vw,20px);color:var(--ink);background:rgba(246,240,230,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+.barre.sur-hero{background:rgba(246,240,230,.28);border-color:rgba(255,255,255,.18)}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:500;letter-spacing:-.06em;margin-right:auto}
+.marque svg{width:26px;height:26px;overflow:visible}
+.liens-nav{display:flex;gap:30px;font-size:15px}.liens-nav a{text-decoration:none;opacity:.7;transition:opacity .2s}.liens-nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;min-width:196px;padding:0 26px;border-radius:99px;font-size:15px;font-weight:500;letter-spacing:-.03em;text-decoration:none;color:var(--ink);border:1px solid rgba(42,33,24,.2);background:transparent;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.plein{background:#2a1e12;color:#f6ecda;border-color:#2a1e12}.btn.plein:hover{background:#3b2a19}
+.btn.clair{background:#f6ecda;color:#1a130c;border-color:#f6ecda}
+.btn-barre{height:42px;min-width:0;padding:0 20px;font-size:14px}
+.fl{width:50px!important;height:50px!important}
+.menu-btn{all:unset;display:none;cursor:pointer;align-items:center;gap:10px;font-size:15px;height:44px}
+.menu-btn i{width:22px;height:8px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .3s}
+.menu{position:fixed;inset:0;z-index:55;background:#f6f0e6;color:#2a2118;padding:110px max(4vw,20px) 40px;display:flex;flex-direction:column;gap:34px;opacity:0;pointer-events:none;transition:opacity .35s}
+.menu.ouvert{opacity:1;pointer-events:auto}
+.menu nav{display:flex;flex-direction:column}.menu nav a{font-size:42px;letter-spacing:-.06em;line-height:1.25;text-decoration:none;border-bottom:1px solid rgba(42,33,24,.1);padding:6px 0}
+.menu .btn{align-self:stretch}.menu p{margin-top:auto;font-size:14px;color:rgba(42,33,24,.55)}
+body.menu-ouvert .barre{background:#f6f0e6;color:#2a2118;border-color:transparent}
+body.menu-ouvert .menu-btn i{transform:scaleY(.2)}
+.texte .actions .btn:not(.plein){border-color:rgba(42,30,18,.25);background:rgba(255,248,235,.35);backdrop-filter:blur(8px)}
+.fin .btn:not(.clair){color:#f6ecda;border-color:rgba(255,240,215,.3)}
+.fin .actions{gap:10px}
+@media(max-width:860px){.liens-nav,.btn-barre{display:none}.menu-btn{display:flex}}
+@media(max-width:600px){
+ .barre{height:64px}
+ .barre.sur-hero{color:#f6ecda;background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .hero{height:auto;min-height:0;background:#1d150d;display:flex;flex-direction:column;padding:96px 0 0}
+ .hero .texte{position:relative;inset:auto;translate:none;left:auto;right:auto;bottom:auto;top:auto;padding:0 22px 30px;max-width:none;opacity:1!important}
+ .texte h1{font-size:64px}
+ .hero .couche{position:relative;inset:auto;height:auto;margin:0 12px 12px;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4}
+ .hero .couche img{object-position:74% 55%}
+ .hero .voile{display:none}
+ .hero .vent{inset:auto;top:96px;left:12px;height:auto;width:calc(100% - 24px);aspect-ratio:4/3.4;border-radius:22px}
+ .texte .actions{flex-direction:column;align-items:stretch;gap:10px}.texte .actions .btn{width:100%}
+ .texte .actions .btn:not(.plein){color:#f6ecda;border-color:rgba(246,236,218,.3);background:transparent}
+ .fin .actions{flex-direction:column;align-items:stretch;padding:0 8px}.fin .btn{width:100%}
+ .zoom{height:auto}.zoom-colle{position:relative;height:auto;padding:30px 0 10px}
+ .zoom-carte{width:calc(100vw - 24px)!important;border-radius:18px!important}
+ .zoom-legende{opacity:1!important;flex-wrap:wrap;justify-content:center;gap:12px 14px}.zoom-legende #leg-nom{order:-1;width:100%;text-align:center}
+ .hero .texte .btn.plein{background:#f6ecda;color:#1d150d;border-color:#f6ecda}
+ .hero .couche,.hero .vent{aspect-ratio:4/3!important}.texte h1{font-size:58px}
+ .msb-launcher{font-size:0!important;width:56px;height:56px;padding:0!important;justify-content:center;border-radius:50%!important;gap:0!important}
+ .msb-launcher .msb-dot{margin:0!important}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:0 0;filter:none}}
 </style>
 </head>
@@ -234,10 +281,17 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
  <symbol id="sab" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M9 19.2c1-1.6 2-2.3 3-2.3s2 .7 3 2.3z" fill="currentColor"/></symbol>
 </svg>
 
-<a class="coin c-hg pill logo" href="#haut" aria-label="sablio, retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="tour"><clipPath id="vh"><path d="M7.4 3.6c.3 4 4.6 5.2 4.6 8.4 0-3.2 4.3-4.4 4.6-8.4z"/></clipPath><clipPath id="vb"><path d="M7.4 20.4c.3-4 4.6-5.2 4.6-8.4 0 3.2 4.3 4.4 4.6 8.4z"/></clipPath><g clip-path="url(#vh)"><rect class="haut" x="6" y="6" width="12" height="6" fill="#b47d24"/></g><g clip-path="url(#vb)"><rect class="bas" x="6" y="15" width="12" height="6" fill="#b47d24"/></g><line class="grain" x1="12" y1="12" x2="12" y2="20" stroke="#b47d24" stroke-width=".6"/><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g></svg>sablio</a>
-<nav class="coin c-hd pill nav" aria-label="menu">
- <a href="#agents">agents</a><a href="#sites">sites</a><a href="#methode">méthode</a><a href="#questions">questions</a><a class="cta" href="#contact" data-agent>parler à l'agent</a>
-</nav>
+<header class="barre sur-hero" id="barre">
+ <a class="marque" href="#haut" aria-label="sablio, retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="tour"><clipPath id="vh"><path d="M7.4 3.6c.3 4 4.6 5.2 4.6 8.4 0-3.2 4.3-4.4 4.6-8.4z"/></clipPath><clipPath id="vb"><path d="M7.4 20.4c.3-4 4.6-5.2 4.6-8.4 0 3.2 4.3 4.4 4.6 8.4z"/></clipPath><g clip-path="url(#vh)"><rect class="haut" x="6" y="6" width="12" height="6" fill="#b47d24"/></g><g clip-path="url(#vb)"><rect class="bas" x="6" y="15" width="12" height="6" fill="#b47d24"/></g><line class="grain" x1="12" y1="12" x2="12" y2="20" stroke="#b47d24" stroke-width=".6"/><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g></svg><span>sablio</span></a>
+ <nav class="liens-nav" aria-label="menu"><a href="#agents">agents</a><a href="#sites">sites</a><a href="#methode">méthode</a><a href="#questions">questions</a></nav>
+ <a class="btn plein btn-barre" href="#contact" data-agent>démarrer un projet</a>
+ <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span>menu</span><i></i></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+ <nav><a href="#agents">agents</a><a href="#sites">sites</a><a href="#methode">méthode</a><a href="#questions">questions</a><a href="#contact">contact</a></nav>
+ <a class="btn plein" href="#contact" data-agent>démarrer un projet</a>
+ <p>studio de sites et d'agents conversationnels.</p>
+</div>
 
 <canvas class="vent-page" id="ventPage" aria-hidden="true"></canvas>
 <header class="hero" id="haut">
@@ -246,8 +300,8 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
  <canvas class="vent" id="vent"></canvas>
  <div class="texte" id="texte">
   <h1>sablio</h1>
-  <p>des sites web et des agents ia qui travaillent à votre place. vous récupérez le temps qui filait.</p>
-  <div class="actions"><a class="pill plein" href="#contact" data-agent>parler à l'agent</a></div>
+  <p>studio de sites et d'agents conversationnels. vos clients ont une réponse tout de suite, vous gardez votre temps.</p>
+  <div class="actions"><a class="btn plein" href="#contact" data-agent>démarrer un projet</a><a class="btn" href="#zoom">voir des exemples</a></div>
  </div>
  <div class="defile" aria-hidden="true">défiler<i></i></div>
 </header>
@@ -266,7 +320,7 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
  <div class="large agents">
   <div>
    <p class="etiq rv">ce qu'on construit</p>
-   <h2 class="rv">quatre agents, faits pour vous.</h2>
+   <h2 class="rv">des agents qui répondent comme vous.</h2>
    <div class="liste rv" id="liste"></div>
   </div>
   <div class="chat rv" style="--d:.15s" aria-label="exemple de conversation avec un agent">
@@ -310,7 +364,7 @@ footer .liens{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover
  <div class="etroit">
   <h2 class="rv">on en parle ?</h2>
   <p class="rv">écrivez-nous ce qui vous prend du temps. on vous dit franchement si un agent peut s'en charger.</p>
-  <div class="actions rv"><a class="pill clair" href="#contact" data-agent>parler à l'agent</a><a class="pill" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
+  <div class="actions rv"><a class="btn clair" href="#contact" data-agent>démarrer un projet</a><a class="btn" href="https://ig.me/m/sablio.fr">écrire sur instagram</a></div>
  </div>
  <footer><span>sablio, sites web et agents ia</span><span class="liens"><a href="mentions-legales.html" data-panneau>mentions légales</a><a href="confidentialite.html" data-panneau>confidentialité</a></span></footer>
 </section>
@@ -421,6 +475,12 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;t+=.016;
   cv.strokeStyle=`rgba(${g.c},${g.a})`;cv.lineWidth=g.r*2;cv.beginPath();cv.moveTo(g.x,g.y);cv.lineTo(g.x-g.vx*raf*3.5,g.y-g.vy*3.5);cv.stroke()}}
 if(!reduit)frame();
 
+/* barre et menu */
+{const barre=$('#barre'),mb=$('#menu-btn'),menu=$('#menu');
+new IntersectionObserver(e=>barre.classList.toggle('sur-hero',e[0].isIntersecting&&e[0].intersectionRatio>.12),{threshold:[0,.12,.3]}).observe(hero);
+const basc=o=>{menu.classList.toggle('ouvert',o);document.body.classList.toggle('menu-ouvert',o);mb.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o);mb.querySelector('span').textContent=o?'fermer':'menu'};
+mb.onclick=()=>basc(!menu.classList.contains('ouvert'));menu.addEventListener('click',e=>{if(e.target.closest('a'))basc(false)});}
+
 /* sable sur toute la page (hors accueil) */
 {const c=$('#ventPage'),x=c.getContext('2d');let w,h,d;
 function tl(){d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;w=c.width;h=c.height}tl();addEventListener('resize',tl);
@@ -452,7 +512,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a[data-pan
 <script src="assets/assistant-sablio.js"></script>
 <script type="module">
 import { verre } from './assets/verre-liquide.js';
-verre('.coin.pill');verre('.texte .pill:not(.plein)');verre('.msb-launcher');
+verre('.msb-launcher');
 </script>
 </body>
 </html>
