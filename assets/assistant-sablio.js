@@ -180,7 +180,7 @@
       choices: [
         { label: 'J’ai une question', value: 'question', next: 'question', main: true },
         { label: 'Parler de mon projet', value: 'projet', next: 'besoin' },
-        { label: 'Voir les quatre maquettes', value: 'maquettes', next: 'besoin' }
+        { label: 'Les maquettes gratuites', value: 'maquettes', next: 'besoin' }
       ]
     },
 
@@ -287,21 +287,21 @@
     name: 'Sablio',
     monogram: 'S',
     monogramDot: true,
-    tagline: 'Agent · répond tout de suite',
+    tagline: 'l’agent de sablio · répond tout de suite',
     launcher: 'une question ?',
     delay: 480,
 
     theme: {
       font: '"Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
-      accent: '#a8741f',
-      onAccent: '#fffaf0',
-      bg: '#f6f0e6',
-      fg: '#2a2118',
-      muted: 'rgba(42,33,24,.6)',
-      line: 'rgba(42,33,24,.13)',
-      soft: '#efe5d4',
-      glass: 'rgba(246,240,230,.94)',
-      glassLight: 'rgba(246,240,230,.78)'
+      accent: '#1b1712',
+      onAccent: '#ffffff',
+      bg: '#ffffff',
+      fg: '#1b1712',
+      muted: 'rgba(27,23,18,.55)',
+      line: 'rgba(27,23,18,.1)',
+      soft: '#ffffff',
+      glass: '#ffffff',
+      glassLight: '#ffffff'
     },
 
     steps: steps,
