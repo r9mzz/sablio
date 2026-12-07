@@ -15,8 +15,78 @@
      1. Ce que l'agent sait
      ------------------------------------------------------------------ */
 
-  var EN = window.LANG && window.LANG !== 'fr';
-  function t(fr, en) { return EN ? en : fr; }
+  /* Traductions es / de / it : clé = la phrase anglaise. */
+  var L = window.LANG || 'en';
+  var TR = {
+    'A website with an agent inside': ['Una web con un agente dentro', 'Eine Website mit Agent', 'Un sito con un agente dentro'],
+    'An agent on my current website': ['Un agente en mi web actual', 'Ein Agent auf meiner jetzigen Website', 'Un agente sul mio sito attuale'],
+    'I am not sure yet': ['Aún no lo sé', 'Ich weiß es noch nicht', 'Non lo so ancora'],
+    'Hello 👋 I am Sablio’s agent — the same kind we set up for our clients.\n\nAsk me anything, or let me prepare your request in two minutes.':
+      ['Hola 👋 Soy el agente de Sablio — el mismo tipo que instalamos para nuestros clientes.\n\nPregúntame lo que quieras, o deja que prepare tu solicitud en dos minutos.',
+       'Hallo 👋 Ich bin der Agent von Sablio — genau so einer, wie wir ihn für unsere Kunden einrichten.\n\nFragen Sie mich etwas, oder ich bereite Ihre Anfrage in zwei Minuten vor.',
+       'Ciao 👋 Sono l’agente di Sablio — lo stesso tipo che installiamo per i nostri clienti.\n\nChiedimi quello che vuoi, oppure preparo la tua richiesta in due minuti.'],
+    'Where shall we start?': ['¿Por dónde empezamos?', 'Womit fangen wir an?', 'Da dove iniziamo?'],
+    'I have a question': ['Tengo una pregunta', 'Ich habe eine Frage', 'Ho una domanda'],
+    'Talk about my project': ['Hablar de mi proyecto', 'Über mein Projekt sprechen', 'Parlare del mio progetto'],
+    'The free mockups': ['Las maquetas gratuitas', 'Die kostenlosen Entwürfe', 'I mockup gratuiti'],
+    'Go ahead, write it however it comes.': ['Adelante, escríbela como te salga.', 'Schreiben Sie sie einfach, wie sie Ihnen einfällt.', 'Vai, scrivila come ti viene.'],
+    'E.g. can it handle bookings?': ['Ej.: ¿puede gestionar reservas?', 'Z. B.: Kann er Buchungen annehmen?', 'Es.: può gestire le prenotazioni?'],
+    'A few more words, so I understand.': ['Unas palabras más, para que lo entienda.', 'Ein paar Worte mehr, damit ich es verstehe.', 'Qualche parola in più, così capisco.'],
+    'Another question': ['Otra pregunta', 'Noch eine Frage', 'Un’altra domanda'],
+    'All good, thanks': ['Todo bien, gracias', 'Alles klar, danke', 'A posto, grazie'],
+    'My pleasure. Come back anytime, or message us on Instagram: @sablio.fr': ['Un placer. Vuelve cuando quieras, o escríbenos en Instagram: @sablio.fr', 'Gern geschehen. Kommen Sie jederzeit wieder, oder schreiben Sie uns auf Instagram: @sablio.fr', 'Con piacere. Torna quando vuoi, oppure scrivici su Instagram: @sablio.fr'],
+    'What is it for?': ['¿Para qué es?', 'Wofür ist es?', 'Per cosa ti serve?'],
+    'What is your business, and in which city?': ['¿Cuál es tu negocio y en qué ciudad?', 'Was ist Ihr Geschäft, und in welcher Stadt?', 'Qual è la tua attività, e in quale città?'],
+    'E.g. bakery in Manchester': ['Ej.: pastelería en Valencia', 'Z. B.: Bäckerei in Hamburg', 'Es.: pasticceria a Torino'],
+    'A few words is enough.': ['Con unas palabras basta.', 'Ein paar Worte reichen.', 'Bastano poche parole.'],
+    'Do you already have something online?': ['¿Ya tienes algo en internet?', 'Haben Sie schon etwas online?', 'Hai già qualcosa online?'],
+    'A website': ['Una web', 'Eine Website', 'Un sito'],
+    'Only Instagram': ['Solo Instagram', 'Nur Instagram', 'Solo Instagram'],
+    'Nothing at all': ['Nada de nada', 'Gar nichts', 'Niente di niente'],
+    'And what takes up most of your time today?': ['¿Y qué es lo que más tiempo te quita hoy?', 'Und was kostet Sie heute die meiste Zeit?', 'E cosa ti porta via più tempo oggi?'],
+    'Answering the same questions': ['Responder a las mismas preguntas', 'Immer dieselben Fragen beantworten', 'Rispondere alle stesse domande'],
+    'Scheduling appointments': ['Organizar las citas', 'Termine vereinbaren', 'Fissare gli appuntamenti'],
+    'Quotes': ['Los presupuestos', 'Angebote', 'I preventivi'],
+    'Nothing specific': ['Nada en concreto', 'Nichts Bestimmtes', 'Niente di preciso'],
+    'Very clear. Here is what happens next: you receive several homepages, free and with no price attached. You keep one, and we only talk money after that.':
+      ['Muy claro. Esto es lo que pasa ahora: recibes varias páginas de inicio, gratis y sin precio. Te quedas con una, y solo hablamos de dinero después.',
+       'Sehr klar. So geht es weiter: Sie erhalten mehrere Startseiten, kostenlos und ohne Preis. Sie behalten eine, und über Geld sprechen wir erst danach.',
+       'Chiarissimo. Ecco cosa succede ora: ricevi diverse home page, gratis e senza prezzo. Ne tieni una, e di soldi parliamo solo dopo.'],
+    'What name should I put?': ['¿A qué nombre?', 'Auf welchen Namen?', 'A che nome?'],
+    'Your first name': ['Tu nombre', 'Ihr Vorname', 'Il tuo nome'],
+    'Just your first name.': ['Solo tu nombre.', 'Einfach Ihr Vorname.', 'Solo il tuo nome.'],
+    'And a phone number or Instagram account so we can reply?': ['¿Y un teléfono o una cuenta de Instagram para responderte?', 'Und eine Telefonnummer oder ein Instagram-Konto für unsere Antwort?', 'E un numero o un account Instagram per risponderti?'],
+    '+44 7700 900123 or @myaccount': ['+34 600 000 000 o @micuenta', '+49 151 00000000 oder @meinkonto', '+39 333 000 0000 o @mioaccount'],
+    'Only used to reply to your request.': ['Solo se usa para responder a tu solicitud.', 'Wird nur verwendet, um Ihre Anfrage zu beantworten.', 'Usato solo per rispondere alla tua richiesta.'],
+    'A phone number, or your Instagram @.': ['Un número de teléfono, o tu @ de Instagram.', 'Eine Telefonnummer oder Ihr Instagram-@.', 'Un numero di telefono, o il tuo @ Instagram.'],
+    'Website with agent': ['Web con agente', 'Website mit Agent', 'Sito con agente'],
+    'Agent on existing site': ['Agente en web existente', 'Agent auf bestehender Website', 'Agente su sito esistente'],
+    'To be defined': ['Por definir', 'Noch offen', 'Da definire'],
+    'sablio’s agent · replies right away': ['el agente de sablio · responde al momento', 'der agent von sablio · antwortet sofort', 'l’agente di sablio · risponde subito'],
+    'Send': ['Enviar', 'Senden', 'Invia'],
+    'Please answer.': ['Responde, por favor.', 'Bitte antworten Sie.', 'Rispondi, per favore.'],
+    'Start over': ['Empezar de nuevo', 'Neu beginnen', 'Ricomincia'],
+    'Open the assistant': ['Abrir el asistente', 'Assistenten öffnen', 'Apri l’assistente'],
+    'Close': ['Cerrar', 'Schließen', 'Chiudi'],
+    'a question?': ['¿una pregunta?', 'eine frage?', 'una domanda?'],
+    'Send on Instagram': ['Enviar por Instagram', 'Auf Instagram senden', 'Invia su Instagram'],
+    'The Instagram button copies your message: just paste it and send.': ['El botón de Instagram copia tu mensaje: solo tienes que pegarlo y enviarlo.', 'Der Instagram-Knopf kopiert Ihre Nachricht: einfach einfügen und senden.', 'Il pulsante Instagram copia il tuo messaggio: basta incollarlo e inviarlo.'],
+    'Question': ['Pregunta', 'Frage', 'Domanda'],
+    'Got it, {{prenom}}, thank you.': ['Anotado, {{prenom}}, gracias.', 'Notiert, {{prenom}}, danke.', 'Ricevuto, {{prenom}}, grazie.'],
+    ' You will receive your free mockups: you decide after seeing them.': [' Recibirás tus maquetas gratuitas: decides después de verlas.', ' Sie erhalten Ihre kostenlosen Entwürfe: Sie entscheiden, nachdem Sie sie gesehen haben.', ' Riceverai i tuoi mockup gratuiti: decidi dopo averli visti.'],
+    ' We will first show you an agent running with your business, before any decision.': [' Primero te enseñaremos un agente funcionando con tu negocio, antes de decidir nada.', ' Wir zeigen Ihnen zuerst einen Agenten, der mit Ihrem Geschäft läuft, vor jeder Entscheidung.', ' Prima ti mostreremo un agente che funziona con la tua attività, prima di qualsiasi decisione.'],
+    '\n\nTo get it to us right away, send it: the message is ready.': ['\n\nPara que nos llegue enseguida, envíalo: el mensaje ya está listo.', '\n\nDamit sie sofort bei uns ankommt, senden Sie sie: Die Nachricht ist schon fertig.', '\n\nPer farcela arrivare subito, inviala: il messaggio è già pronto.'],
+    'HANDOFF': ['Hola, he rellenado el agente de vuestra web.\n\nNombre: {{prenom}}\nNegocio: {{activite}}\nNecesidad: {{besoin_nom}}\nYa en internet: {{existant}}\nLo que quita tiempo: {{charge}}\nContacto: {{contact}}',
+      'Hallo, ich habe den Agenten auf Ihrer Website ausgefüllt.\n\nName: {{prenom}}\nGeschäft: {{activite}}\nBedarf: {{besoin_nom}}\nSchon online: {{existant}}\nWas Zeit kostet: {{charge}}\nKontakt: {{contact}}',
+      'Ciao, ho compilato l’agente sul vostro sito.\n\nNome: {{prenom}}\nAttività: {{activite}}\nEsigenza: {{besoin_nom}}\nGià online: {{existant}}\nCosa porta via tempo: {{charge}}\nContatto: {{contact}}']
+  };
+  var IDX = { es: 0, de: 1, it: 2 }[L];
+  var EN = L !== 'fr';
+  function t(fr, en) {
+    if (!EN) return fr;
+    var row = IDX !== undefined && TR[en];
+    return row ? row[IDX] : en;
+  }
 
   if (!EN) {
   var SAVOIR = [
@@ -167,6 +237,100 @@
 
   }
 
+  /* Base en espagnol, allemand et italien (mêmes réponses que l'anglais). */
+  var SAVOIR_L = {
+    es: [
+      { sujet: 'agent', mots: ['agente', 'agentes', 'chatbot', 'bot', 'ia', 'inteligencia artificial', 'robot', 'asistente', 'automatico', 'autonomo'],
+        reponse: 'Un agente es una web que responde. Informa a tus clientes, ordena sus solicitudes y reserva citas en tu agenda, a cualquier hora.\n\nTrabaja con TU información: tus productos, tus horarios, tus precios. Lo que no sabe, no se lo inventa: te lo pasa a ti.' },
+      { sujet: 'prix', mots: ['precio', 'precios', 'cuesta', 'coste', 'cuanto', 'presupuesto', 'caro', 'euros', 'pagar', 'tarifa'],
+        reponse: 'Es a presupuesto, y no es una forma de esquivar: el precio depende de lo que haya que hacer, y prefiero no lanzarte una cifra al azar.\n\nLo que sí te digo: las primeras maquetas son gratis y sin compromiso. Las ves primero, el presupuesto llega después de hablar.' },
+      { sujet: 'maquettes', mots: ['maqueta', 'maquetas', 'ejemplo', 'ejemplos', 'diseno', 'propuesta', 'ver'],
+        reponse: 'Recibes varias páginas de inicio realmente distintas, hechas para tu negocio. Gratis, sin precio, modificables. Te quedas con una, sin compromiso con las demás.' },
+      { sujet: 'delai', mots: ['plazo', 'tiempo', 'cuando', 'cuanto tarda', 'rapido', 'semana', 'semanas', 'tarda'],
+        reponse: 'Normalmente unas dos semanas entre el primer contacto y la puesta en línea, y luego un mes de ajustes incluido: un agente mejora con clientes reales.' },
+      { sujet: 'propriete', mots: ['propietario', 'propiedad', 'acceso', 'dominio', 'irme', 'cancelar', 'dejar', 'mio'],
+        reponse: 'Todo está a tu nombre desde el primer día: la web, el dominio, los accesos y el historial de conversaciones. Si te vas, te lo llevas.' },
+      { sujet: 'erreurs', mots: ['error', 'errores', 'inventa', 'equivoca', 'fiable', 'confianza', 'control', 'peligroso', 'riesgo', 'mentira'],
+        reponse: 'Es lo primero que configuramos. El agente solo trabaja con la información que le das. Fuera de eso no adivina: dice que pasará la pregunta, y lo hace.\n\nTambién le enseñamos lo que no puede prometer.' },
+      { sujet: 'rendezvous', mots: ['cita', 'citas', 'agenda', 'reserva', 'reservas', 'reservar', 'calendario', 'hueco', 'disponibilidad'],
+        reponse: 'Sí. El agente puede ofrecer tus huecos libres, apartar una fecha y enviarte la solicitud ya rellenada. Se conecta a la agenda que ya usas.' },
+      { sujet: 'instagram', mots: ['instagram', 'insta', 'dm', 'mensajes', 'redes', 'facebook', 'whatsapp'],
+        reponse: 'El agente también puede responder en tus mensajes de Instagram y WhatsApp, no solo en tu web. Allí también nos encuentras: @sablio.fr' },
+      { sujet: 'site-existant', mots: ['ya tengo', 'mi web', 'mi pagina', 'rehacer', 'rediseno', 'anadir', 'wordpress', 'wix', 'shopify'],
+        reponse: 'Si te gusta tu web, no la tocamos y solo añadimos el agente. Si hay que rehacerla, empezamos con maquetas nuevas.' },
+      { sujet: 'langues', mots: ['idioma', 'idiomas', 'ingles', 'espanol', 'frances', 'aleman', 'italiano', 'traducir', 'internacional', 'pais'],
+        reponse: 'Sí, trabajamos a nivel internacional. Tu web y tu agente pueden hablar varios idiomas, y el agente responde a cada cliente en el suyo.' },
+      { sujet: 'photos', mots: ['foto', 'fotos', 'imagen', 'imagenes', 'logo', 'texto', 'textos', 'contenido'],
+        reponse: 'Partimos de lo que tienes: tus fotos de Instagram suelen bastar. ¿Sin logo, sin textos? Nos encargamos.' },
+      { sujet: 'zone', mots: ['ciudad', 'donde', 'ubicacion', 'reunion', 'distancia', 'remoto'],
+        reponse: 'Todo se hace a distancia, por mensaje. Funciona estés donde estés.' },
+      { sujet: 'donnees', mots: ['datos', 'rgpd', 'privacidad', 'seguridad', 'guardan', 'venden', 'confidencial'],
+        reponse: 'Las conversaciones son tuyas y tienes acceso a ellas. Solo recogemos lo necesario para responderte, y no se vende nada.' }
+    ],
+    de: [
+      { sujet: 'agent', mots: ['agent', 'agenten', 'chatbot', 'bot', 'ki', 'kunstliche intelligenz', 'roboter', 'assistent', 'automatisch', 'autonom'],
+        reponse: 'Ein Agent ist eine Website, die antwortet. Er informiert Ihre Kunden, sortiert ihre Anfragen und trägt Termine in Ihren Kalender ein, zu jeder Uhrzeit.\n\nEr arbeitet mit IHREN Informationen: Ihren Produkten, Öffnungszeiten, Preisen. Was er nicht weiß, erfindet er nicht — er leitet es an Sie weiter.' },
+      { sujet: 'prix', mots: ['preis', 'preise', 'kosten', 'kostet', 'wie viel', 'budget', 'teuer', 'euro', 'angebot', 'bezahlen'],
+        reponse: 'Es gibt ein individuelles Angebot, und das ist keine Ausrede: Der Preis hängt davon ab, was zu tun ist, und ich möchte Ihnen keine Zahl ins Blaue nennen.\n\nWas ich sagen kann: Die ersten Entwürfe sind kostenlos und unverbindlich. Sie sehen sie zuerst, das Angebot kommt nach unserem Gespräch.' },
+      { sujet: 'maquettes', mots: ['entwurf', 'entwurfe', 'mockup', 'beispiel', 'beispiele', 'design', 'vorschlag', 'sehen'],
+        reponse: 'Sie erhalten mehrere wirklich unterschiedliche Startseiten, gemacht für Ihr Geschäft. Kostenlos, ohne Preis, anpassbar. Sie behalten eine, die anderen verpflichten zu nichts.' },
+      { sujet: 'delai', mots: ['dauer', 'dauert', 'zeit', 'wann', 'wie lange', 'schnell', 'woche', 'wochen', 'frist'],
+        reponse: 'Meist etwa zwei Wochen zwischen dem ersten Austausch und dem Start, danach ein Monat Feinschliff inklusive — ein Agent wird mit echten Kunden besser.' },
+      { sujet: 'propriete', mots: ['eigentumer', 'eigentum', 'gehort', 'zugang', 'domain', 'kundigen', 'verlassen', 'aufhoren'],
+        reponse: 'Alles läuft vom ersten Tag an auf Ihren Namen: die Website, die Domain, die Zugänge und der Gesprächsverlauf. Wenn Sie gehen, nehmen Sie alles mit.' },
+      { sujet: 'erreurs', mots: ['fehler', 'falsch', 'erfindet', 'unsinn', 'zuverlassig', 'vertrauen', 'kontrolle', 'gefahrlich', 'risiko', 'luge'],
+        reponse: 'Das richten wir als Erstes ein. Der Agent arbeitet nur mit den Informationen, die Sie ihm geben. Darüber hinaus rät er nicht: Er sagt, dass er die Frage weiterleitet, und tut es.\n\nWir bringen ihm auch bei, was er nicht versprechen darf.' },
+      { sujet: 'rendezvous', mots: ['termin', 'termine', 'kalender', 'buchung', 'buchen', 'reservierung', 'reservieren', 'verfugbarkeit'],
+        reponse: 'Ja. Der Agent kann Ihre freien Termine anbieten, ein Datum vormerken und Ihnen die fertig ausgefüllte Anfrage schicken. Er verbindet sich mit dem Kalender, den Sie schon nutzen.' },
+      { sujet: 'instagram', mots: ['instagram', 'insta', 'dm', 'nachrichten', 'social', 'facebook', 'whatsapp'],
+        reponse: 'Der Agent kann auch in Ihren Instagram- und WhatsApp-Nachrichten antworten, nicht nur auf Ihrer Website. Dort finden Sie auch uns: @sablio.fr' },
+      { sujet: 'site-existant', mots: ['habe schon', 'meine website', 'meine seite', 'neu machen', 'redesign', 'hinzufugen', 'wordpress', 'wix', 'shopify'],
+        reponse: 'Wenn Ihnen Ihre Website gefällt, lassen wir sie, wie sie ist, und fügen nur den Agenten hinzu. Muss sie neu, starten wir mit frischen Entwürfen.' },
+      { sujet: 'langues', mots: ['sprache', 'sprachen', 'englisch', 'deutsch', 'franzosisch', 'spanisch', 'italienisch', 'ubersetzen', 'international', 'land'],
+        reponse: 'Ja, wir arbeiten international. Ihre Website und Ihr Agent können mehrere Sprachen sprechen, und der Agent antwortet jedem Kunden in seiner.' },
+      { sujet: 'photos', mots: ['foto', 'fotos', 'bild', 'bilder', 'logo', 'text', 'texte', 'inhalt'],
+        reponse: 'Wir starten mit dem, was Sie haben — Ihre Instagram-Fotos reichen meistens. Kein Logo, keine Texte? Darum kümmern wir uns.' },
+      { sujet: 'zone', mots: ['stadt', 'wo', 'standort', 'treffen', 'entfernung', 'vor ort'],
+        reponse: 'Alles läuft aus der Ferne, per Nachricht. Es funktioniert, wo auch immer Sie sind.' },
+      { sujet: 'donnees', mots: ['daten', 'dsgvo', 'datenschutz', 'sicherheit', 'gespeichert', 'verkauft', 'vertraulich'],
+        reponse: 'Die Gespräche gehören Ihnen und Sie haben Zugriff darauf. Wir erfassen nur, was nötig ist, um Ihnen zu antworten, und nichts wird verkauft.' }
+    ],
+    it: [
+      { sujet: 'agent', mots: ['agente', 'agenti', 'chatbot', 'bot', 'ia', 'intelligenza artificiale', 'robot', 'assistente', 'automatico', 'autonomo'],
+        reponse: 'Un agente è un sito che risponde. Informa i tuoi clienti, ordina le richieste e fissa gli appuntamenti nella tua agenda, a qualsiasi ora.\n\nLavora sulle TUE informazioni: i tuoi prodotti, i tuoi orari, i tuoi prezzi. Quello che non sa, non se lo inventa: lo passa a te.' },
+      { sujet: 'prix', mots: ['prezzo', 'prezzi', 'costa', 'costo', 'quanto', 'budget', 'caro', 'euro', 'preventivo', 'pagare'],
+        reponse: 'È su preventivo, e non è un modo per svicolare: il prezzo dipende da cosa c’è da fare, e preferisco non darti una cifra a caso.\n\nQuello che posso dirti: i primi mockup sono gratuiti e senza impegno. Li vedi prima, il preventivo arriva dopo averne parlato.' },
+      { sujet: 'maquettes', mots: ['mockup', 'bozza', 'bozze', 'esempio', 'esempi', 'design', 'proposta', 'vedere'],
+        reponse: 'Ricevi diverse home page davvero diverse, fatte per la tua attività. Gratuite, senza prezzo, modificabili. Ne tieni una, nessun impegno per le altre.' },
+      { sujet: 'delai', mots: ['tempi', 'tempo', 'quando', 'quanto ci vuole', 'veloce', 'settimana', 'settimane', 'scadenza'],
+        reponse: 'Di solito circa due settimane tra il primo scambio e la messa online, poi un mese di ritocchi incluso: un agente migliora con clienti veri.' },
+      { sujet: 'propriete', mots: ['proprietario', 'proprieta', 'mio', 'accesso', 'dominio', 'disdire', 'lasciare', 'andarmene'],
+        reponse: 'Tutto è a tuo nome dal primo giorno: il sito, il dominio, gli accessi e lo storico delle conversazioni. Se te ne vai, lo porti con te.' },
+      { sujet: 'erreurs', mots: ['errore', 'errori', 'sbaglia', 'inventa', 'affidabile', 'fiducia', 'controllo', 'pericoloso', 'rischio', 'bugia'],
+        reponse: 'È la prima cosa che impostiamo. L’agente lavora solo con le informazioni che gli dai. Oltre quelle non tira a indovinare: dice che passerà la domanda, e lo fa.\n\nGli insegniamo anche cosa non può promettere.' },
+      { sujet: 'rendezvous', mots: ['appuntamento', 'appuntamenti', 'agenda', 'prenotazione', 'prenotazioni', 'prenotare', 'calendario', 'disponibilita'],
+        reponse: 'Sì. L’agente può proporre i tuoi orari liberi, bloccare una data e mandarti la richiesta già compilata. Si collega al calendario che usi già.' },
+      { sujet: 'instagram', mots: ['instagram', 'insta', 'dm', 'messaggi', 'social', 'facebook', 'whatsapp'],
+        reponse: 'L’agente può rispondere anche nei tuoi messaggi Instagram e WhatsApp, non solo sul sito. Ci trovi anche lì: @sablio.fr' },
+      { sujet: 'site-existant', mots: ['ho gia', 'il mio sito', 'rifare', 'restyling', 'aggiungere', 'wordpress', 'wix', 'shopify'],
+        reponse: 'Se il tuo sito ti piace, non lo tocchiamo e aggiungiamo solo l’agente. Se va rifatto, partiamo da mockup nuovi.' },
+      { sujet: 'langues', mots: ['lingua', 'lingue', 'inglese', 'italiano', 'francese', 'spagnolo', 'tedesco', 'tradurre', 'internazionale', 'paese'],
+        reponse: 'Sì, lavoriamo a livello internazionale. Il tuo sito e il tuo agente possono parlare più lingue, e l’agente risponde a ogni cliente nella sua.' },
+      { sujet: 'photos', mots: ['foto', 'immagine', 'immagini', 'logo', 'testo', 'testi', 'contenuti'],
+        reponse: 'Partiamo da quello che hai: le tue foto Instagram di solito bastano. Niente logo, niente testi? Ce ne occupiamo noi.' },
+      { sujet: 'zone', mots: ['citta', 'dove', 'zona', 'incontro', 'distanza'],
+        reponse: 'Tutto avviene a distanza, via messaggio. Funziona ovunque tu sia.' },
+      { sujet: 'donnees', mots: ['dati', 'gdpr', 'privacy', 'sicurezza', 'conservati', 'venduti', 'riservato'],
+        reponse: 'Le conversazioni restano tue e puoi accedervi. Raccogliamo solo ciò che serve per risponderti, e niente viene venduto.' }
+    ]
+  };
+  var JNSP_L = {
+    es: 'Prefiero no inventarme nada: no tengo esa respuesta a mano.\n\nLa paso tal cual y tendrás una respuesta de verdad, más honesta que una suposición.',
+    de: 'Ich erfinde lieber nichts: Diese Antwort habe ich gerade nicht parat.\n\nIch leite die Frage so weiter, und Sie bekommen eine echte Antwort — ehrlicher als eine Vermutung.',
+    it: 'Preferisco non inventare: non ho questa risposta sotto mano.\n\nLa giro così com’è e avrai una risposta vera, più onesta di un’ipotesi.'
+  };
+  if (SAVOIR_L[L]) { SAVOIR = SAVOIR_L[L]; JE_NE_SAIS_PAS = JNSP_L[L]; }
+
   /* ------------------------------------------------------------------
      2. Trouver la bonne réponse à une question libre
      ------------------------------------------------------------------ */
@@ -174,7 +338,8 @@
   function sansAccents(s) {
     return String(s).toLowerCase()
       .replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i')
-      .replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c')
+      .replace(/[ôöóò]/g, 'o').replace(/[ùûüú]/g, 'u').replace(/ç/g, 'c')
+      .replace(/[áã]/g, 'a').replace(/[íì]/g, 'i').replace(/ñ/g, 'n').replace(/ß/g, 'ss')
       .replace(/[’']/g, ' ')
       .replace(/[^a-z0-9 ]/g, ' ')
       .replace(/\s+/g, ' ')
@@ -353,13 +518,13 @@
     steps: steps,
 
     closing: function (a) {
-      var t = EN ? 'Got it, {{prenom}}, thank you.' : 'C’est noté, {{prenom}}, merci.';
+      var t2 = t('C’est noté, {{prenom}}, merci.', 'Got it, {{prenom}}, thank you.');
       if (a.besoin === 'site' || a.besoin === 'flou') {
-        t += EN ? ' You will receive your free mockups: you decide after seeing them.' : ' Vous recevrez vos quatre maquettes gratuites : vous déciderez après les avoir vues.';
+        t2 += t(' Vous recevrez vos quatre maquettes gratuites : vous déciderez après les avoir vues.', ' You will receive your free mockups: you decide after seeing them.');
       } else if (a.besoin === 'agent') {
-        t += EN ? ' We will first show you an agent running with your business, before any decision.' : ' On vous montrera d’abord un agent qui tourne avec votre activité, avant toute décision.';
+        t2 += t(' On vous montrera d’abord un agent qui tourne avec votre activité, avant toute décision.', ' We will first show you an agent running with your business, before any decision.');
       }
-      return t + (EN ? '\n\nTo get it to us right away, send it: the message is ready.' : '\n\nPour que la demande arrive tout de suite, envoyez-la : le message est déjà prêt.');
+      return t2 + t('\n\nPour que la demande arrive tout de suite, envoyez-la : le message est déjà prêt.', '\n\nTo get it to us right away, send it: the message is ready.');
     },
 
     /* Rien ne part sans le visiteur : il garde la main jusqu'au bout. */
@@ -368,7 +533,7 @@
         kind: 'instagram',
         label: t('Envoyer sur Instagram', 'Send on Instagram'),
         url: 'https://ig.me/m/sablio.fr',
-        message: EN ? 'Hello, I filled in the agent on your website.\n\n'
+        message: (IDX !== undefined) ? TR.HANDOFF[IDX] : EN ? 'Hello, I filled in the agent on your website.\n\n'
           + 'Name: {{prenom}}\nBusiness: {{activite}}\nNeed: {{besoin_nom}}\n'
           + 'Already online: {{existant}}\nWhat takes time: {{charge}}\nContact: {{contact}}' : 'Bonjour, j’ai rempli l’agent sur votre site.\n\n'
           + 'Prénom : {{prenom}}\nActivité : {{activite}}\nBesoin : {{besoin_nom}}\n'

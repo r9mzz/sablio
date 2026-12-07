@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sablio · contact</title>
+<meta name="description" content="sablio, digital house: tell us about your project.">
+<link rel="icon" type="image/svg+xml" href="img/marque.svg">
+<link rel="apple-touch-icon" href="img/marque-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" rel="stylesheet">
+<script src="assets/i18n.js"></script>
+<style>
+:root{color-scheme:light;--ink:#1b1712;--doux:rgba(27,23,18,.6);--ligne:rgba(27,23,18,.12);--gris:#f2f1ee;--g:clamp(16px,3vw,40px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);overscroll-behavior:none}
+body{font:17px/1.55 "Inter",-apple-system,system-ui,sans-serif;letter-spacing:-.025em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.page{max-width:1360px;margin:0 auto;padding:var(--g);min-height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.cadre{position:sticky;top:var(--g);height:calc(100svh - 2*var(--g));border-radius:24px;overflow:hidden;color:#fff;isolation:isolate}
+.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:film 1.6s cubic-bezier(.2,.7,.2,1) both}
+.cadre:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,14,8,.25),rgba(20,14,8,0) 30%,rgba(20,14,8,0) 45%,rgba(20,14,8,.7))}
+@keyframes film{from{transform:scale(1.12);filter:blur(10px)}to{transform:none;filter:none}}
+.retour{position:absolute;top:18px;left:18px;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px 0 8px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;font-size:14px;font-weight:500}
+.retour img{position:static;width:26px;height:26px;animation:none;filter:brightness(0) invert(1)}
+.cadre .bas{position:absolute;left:clamp(22px,3vw,44px);right:clamp(22px,3vw,44px);bottom:clamp(22px,3vw,44px)}
+.cadre h1{font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.055em;margin:0 0 14px}
+.cadre p{margin:0;max-width:440px;font-size:17px;color:rgba(255,255,255,.85)}
+.cote{padding:clamp(8px,3vw,48px) clamp(0px,2vw,32px);display:flex;flex-direction:column;justify-content:center}
+.sur{font-size:14px;color:var(--doux);margin:0 0 10px}
+h2{font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.05em;margin:0 0 30px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.plein{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 7px}
+input,textarea{width:100%;font:inherit;font-size:16px;letter-spacing:-.02em;color:var(--ink);background:var(--gris);border:1px solid transparent;border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s,background .2s}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{background:#fff;border-color:var(--ink)}
+input::placeholder,textarea::placeholder{color:rgba(27,23,18,.4)}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix span{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:99px;background:var(--gris);font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.choix input:checked+span{background:var(--ink);color:#fff}
+.choix input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.envoi{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;min-width:196px;padding:0 24px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:500 15px/1 inherit;font-family:inherit;letter-spacing:-.02em;cursor:pointer}
+.note{font-size:13px;color:var(--doux);margin:0;max-width:360px}
+.erreur{color:#a3361b;font-size:14px;margin:0}
+.fait{display:none;padding:22px 24px;border-radius:18px;background:var(--gris)}
+.fait h3{font-weight:500;font-size:22px;letter-spacing:-.04em;margin:0 0 8px}
+.fait p{margin:0 0 14px;color:var(--doux)}
+.fait pre{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;margin:0 0 16px;padding:14px 16px;background:#fff;border-radius:12px}
+.fait .actions{display:flex;gap:10px;flex-wrap:wrap}
+.fait a.bt{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:500}
+.fait button.sec{background:#fff;color:var(--ink);height:46px;min-width:0;border:1px solid var(--ligne)}
+.envoye form{display:none}.envoye .fait{display:block}
+.pied{display:flex;gap:18px;font-size:13px;color:var(--doux);margin-top:36px}
+.pied a{text-decoration:none}
+@media (max-width:860px){
+  .page{grid-template-columns:1fr;padding:12px}
+  .cadre{position:relative;top:0;height:62svh;min-height:420px;border-radius:20px}
+  .cote{padding:22px 6px 10px}
+  form{grid-template-columns:1fr}
+  button{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.cadre img{animation:none}}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <section class="cadre">
+    <img src="img/dunes.webp" alt="">
+    <a class="retour" href="./"><img src="img/marque.svg" alt=""><span data-c="back"></span></a>
+    <div class="bas"><h1 data-c="h1"></h1><p data-c="lead"></p></div>
+  </section>
+  <section class="cote">
+    <p class="sur" data-c="sur"></p>
+    <h2 data-c="h2"></h2>
+    <form id="form" novalidate>
+      <div><label for="prenom" data-c="prenom"></label><input id="prenom" name="prenom" autocomplete="given-name" required></div>
+      <div><label for="activite" data-c="activite"></label><input id="activite" name="activite" required></div>
+      <div class="plein"><label data-c="besoin"></label>
+        <div class="choix" role="radiogroup">
+          <label><input type="radio" name="besoin" value="site" checked><span data-c="b.site"></span></label>
+          <label><input type="radio" name="besoin" value="agent"><span data-c="b.agent"></span></label>
+          <label><input type="radio" name="besoin" value="deux"><span data-c="b.deux"></span></label>
+          <label><input type="radio" name="besoin" value="flou"><span data-c="b.flou"></span></label>
+        </div></div>
+      <div class="plein"><label for="message" data-c="message"></label><textarea id="message" name="message"></textarea></div>
+      <div class="plein"><label for="contact" data-c="contact"></label><input id="contact" name="contact" autocomplete="tel" required></div>
+      <div class="plein envoi"><button type="submit" data-c="send"></button><p class="note" data-c="note"></p></div>
+      <p class="erreur plein" id="erreur" hidden></p>
+    </form>
+    <div class="fait" aria-live="polite">
+      <h3 data-c="ok.h"></h3><p data-c="ok.p"></p>
+      <pre id="resume"></pre>
+      <div class="actions"><a class="bt" id="ouvrir" href="https://ig.me/m/sablio.fr" target="_blank" rel="noopener" data-c="ok.ig"></a><button type="button" class="sec" id="copier" data-c="ok.copy"></button><button type="button" class="sec" id="modifier" data-c="ok.edit"></button></div>
+    </div>
+    <div class="pied"><a href="./" data-c="home"></a><a href="mentions-legales.html" data-c="legal"></a><a href="confidentialite.html" data-c="privacy"></a></div>
+  </section>
+</div>
+<script>
+(function(){
+var C={
+en:{back:'sablio',h1:"let's talk?",lead:"tell us what takes up your time. we'll tell you honestly if a website or an agent can handle it.",sur:'start a project',h2:'a few words are enough.',prenom:'first name',activite:'business and city',besoin:'you need',
+'b.site':'a website','b.agent':'an agent','b.deux':'both','b.flou':'not sure yet',message:'your project, in your own words',contact:'phone number or instagram account',send:'send my request',
+note:'your message opens in our instagram inbox, already written. nothing is stored on this site.',err:'please fill in your first name, your business and a way to reach you.',
+'ok.h':'your message is ready.','ok.p':'it has been copied. paste it in the conversation that just opened on instagram and send it.','ok.ig':'open instagram','ok.copy':'copy again','ok.copied':'copied','ok.edit':'edit',
+home:'home',legal:'legal notice',privacy:'privacy',
+t:'Hello sablio, I would like to talk about a project.',lp:'First name',la:'Business',lb:'Need',lm:'Message',lc:'Contact'},
+fr:{back:'sablio',h1:'on en parle ?',lead:"écrivez-nous ce qui vous prend du temps. on vous dit franchement si un site ou un agent peut s'en charger.",sur:'démarrer un projet',h2:'quelques mots suffisent.',prenom:'prénom',activite:'activité et ville',besoin:'vous avez besoin',
+'b.site':"d'un site",'b.agent':"d'un agent",'b.deux':'des deux','b.flou':'je ne sais pas encore',message:'votre projet, avec vos mots',contact:'numéro ou compte instagram',send:'envoyer ma demande',
+note:"votre message s'ouvre dans notre messagerie instagram, déjà rédigé. rien n'est enregistré sur ce site.",err:'indiquez votre prénom, votre activité et un moyen de vous répondre.',
+'ok.h':'votre message est prêt.','ok.p':"il est copié. collez-le dans la conversation qui vient de s'ouvrir sur instagram et envoyez-le.",'ok.ig':'ouvrir instagram','ok.copy':'copier à nouveau','ok.copied':'copié','ok.edit':'modifier',
+home:'accueil',legal:'mentions légales',privacy:'confidentialité',
+t:'Bonjour sablio, j’aimerais parler d’un projet.',lp:'Prénom',la:'Activité',lb:'Besoin',lm:'Message',lc:'Contact'},
+es:{back:'sablio',h1:'¿hablamos?',lead:'escríbenos qué te quita tiempo. te diremos con franqueza si una web o un agente puede encargarse.',sur:'empezar un proyecto',h2:'con unas palabras basta.',prenom:'nombre',activite:'negocio y ciudad',besoin:'necesitas',
+'b.site':'una web','b.agent':'un agente','b.deux':'los dos','b.flou':'aún no lo sé',message:'tu proyecto, con tus palabras',contact:'teléfono o cuenta de instagram',send:'enviar mi solicitud',
+note:'tu mensaje se abre en nuestro instagram, ya escrito. no se guarda nada en esta web.',err:'indica tu nombre, tu negocio y una forma de contactarte.',
+'ok.h':'tu mensaje está listo.','ok.p':'ya está copiado. pégalo en la conversación que se acaba de abrir en instagram y envíalo.','ok.ig':'abrir instagram','ok.copy':'copiar otra vez','ok.copied':'copiado','ok.edit':'editar',
+home:'inicio',legal:'aviso legal',privacy:'privacidad',
+t:'Hola sablio, me gustaría hablar de un proyecto.',lp:'Nombre',la:'Negocio',lb:'Necesidad',lm:'Mensaje',lc:'Contacto'},
+de:{back:'sablio',h1:'sprechen wir?',lead:'schreiben sie uns, was ihnen zeit raubt. wir sagen ihnen ehrlich, ob eine website oder ein agent das übernehmen kann.',sur:'projekt starten',h2:'ein paar worte reichen.',prenom:'vorname',activite:'geschäft und stadt',besoin:'sie brauchen',
+'b.site':'eine website','b.agent':'einen agenten','b.deux':'beides','b.flou':'weiß ich noch nicht',message:'ihr projekt, in ihren worten',contact:'telefonnummer oder instagram-konto',send:'anfrage senden',
+note:'ihre nachricht öffnet sich fertig geschrieben in unserem instagram-postfach. auf dieser website wird nichts gespeichert.',err:'bitte geben sie ihren vornamen, ihr geschäft und eine kontaktmöglichkeit an.',
+'ok.h':'ihre nachricht ist fertig.','ok.p':'sie wurde kopiert. fügen sie sie in das gerade geöffnete instagram-gespräch ein und senden sie sie.','ok.ig':'instagram öffnen','ok.copy':'erneut kopieren','ok.copied':'kopiert','ok.edit':'bearbeiten',
+home:'start',legal:'impressum',privacy:'datenschutz',
+t:'Hallo sablio, ich möchte über ein Projekt sprechen.',lp:'Vorname',la:'Geschäft',lb:'Bedarf',lm:'Nachricht',lc:'Kontakt'},
+it:{back:'sablio',h1:'ne parliamo?',lead:'scrivici cosa ti porta via tempo. ti diciamo onestamente se un sito o un agente può occuparsene.',sur:'inizia un progetto',h2:'bastano poche parole.',prenom:'nome',activite:'attività e città',besoin:'ti serve',
+'b.site':'un sito','b.agent':'un agente','b.deux':'entrambi','b.flou':'non lo so ancora',message:'il tuo progetto, con parole tue',contact:'numero o account instagram',send:'invia la richiesta',
+note:'il tuo messaggio si apre nella nostra casella instagram, già scritto. su questo sito non viene salvato nulla.',err:'indica il tuo nome, la tua attività e un modo per risponderti.',
+'ok.h':'il tuo messaggio è pronto.','ok.p':'è stato copiato. incollalo nella conversazione appena aperta su instagram e invialo.','ok.ig':'apri instagram','ok.copy':'copia di nuovo','ok.copied':'copiato','ok.edit':'modifica',
+home:'home',legal:'note legali',privacy:'privacy',
+t:'Ciao sablio, vorrei parlare di un progetto.',lp:'Nome',la:'Attività',lb:'Esigenza',lm:'Messaggio',lc:'Contatto'}
+};
+var L=C[window.LANG]?window.LANG:'en',D=C[L];
+document.title='sablio · '+D.sur;
+document.querySelectorAll('[data-c]').forEach(function(e){e.textContent=D[e.dataset.c]});
+var f=document.getElementById('form'),page=document.getElementById('page'),err=document.getElementById('erreur'),texte='';
+function copier(){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(texte).catch(ancien);
+  ancien();return Promise.resolve();
+}
+function ancien(){var t=document.createElement('textarea');t.value=texte;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(n){return (f.elements[n].value||'').trim()};
+  if(v('prenom').length<2||v('activite').length<2||v('contact').length<3){err.textContent=D.err;err.hidden=false;return}
+  err.hidden=true;
+  var b=f.querySelector('input[name=besoin]:checked');
+  texte=D.t+'\n\n'+D.lp+': '+v('prenom')+'\n'+D.la+': '+v('activite')+'\n'+D.lb+': '+D['b.'+b.value]+(v('message')?'\n'+D.lm+': '+v('message'):'')+'\n'+D.lc+': '+v('contact');
+  document.getElementById('resume').textContent=texte;
+  copier();
+  page.classList.add('envoye');
+  window.open('https://ig.me/m/sablio.fr','_blank','noopener');
+});
+document.getElementById('copier').addEventListener('click',function(){var b=this;copier().then(function(){b.textContent=D['ok.copied'];setTimeout(function(){b.textContent=D['ok.copy']},1600)})});
+document.getElementById('modifier').addEventListener('click',function(){page.classList.remove('envoye')});
+})();
+</script>
+</body>
+</html>

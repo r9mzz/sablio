@@ -245,7 +245,7 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
 <nav class="nav" id="nav" aria-label="menu">
  <div class="langue" id="langue"><button class="langue-btn" id="langue-btn" aria-haspopup="true" aria-expanded="false" data-t-aria="lang.label"><span id="langue-code">EN</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="langue-menu" id="langue-menu" role="menu"></div></div>
  <span class="capsule"><a href="#agents" data-t="nav.agents">agents</a><a href="#exemples" data-t="nav.examples">exemples</a><a class="marque" href="#haut" data-t-aria="nav.home"><i></i>sablio</a><a href="#sites" data-t="nav.sites">sites</a><a href="#questions" data-t="nav.questions">questions</a></span>
- <a class="btn clair cta" href="#contact" data-agent data-t="cta">démarrer un projet</a>
+ <a class="btn clair cta" href="contact.html" data-t="cta">démarrer un projet</a>
 </nav>
 
 <main id="haut">
@@ -256,7 +256,7 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
   <span class="sur" data-t="hero.sur"></span>
   <h1><span class="l" data-t="hero.l1"></span><span class="l" data-t="hero.l2"></span><span class="l" data-t="hero.l3"></span></h1>
   <p data-t="hero.p"></p>
-  <div class="actions"><a class="btn-verre" href="#contact" data-agent><span data-t="cta"></span> <span aria-hidden="true">→</span></a><a class="lien" href="#exemples" data-t="hero.see"></a></div>
+  <div class="actions"><a class="btn-verre" href="contact.html"><span data-t="cta"></span> <span aria-hidden="true">→</span></a><a class="lien" href="#exemples" data-t="hero.see"></a></div>
  </div>
  <div class="cote"><span data-t="cote.t"></span><p data-t="cote.p"></p></div>
  <div class="grain" aria-hidden="true"></div>
@@ -303,7 +303,7 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
 
 <section class="fin" id="contact"><div class="bloc dedans">
   <div><span class="puce">contact</span><h2 data-t="fin.h2"></h2><p data-t="fin.p"></p></div>
-  <div class="actions"><a class="btn-verre" href="#contact" data-agent><span data-t="cta"></span> <span aria-hidden="true">→</span></a><a class="lien" href="https://ig.me/m/sablio.fr" data-t="fin.ig"></a></div>
+  <div class="actions"><a class="btn-verre" href="contact.html"><span data-t="cta"></span> <span aria-hidden="true">→</span></a><a class="lien" href="https://ig.me/m/sablio.fr" data-t="fin.ig"></a></div>
 </div></section>
 <footer class="bloc"><span class="liens"><a href="mentions-legales.html" data-panneau data-t="foot.legal"></a><a href="confidentialite.html" data-panneau data-t="foot.privacy"></a></span><span data-t="foot.tag"></span></footer>
 </main>
@@ -389,7 +389,7 @@ pan.querySelector('.fond').onclick=fermer;pan.querySelector('.fermer').onclick=f
 addEventListener('keydown',e=>{if(e.key==='Escape'&&pan.classList.contains('ouvert'))fermer()});
 document.addEventListener('click',async e=>{const a=e.target.closest('a[data-panneau]');if(!a)return;e.preventDefault();avant=a;
  try{const r=await fetch(a.getAttribute('href'));const d=new DOMParser().parseFromString(await r.text(),'text/html');
-  cont.replaceChildren(...[...d.querySelector('main').childNodes].map(n=>document.importNode(n,true)));}
+  cont.replaceChildren(...[...(d.querySelector('main[lang="'+(window.LANG||'en')+'"]')||d.querySelector('main')).childNodes].map(n=>document.importNode(n,true)));}
  catch(err){location.href=a.href;return}
  cont.scrollTop=0;pan.classList.add('ouvert');document.body.classList.add('lecture');pan.setAttribute('aria-hidden','false');pan.querySelector('.fermer').focus()});
 }
