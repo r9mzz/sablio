@@ -288,7 +288,7 @@
     monogram: 'S',
     monogramDot: true,
     tagline: 'Agent · répond tout de suite',
-    launcher: 'Une question ?',
+    launcher: 'une question ?',
     delay: 480,
 
     theme: {
