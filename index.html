@@ -302,7 +302,7 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
  <div class="tete"><div><span class="puce" data-t="si.puce"></span><h2 data-t="si.h2"></h2><p data-t="si.p"></p></div></div>
  <div class="duo">
   <div class="liste" id="liste-sites"></div>
-  <div class="apercu"><img id="apercu" src="img/maquettes/n-pasticceria-aurora.webp" alt="" data-t-alt="si.alt" loading="lazy"></div>
+  <div class="apercu"><img id="apercu" src="img/maquettes/s-cabinet-lumen.webp" alt="" data-t-alt="si.alt" loading="lazy"></div>
  </div>
 </div></section>
 
@@ -399,7 +399,7 @@ $('#filtres').addEventListener('click',e=>{const b=e.target.closest('button');if
 addEventListener('keydown',e=>{if(vi.classList.contains('ouvert')){if(e.key==='ArrowRight')voir(cur+1);if(e.key==='ArrowLeft')voir(cur-1);if(e.key==='Escape')fermerVisio();return}if(bi.classList.contains('ouvert')&&e.key==='Escape')fermerBiblio()});
 
 /* sites */
-const S=[[T('si.t1'),T('si.d1'),'p-atelier-ondes'],[T('si.t2'),T('si.d2'),'s-maison-kenza'],[T('si.t3'),T('si.d3'),'n-pasticceria-aurora']];
+const S=[[T('si.t1'),T('si.d1'),'n-pasticceria-aurora'],[T('si.t2'),T('si.d2'),'s-maison-kenza'],[T('si.t3'),T('si.d3'),'s-cabinet-lumen']];
 const ls=$('#liste-sites'),ap=$('#apercu');
 ls.innerHTML=S.map(([t,d],i)=>`<button class="${i==2?'on':''}" data-i="${i}"><b>${t}</b><span>${d}</span></button>`).join('')+'<div class="pied">'+T('si.pied')+'</div>';
 ls.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ls.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ap.src='img/maquettes/'+S[b.dataset.i][2]+'.webp'});
