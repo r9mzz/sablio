@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="img/marque-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" rel="stylesheet">
-<script src="assets/i18n.js?v=20261209"></script>
+<script src="assets/i18n.js?v=20261209b"></script>
 <style>
 :root{color-scheme:light;--ink:#1b1712;--doux:rgba(27,23,18,.6);--ligne:rgba(27,23,18,.12);--gris:#f2f1ee;--g:clamp(16px,3vw,40px)}
 *{box-sizing:border-box}
@@ -103,31 +103,31 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px;hei
 var C={
 en:{back:'sablio',h1:"let's talk?",lead:"tell us what takes up your time. we'll tell you honestly if a website or an agent can handle it.",sur:'start a project',h2:'a few words are enough.',prenom:'first name',activite:'business and city',besoin:'you need',
 'b.site':'a website','b.agent':'an agent','b.deux':'both','b.flou':'not sure yet',message:'your project, in your own words',contact:'phone number or instagram account',send:'send my request',
-note:'your message opens in our instagram inbox, already written. nothing is stored on this site.',err:'please fill in your first name, your business and a way to reach you.',
+note:'free mockups, no commitment. your message opens in our instagram inbox, already written. nothing is stored on this site.',err:'please fill in your first name, your business and a way to reach you.',
 'ok.h':'your message is ready.','ok.p':'it has been copied. paste it in the conversation that just opened on instagram and send it.','ok.ig':'open instagram','ok.copy':'copy again','ok.copied':'copied','ok.edit':'edit',
 home:'home',legal:'legal notice',privacy:'privacy',
 t:'Hello sablio, I would like to talk about a project.',lp:'First name',la:'Business',lb:'Need',lm:'Message',lc:'Contact'},
 fr:{back:'sablio',h1:'on en parle ?',lead:"écrivez-nous ce qui vous prend du temps. on vous dit franchement si un site ou un agent peut s'en charger.",sur:'démarrer un projet',h2:'quelques mots suffisent.',prenom:'prénom',activite:'activité et ville',besoin:'vous avez besoin',
 'b.site':"d'un site",'b.agent':"d'un agent",'b.deux':'des deux','b.flou':'je ne sais pas encore',message:'votre projet, avec vos mots',contact:'numéro ou compte instagram',send:'envoyer ma demande',
-note:"votre message s'ouvre dans notre messagerie instagram, déjà rédigé. rien n'est enregistré sur ce site.",err:'indiquez votre prénom, votre activité et un moyen de vous répondre.',
+note:"maquettes gratuites, sans engagement. votre message s'ouvre dans notre messagerie instagram, déjà rédigé. rien n'est enregistré sur ce site.",err:'indiquez votre prénom, votre activité et un moyen de vous répondre.',
 'ok.h':'votre message est prêt.','ok.p':"il est copié. collez-le dans la conversation qui vient de s'ouvrir sur instagram et envoyez-le.",'ok.ig':'ouvrir instagram','ok.copy':'copier à nouveau','ok.copied':'copié','ok.edit':'modifier',
 home:'accueil',legal:'mentions légales',privacy:'confidentialité',
 t:'Bonjour sablio, j’aimerais parler d’un projet.',lp:'Prénom',la:'Activité',lb:'Besoin',lm:'Message',lc:'Contact'},
 es:{back:'sablio',h1:'¿hablamos?',lead:'escríbenos qué te quita tiempo. te diremos con franqueza si una web o un agente puede encargarse.',sur:'empezar un proyecto',h2:'con unas palabras basta.',prenom:'nombre',activite:'negocio y ciudad',besoin:'necesitas',
 'b.site':'una web','b.agent':'un agente','b.deux':'los dos','b.flou':'aún no lo sé',message:'tu proyecto, con tus palabras',contact:'teléfono o cuenta de instagram',send:'enviar mi solicitud',
-note:'tu mensaje se abre en nuestro instagram, ya escrito. no se guarda nada en esta web.',err:'indica tu nombre, tu negocio y una forma de contactarte.',
+note:'maquetas gratis, sin compromiso. tu mensaje se abre en nuestro instagram, ya escrito. no se guarda nada en esta web.',err:'indica tu nombre, tu negocio y una forma de contactarte.',
 'ok.h':'tu mensaje está listo.','ok.p':'ya está copiado. pégalo en la conversación que se acaba de abrir en instagram y envíalo.','ok.ig':'abrir instagram','ok.copy':'copiar otra vez','ok.copied':'copiado','ok.edit':'editar',
 home:'inicio',legal:'aviso legal',privacy:'privacidad',
 t:'Hola sablio, me gustaría hablar de un proyecto.',lp:'Nombre',la:'Negocio',lb:'Necesidad',lm:'Mensaje',lc:'Contacto'},
 de:{back:'sablio',h1:'sprechen wir?',lead:'schreiben sie uns, was ihnen zeit raubt. wir sagen ihnen ehrlich, ob eine website oder ein agent das übernehmen kann.',sur:'projekt starten',h2:'ein paar worte reichen.',prenom:'vorname',activite:'geschäft und stadt',besoin:'sie brauchen',
 'b.site':'eine website','b.agent':'einen agenten','b.deux':'beides','b.flou':'weiß ich noch nicht',message:'ihr projekt, in ihren worten',contact:'telefonnummer oder instagram-konto',send:'anfrage senden',
-note:'ihre nachricht öffnet sich fertig geschrieben in unserem instagram-postfach. auf dieser website wird nichts gespeichert.',err:'bitte geben sie ihren vornamen, ihr geschäft und eine kontaktmöglichkeit an.',
+note:'kostenlose entwürfe, unverbindlich. ihre nachricht öffnet sich fertig geschrieben in unserem instagram-postfach. auf dieser website wird nichts gespeichert.',err:'bitte geben sie ihren vornamen, ihr geschäft und eine kontaktmöglichkeit an.',
 'ok.h':'ihre nachricht ist fertig.','ok.p':'sie wurde kopiert. fügen sie sie in das gerade geöffnete instagram-gespräch ein und senden sie sie.','ok.ig':'instagram öffnen','ok.copy':'erneut kopieren','ok.copied':'kopiert','ok.edit':'bearbeiten',
 home:'start',legal:'impressum',privacy:'datenschutz',
 t:'Hallo sablio, ich möchte über ein Projekt sprechen.',lp:'Vorname',la:'Geschäft',lb:'Bedarf',lm:'Nachricht',lc:'Kontakt'},
 it:{back:'sablio',h1:'ne parliamo?',lead:'scrivici cosa ti porta via tempo. ti diciamo onestamente se un sito o un agente può occuparsene.',sur:'inizia un progetto',h2:'bastano poche parole.',prenom:'nome',activite:'attività e città',besoin:'ti serve',
 'b.site':'un sito','b.agent':'un agente','b.deux':'entrambi','b.flou':'non lo so ancora',message:'il tuo progetto, con parole tue',contact:'numero o account instagram',send:'invia la richiesta',
-note:'il tuo messaggio si apre nella nostra casella instagram, già scritto. su questo sito non viene salvato nulla.',err:'indica il tuo nome, la tua attività e un modo per risponderti.',
+note:'mockup gratuiti, senza impegno. il tuo messaggio si apre nella nostra casella instagram, già scritto. su questo sito non viene salvato nulla.',err:'indica il tuo nome, la tua attività e un modo per risponderti.',
 'ok.h':'il tuo messaggio è pronto.','ok.p':'è stato copiato. incollalo nella conversazione appena aperta su instagram e invialo.','ok.ig':'apri instagram','ok.copy':'copia di nuovo','ok.copied':'copiato','ok.edit':'modifica',
 home:'home',legal:'note legali',privacy:'privacy',
 t:'Ciao sablio, vorrei parlare di un progetto.',lp:'Nome',la:'Attività',lb:'Esigenza',lm:'Messaggio',lc:'Contatto'}

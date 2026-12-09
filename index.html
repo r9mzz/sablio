@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sablio</title>
-<script src="assets/i18n.js?v=20261209"></script>
+<script src="assets/i18n.js?v=20261209b"></script>
 <meta name="description" content="Sablio crée des sites web et des agents ia qui répondent, trient et relancent à votre place.">
 <link rel="icon" type="image/svg+xml" href="img/marque.svg">
 <link rel="apple-touch-icon" href="img/marque-180.png">
@@ -204,6 +204,8 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
  .msb-launcher{bottom:14px!important;right:14px!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.b{opacity:1;translate:0 0}}
+.texte p.conditions,.fin p.conditions,.conditions{margin:16px 0 0!important;font-size:13px!important;line-height:1.45!important;opacity:.78;letter-spacing:-.01em;max-width:none!important}
+.fin .actions{flex-wrap:wrap}.fin .conditions{flex-basis:100%;margin:0}
 /* agents qui parlent + automatismes */
 .carte-ag .ui .dots{align-self:flex-start;display:flex;gap:4px;padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px;opacity:0;height:0;padding-block:0;overflow:hidden}
 .carte-ag .ui .dots i{width:6px;height:6px;border-radius:50%;background:rgba(27,23,18,.35);animation:pt 1s infinite}
@@ -278,6 +280,7 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
   <h1><span class="l" data-t="hero.l1"></span><span class="l" data-t="hero.l2"></span><span class="l" data-t="hero.l3"></span></h1>
   <p data-t="hero.p"></p>
   <div class="actions"><a class="btn-verre" href="contact.html"><span data-t="cta"></span> <span aria-hidden="true">→</span></a><a class="lien" href="#exemples" data-t="hero.see"></a></div>
+  <p class="conditions" data-t="cond"></p>
  </div>
  <div class="cote"><span data-t="cote.t"></span><p data-t="cote.p"></p></div>
  <div class="grain" aria-hidden="true"></div>
@@ -321,12 +324,14 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
   <details><summary data-t="q.q1"></summary><p data-t="q.a1"></p></details>
   <details><summary data-t="q.q2"></summary><p data-t="q.a2"></p></details>
   <details><summary data-t="q.q3"></summary><p data-t="q.a3"></p></details>
+  <details><summary data-t="q.q4"></summary><p data-t="q.a4"></p></details>
+  <details><summary data-t="q.q5"></summary><p data-t="q.a5"></p></details>
  </div>
 </div></section>
 
 <section class="fin" id="contact"><div class="bloc dedans">
   <div><span class="puce">contact</span><h2 data-t="fin.h2"></h2><p data-t="fin.p"></p></div>
-  <div class="actions"><a class="btn-verre" href="contact.html"><span data-t="cta"></span> <span aria-hidden="true">→</span></a><a class="lien" href="https://ig.me/m/sablio.fr" data-t="fin.ig"></a></div>
+  <div class="actions"><a class="btn-verre" href="contact.html"><span data-t="cta"></span> <span aria-hidden="true">→</span></a><a class="lien" href="https://ig.me/m/sablio.fr" data-t="fin.ig"></a><p class="conditions" data-t="cond"></p></div>
 </div></section>
 <footer class="bloc"><span class="liens"><a href="mentions-legales.html" data-panneau data-t="foot.legal"></a><a href="confidentialite.html" data-panneau data-t="foot.privacy"></a></span><span data-t="foot.tag"></span></footer>
 </main>
@@ -439,8 +444,8 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a[data-pan
  cont.scrollTop=0;pan.classList.add('ouvert');document.body.classList.add('lecture');pan.setAttribute('aria-hidden','false');pan.querySelector('.fermer').focus()});
 }
 </script>
-<script src="assets/assistant.js?v=20261209"></script>
-<script src="assets/assistant-sablio.js?v=20261209"></script>
+<script src="assets/assistant.js?v=20261209b"></script>
+<script src="assets/assistant-sablio.js?v=20261209b"></script>
 <script type="module">
 import { verre } from './assets/verre-liquide.js';
 verre('.btn-verre', { reglage: 'fort' });
