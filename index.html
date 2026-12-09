@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sablio</title>
-<script src="assets/i18n.js?v=20261208"></script>
+<script src="assets/i18n.js?v=20261209"></script>
 <meta name="description" content="Sablio crée des sites web et des agents ia qui répondent, trient et relancent à votre place.">
 <link rel="icon" type="image/svg+xml" href="img/marque.svg">
 <link rel="apple-touch-icon" href="img/marque-180.png">
@@ -132,7 +132,7 @@ h2{font-size:clamp(28px,3.2vw,52px);font-weight:450;letter-spacing:-.045em;line-
 .visio button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(8px)}
 .visio .vg{left:22px;top:50%;translate:0 -50%}.visio .vd{right:22px;top:50%;translate:0 -50%}.visio .vx{right:22px;top:18px}
 .visio .vleg{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:rgba(255,255,255,.8);font-size:15px}
-.filtres{display:flex;gap:6px;flex-wrap:wrap}.filtres button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14.5px inherit;font-family:inherit;color:var(--mute);cursor:pointer}.filtres button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filtres{display:flex;gap:6px;flex-wrap:wrap}.filtres button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14.5px inherit;font-family:inherit;color:var(--mute);cursor:pointer}.filtres button[data-f]:not([data-f=""]){text-transform:uppercase}.filtres button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* sites */
 .duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
 .liste{background:var(--gris);border-radius:22px;padding:8px;display:flex;flex-direction:column}
@@ -302,7 +302,7 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
  <div class="tete"><div><span class="puce" data-t="si.puce"></span><h2 data-t="si.h2"></h2><p data-t="si.p"></p></div></div>
  <div class="duo">
   <div class="liste" id="liste-sites"></div>
-  <div class="apercu"><img id="apercu" src="img/maquettes/p-maison-fauve.webp" alt="" data-t-alt="si.alt" loading="lazy"></div>
+  <div class="apercu"><img id="apercu" src="img/maquettes/n-pasticceria-aurora.webp" alt="" data-t-alt="si.alt" loading="lazy"></div>
  </div>
 </div></section>
 
@@ -331,7 +331,7 @@ body.sur-accueil .msb-launcher,body.lecture .msb-launcher{opacity:0;transform:tr
 <footer class="bloc"><span class="liens"><a href="mentions-legales.html" data-panneau data-t="foot.legal"></a><a href="confidentialite.html" data-panneau data-t="foot.privacy"></a></span><span data-t="foot.tag"></span></footer>
 </main>
 <div class="biblio" id="biblio" role="dialog" aria-modal="true" aria-label="toutes nos maquettes"><div class="bloc">
- <div class="tete"><div><span class="puce" data-t="bib.puce"></span><h2 data-t="bib.h2"></h2></div><div style="display:flex;gap:10px;align-items:center"><div class="filtres" id="filtres"><button class="on" data-f="" data-t="f.all"></button><button data-f="p" data-t="f.p"></button><button data-f="s" data-t="f.s"></button><button data-f="a" data-t="f.a"></button></div><button class="fermer-x" id="biblio-x" data-t-aria="close">×</button></div></div>
+ <div class="tete"><div><span class="puce" data-t="bib.puce"></span><h2 data-t="bib.h2"></h2></div><div style="display:flex;gap:10px;align-items:center"><div class="filtres" id="filtres"><button class="on" data-f="" data-t="f.all"></button><button data-f="en">EN</button><button data-f="fr">FR</button><button data-f="es">ES</button><button data-f="de">DE</button><button data-f="it">IT</button><button data-f="pt">PT</button></div><button class="fermer-x" id="biblio-x" data-t-aria="close">×</button></div></div>
  <div class="biblio-grille" id="biblio-grille"></div>
 </div></div>
 <div class="visio" id="visio" role="dialog" aria-modal="true" aria-label="maquette en grand"><img id="visio-img" alt=""><button class="vg" data-t-aria="prev">←</button><button class="vd" data-t-aria="next">→</button><button class="vx" data-t-aria="close">×</button><div class="vleg" id="visio-leg"></div></div>
@@ -379,7 +379,7 @@ $('#rail').innerHTML=ags.map(([t,ic,c,canal,d,q,r])=>`<div class="carte-ag"><div
  if(!reduit){document.documentElement.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.45});document.querySelectorAll('.carte-ag,.auto').forEach(c=>io.observe(c))}}
 
 /* exemples : vitrine, bibliothèque, visionneuse */
-const M=[['p-garage-atlas','garage atlas','mecanique','p','en'],['n-osteria-bruna','osteria bruna','restaurant','p','it'],['n-nero-assoluto','nero assoluto','parfumerie','p','it'],['n-lume','lume','restaurant','p','es'],['p-lalla-nour','lalla nour','negafa','p','fr'],['p-sel','sel','restaurant','p','es'],['s-maison-kenza','maison kenza','patisserie','s','en'],['a1-agent-instagram','n.ig','negafa','a','fr'],['p-douceurs-ines','les douceurs d\'inès','patisserie','p','it'],['s-saveurs-fes','saveurs de fès','traiteur','s','fr'],['a2-agent-commandes','n.cmd','patisserie','a','fr'],['p-atelier-ondes','atelier ondes','ceramiste','p','de'],['s-cabinet-lumen','clínica lumen','kine','s','es'],['a3-assistant-site','n.site','garage','a','fr'],['p-maison-fauve','maison fauve','parfumerie','p','en'],['a4-relances','n.rel','kine','a','fr'],['n-pasticceria-aurora','pasticceria aurora','patisserie','p','it'],['n-bottega-terra','bottega terra','ceramiste','s','it'],['n-taller-norte','taller norte','mecanique','p','es'],['n-praxis-hain','praxis hain','kine','s','de'],['n-mesa-da-avo','mesa da avó','traiteur','p','pt']].map(([f,n,m,k,l])=>[f,n.startsWith('n.')?T(n):n,T('m.'+m)+' · '+T('k.'+k)+' · '+l.toUpperCase()]);
+const M=[['p-garage-atlas','garage atlas','mecanique','p','en'],['n-osteria-bruna','osteria bruna','restaurant','p','it'],['n-nero-assoluto','nero assoluto','parfumerie','p','it'],['n-lume','lume','restaurant','p','es'],['p-lalla-nour','lalla nour','negafa','p','fr'],['p-sel','sel','restaurant','p','es'],['s-maison-kenza','maison kenza','patisserie','s','en'],['a1-agent-instagram','n.ig','negafa','a','fr'],['p-douceurs-ines','les douceurs d\'inès','patisserie','p','it'],['s-saveurs-fes','saveurs de fès','traiteur','s','fr'],['a2-agent-commandes','n.cmd','patisserie','a','fr'],['p-atelier-ondes','atelier ondes','ceramiste','p','de'],['s-cabinet-lumen','clínica lumen','kine','s','es'],['a3-assistant-site','n.site','garage','a','fr'],['p-maison-fauve','maison fauve','parfumerie','p','en'],['a4-relances','n.rel','kine','a','fr'],['n-pasticceria-aurora','pasticceria aurora','patisserie','p','it'],['n-bottega-terra','bottega terra','ceramiste','s','it'],['n-taller-norte','taller norte','mecanique','p','es'],['n-praxis-hain','praxis hain','kine','s','de'],['n-mesa-da-avo','mesa da avó','traiteur','p','pt']].map(([f,n,m,k,l])=>[f,n.startsWith('n.')?T(n):n,T('m.'+m)+(k==='a'?' · '+T('k.a'):'')+' · '+l.toUpperCase(),l]);
 const carte=([n,t,d],i,cls='')=>`<button class="${cls}" data-i="${i}" aria-label="${T('voir',t)}"><img src="img/maquettes/${n}.webp" alt="${T('ex.alt',t,d)}" loading="lazy"><span class="nom">${t}<span>${d}</span></span></button>`;
 $('#vitrine').innerHTML=M.slice(0,4).map((m,i)=>carte(m,i,i?'':'grand')).join('')+`<button class="plus" id="voir-tout"><b>+${M.length-4}</b><span>${T('plus')}</span></button>`;
 let liste=M.map((m,i)=>i),cur=0;const vi=$('#visio'),vimg=$('#visio-img');
@@ -390,16 +390,16 @@ vi.querySelector('.vg').onclick=()=>voir(cur-1);vi.querySelector('.vd').onclick=
 vi.addEventListener('click',e=>{if(e.target===vi)fermerVisio()});
 {let x0=null;vi.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});vi.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)voir(cur+(dx<0?1:-1));x0=null})}
 const bi=$('#biblio'),bg=$('#biblio-grille');let filtre='';
-function remplir(){const idx=M.map((m,i)=>i).filter(i=>!filtre||M[i][0][0]===filtre);bg.innerHTML=idx.map(i=>`<figure>${carte(M[i],i)}<figcaption>${M[i][1]}<span>${M[i][2]}</span></figcaption></figure>`).join('');return idx}
+function remplir(){const idx=M.map((m,i)=>i).filter(i=>!filtre||M[i][3]===filtre);bg.innerHTML=idx.map(i=>`<figure>${carte(M[i],i)}<figcaption>${M[i][1]}<span>${M[i][2]}</span></figcaption></figure>`).join('');return idx}
 function ouvrirBiblio(){remplir();bi.classList.add('ouvert');document.body.classList.add('lecture');bi.scrollTop=0}
 function fermerBiblio(){bi.classList.remove('ouvert');document.body.classList.remove('lecture')}
 $('#biblio-x').onclick=fermerBiblio;
-bg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;liste=M.map((m,i)=>i).filter(i=>!filtre||M[i][0][0]===filtre);voir(liste.indexOf(+b.dataset.i))});
+bg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;liste=M.map((m,i)=>i).filter(i=>!filtre||M[i][3]===filtre);voir(liste.indexOf(+b.dataset.i))});
 $('#filtres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#filtres').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));filtre=b.dataset.f;remplir()});
 addEventListener('keydown',e=>{if(vi.classList.contains('ouvert')){if(e.key==='ArrowRight')voir(cur+1);if(e.key==='ArrowLeft')voir(cur-1);if(e.key==='Escape')fermerVisio();return}if(bi.classList.contains('ouvert')&&e.key==='Escape')fermerBiblio()});
 
 /* sites */
-const S=[[T('si.t1'),T('si.d1'),'s-cabinet-lumen'],[T('si.t2'),T('si.d2'),'s-maison-kenza'],[T('si.t3'),T('si.d3'),'p-maison-fauve']];
+const S=[[T('si.t1'),T('si.d1'),'p-atelier-ondes'],[T('si.t2'),T('si.d2'),'s-maison-kenza'],[T('si.t3'),T('si.d3'),'n-pasticceria-aurora']];
 const ls=$('#liste-sites'),ap=$('#apercu');
 ls.innerHTML=S.map(([t,d],i)=>`<button class="${i==2?'on':''}" data-i="${i}"><b>${t}</b><span>${d}</span></button>`).join('')+'<div class="pied">'+T('si.pied')+'</div>';
 ls.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ls.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ap.src='img/maquettes/'+S[b.dataset.i][2]+'.webp'});
@@ -439,8 +439,8 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a[data-pan
  cont.scrollTop=0;pan.classList.add('ouvert');document.body.classList.add('lecture');pan.setAttribute('aria-hidden','false');pan.querySelector('.fermer').focus()});
 }
 </script>
-<script src="assets/assistant.js?v=20261208"></script>
-<script src="assets/assistant-sablio.js?v=20261208"></script>
+<script src="assets/assistant.js?v=20261209"></script>
+<script src="assets/assistant-sablio.js?v=20261209"></script>
 <script type="module">
 import { verre } from './assets/verre-liquide.js';
 verre('.btn-verre', { reglage: 'fort' });
