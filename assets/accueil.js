@@ -24,7 +24,7 @@ function son(n,x){if(document.hidden||navigator.userActivation&&!navigator.userA
 const mots=(s,p=30,b=0)=>s.replace(/Maison Sablio/g,'Maison\u00a0Sablio').split(' ').map((m,i)=>`<span class="m" style="animation-delay:${b+i*p}ms">${h(m)} </span>`).join('');
 
 /* ---------- l'agent ---------- */
-let e=0,v=0,jeu=0,agi=false,vue='plan',survol=false,T=[];
+let e=0,v=0,jeu=0,agi=false,joue=false,vue='plan',survol=false,T=[];
 const fil=$('#fil'),agent=$('#agent');let Ta=0,tour=0,echanges=[];
 const bas=()=>fil.scrollTop=fil.scrollHeight,long=()=>{if(!agent.classList.contains('long')){fil.innerHTML='';agent.classList.add('long')}},court=()=>agent.classList.remove('long');
 function bulle(){const d=document.createElement('div');d.className='dit';d.innerHTML=`<span class="av">${LOGO}</span><div><small>${h(t('lab'))}</small><p dir="auto"></p></div>`;fil.append(d);while(fil.children.length>24)fil.firstChild.remove();return d}
@@ -39,12 +39,13 @@ const IG=()=>[t('cInsta'),'https://ig.me/m/maisonsablio',1],OUVRE=()=>[t('cOpen'
 const ROLE=()=>[t('cRole'),()=>scenette(t('cRole'),t('role'),[PLAN(),PRIX(),IG()])],PRIX=()=>[t('cPrice'),()=>scenette(t('cPrice'),t('price'),[IG(),ROLE()])];
 const base=()=>e===0?[OUVRE(),PLAN(),PRIX(),ROLE()]:[...(e===3&&vue==='plan'?[]:[PLAN()]),PRIX(),ROLE(),IG()];
 const accueil=()=>dit(t('hello'));
-const demo=()=>{const ty=S[v][3];scenette(t('q_'+ty),t('a_'+ty),[['👍',()=>scenette('👍',t('shopYes'),[PLAN(),SUIV()])],SUIV(),PLAN()])};
+/* joue : l'agent tient le rôle de celui du commerce affiché. Faux quand on est arrivé là en parlant de son propre métier. */
+const demo=()=>{joue=true;const ty=S[v][3];scenette(t('q_'+ty),t('a_'+ty),[['👍',()=>scenette('👍',t('shopYes'),[PLAN(),SUIV()])],SUIV(),PLAN()])};
 
 /* réponse écrite : rend [texte, propositions] et agit sur la page */
 function reponse(brut){const q=norme(brut),sujet=B.sujet(q),metier=B.metier(q),c=B.creneau(q),site=/ (site|sites|website|web|webseite|sito|sablio|maquet\S*|mockup\S*|agent\S*|موقع|سابليو) /.test(q);
  if(c&&c.k>=0)return reserve(c.j,c.k);
- if(e===2&&!site&&!(metier&&metier!==S[v][2])){const ty=S[v][3];if(['thanks','isai','contact'].includes(sujet))return[t(sujet)];
+ if(e===2&&joue&&!site&&!['time','own','err','data','exist','langs','refs','not','role','content','mock','where','ig'].includes(sujet)&&!(metier&&metier!==S[v][2])){const ty=S[v][3];if(['thanks','isai','contact'].includes(sujet))return[t(sujet)];
   if(sujet==='price')return[t('a_quote'),[SUIV(),PRIX()]];const com=norme(t('q_'+ty)).split(' ').filter(w=>w.length>3&&q.includes(' '+w+' ')).length;if(com>1||sujet==='cal'||c)return[t('a_'+ty),[SUIV(),PLAN()]];
   if(B.oui(q)||brut==='👍')return[t('shopYes'),[PLAN(),SUIV()]];return[t('shopNo'),[SUIV(),IG()]]}
  if(c&&(c.k>=0||sujet==='cal'||e===3))return reserve(c.j,c.k);
@@ -58,7 +59,7 @@ function reponse(brut){const q=norme(brut),sujet=B.sujet(q),metier=B.metier(q),c
 /* phrase libre du visiteur : l'IA si elle est branchée, sinon les réponses écrites */
 async function demande(brut){const q=brut.trim();if(!q)return;oublie();const n=tour,debut=Date.now();long();son('envoi');vous(q);const d=bulle();pense(d);
  const nq=norme(q),c=B.creneau(nq),m=B.metier(nq),agit=!IA||c&&(c.k>=0||e===3)||e!==2&&(m&&q.length<60&&!['price','time','own','data','err'].includes(B.sujet(nq)));let vraie='';
- if(!agit)try{const s=e===2?S[v]:null,k=new AbortController(),mi=setTimeout(()=>k.abort(),14000),x=await fetch(IA,{method:'POST',headers:{'Content-Type':'application/json'},signal:k.signal,body:JSON.stringify({question:q,lang:L,history:echanges.slice(-6),shop:s?{name:s[1],trade:D.en[s[2]]}:null})});clearTimeout(mi);if(x.ok)vraie=(await x.json()).answer||''}catch(x){}
+ if(!agit)try{const s=e===2&&joue?S[v]:null,k=new AbortController(),mi=setTimeout(()=>k.abort(),14000),x=await fetch(IA,{method:'POST',headers:{'Content-Type':'application/json'},signal:k.signal,body:JSON.stringify({question:q,lang:L,history:echanges.slice(-6),shop:s?{name:s[1],trade:D.en[s[2]]}:null})});clearTimeout(mi);if(x.ok)vraie=(await x.json()).answer||''}catch(x){}
  await new Promise(f=>setTimeout(f,calme?0:Math.max(0,650+Math.min(500,q.length*8)-(Date.now()-debut))));if(n!==tour)return;
  agi=false;const r=vraie?[vraie]:reponse(q);echanges.push({role:'user',content:q},{role:'assistant',content:r[0]});son('arrivee');fil.append(d);ecrit(d,r[0],r[1]);if(agi&&(sc.clientWidth<700||sc.clientHeight<470))court()}
 $('#saisie').onsubmit=x=>{x.preventDefault();const c=$('#champ'),q=c.value;c.value='';$('#saisie').classList.remove('pret');demande(q)};$('#champ').oninput=x=>$('#saisie').classList.toggle('pret',!!x.target.value.trim());
@@ -77,7 +78,7 @@ function etat(n){e=n;sc.dataset.e=n;T.forEach(clearTimeout);T=[];C.forEach((c,i)
 function ouvrir(){stop();survol=false;son('ouvre');jeu=0;etat(1);place('leve');plus(()=>place('etale'),280);onglets($('#styles'),jeu);court();dit(t('opened'))}
 function ranger(){son('ferme');survol=false;etat(0);place('leve');plus(()=>place(),360);court();accueil()}
 function style(k){jeu=k;son('clic');etat(1);place('etale');onglets($('#styles'),k)}
-function voir(i,muet){stop();agi=true;v=(i+S.length)%S.length;jeu=Math.floor(v/PAR);son('zoom');etat(2);place();onglets($('#styles'),jeu);const s=S[v],im=C[v].firstElementChild,gd='img/maquettes/'+s[0]+'.webp';im.loading='eager';if(!im.src.endsWith(gd)){const g=new Image();g.src=gd;g.decode().then(()=>im.src=gd).catch(()=>{})}$('#nom').innerHTML=h(s[1])+` <span>${h(t('concept'))}, ${h(t(s[2]))}</span>`;if(!muet){court();dit(t('shop',s[1]),[[t('q_'+s[3]),demo,1],SUIV()])}}
+function voir(i,muet){stop();agi=true;joue=!muet;v=(i+S.length)%S.length;jeu=Math.floor(v/PAR);son('zoom');etat(2);place();onglets($('#styles'),jeu);const s=S[v],im=C[v].firstElementChild,gd='img/maquettes/'+s[0]+'.webp';im.loading='eager';if(!im.src.endsWith(gd)){const g=new Image();g.src=gd;g.decode().then(()=>im.src=gd).catch(()=>{})}$('#nom').innerHTML=h(s[1])+` <span>${h(t('concept'))}, ${h(t(s[2]))}</span>`;if(!muet){court();dit(t('shop',s[1]),[[t('q_'+s[3]),demo,1],SUIV()])}}
 function retour(){son('ferme');const i=v;etat(1);place();C[i].focus({preventScroll:true});court();dit(t('back'))}
 const prise=$('#prise');prise.onclick=()=>e?ranger():ouvrir();prise.onmouseenter=()=>{if(!e&&survolable){survol=true;son('effleure');place()}};prise.onmouseleave=()=>{if(!e&&survol){survol=false;place()}};
 C.forEach((c,i)=>{c.onclick=()=>{if(e===1)voir(i)};if(survolable&&!calme){c.onmouseenter=()=>e===1&&son('effleure');c.onpointermove=x=>{if(e!==1&&e!==2)return;const b=c.getBoundingClientRect(),a=e===1?9:3;pose(c,{ry:((x.clientX-b.left)/b.width-.5)*a+'deg',rx:-((x.clientY-b.top)/b.height-.5)*a+'deg'})};c.onpointerleave=()=>pose(c,{rx:'0deg',ry:'0deg'})}});
