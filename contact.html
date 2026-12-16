@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>sablio · contact</title>
+<title>maison sablio · contact</title>
 <meta name="description" content="sablio, digital house: tell us about your project.">
 <link rel="icon" type="image/svg+xml" href="img/marque.svg">
 <link rel="apple-touch-icon" href="img/marque-180.png">
@@ -93,7 +93,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px;hei
     <div class="fait" aria-live="polite">
       <h3 data-c="ok.h"></h3><p data-c="ok.p"></p>
       <pre id="resume"></pre>
-      <div class="actions"><a class="bt" id="ouvrir" href="https://ig.me/m/sablio.fr" target="_blank" rel="noopener" data-c="ok.ig"></a><button type="button" class="sec" id="copier" data-c="ok.copy"></button><button type="button" class="sec" id="modifier" data-c="ok.edit"></button></div>
+      <div class="actions"><a class="bt" id="ouvrir" href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener" data-c="ok.ig"></a><button type="button" class="sec" id="copier" data-c="ok.copy"></button><button type="button" class="sec" id="modifier" data-c="ok.edit"></button></div>
     </div>
     <div class="pied"><a href="./" data-c="home"></a><a href="mentions-legales.html" data-c="legal"></a><a href="confidentialite.html" data-c="privacy"></a></div>
   </section>
@@ -151,7 +151,7 @@ f.addEventListener('submit',function(e){
   document.getElementById('resume').textContent=texte;
   copier();
   page.classList.add('envoye');
-  window.open('https://ig.me/m/sablio.fr','_blank','noopener');
+  window.open('https://ig.me/m/maisonsablio','_blank','noopener');
 });
 document.getElementById('copier').addEventListener('click',function(){var b=this;copier().then(function(){b.textContent=D['ok.copied'];setTimeout(function(){b.textContent=D['ok.copy']},1600)})});
 document.getElementById('modifier').addEventListener('click',function(){page.classList.remove('envoye')});

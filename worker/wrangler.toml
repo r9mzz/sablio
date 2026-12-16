@@ -1,0 +1,12 @@
+# Agent Sablio, déployé sur Cloudflare Workers (offre gratuite).
+# Déployer : npx wrangler login, puis npx wrangler deploy (depuis ce dossier).
+name = "sablio-agent"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+# Les sites autorisés à appeler l'agent, séparés par des virgules.
+ALLOWED_ORIGINS = "https://r9mzz.github.io"

@@ -218,9 +218,21 @@
     this.foot.textContent = '';
     this.pause(function () {
       var q = typeof step.say === 'function' ? step.say(self.answers) : step.say;
-      if (q) self.say(fill(q, self.answers));
-      if (step.type === 'message') return self.advance(step);
-      self.render(step);
+      function suite(texte) {
+        if (texte) self.say(fill(texte, self.answers));
+        if (step.type === 'message') return self.advance(step);
+        self.render(step);
+      }
+      /* Réponse qui arrive plus tard (vraie IA) : les points de saisie restent pendant l'attente. */
+      if (q && typeof q.then === 'function') {
+        var t = el('div', 'msb-typing');
+        t.appendChild(el('i')); t.appendChild(el('i')); t.appendChild(el('i'));
+        self.log.appendChild(t);
+        self.log.scrollTop = self.log.scrollHeight;
+        q.then(function (texte) { t.remove(); suite(texte); });
+        return;
+      }
+      suite(q);
     });
   };
 

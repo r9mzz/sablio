@@ -27,7 +27,11 @@ Il répond de deux façons :
 
 **S'il ne trouve pas, il le dit.** Il ne devine jamais : il annonce qu'il transmet la question telle quelle. C'est la même règle que celle qu'on vend aux clients.
 
-Aucune clé API, aucun appel réseau, rien à héberger : tout tourne dans le navigateur. Pour passer plus tard à de vraies réponses génératives, il faudra un petit service côté serveur (Cloudflare Worker ou fonction Vercel) qui garde la clé cachée — impossible à faire proprement sur une page statique, où la clé serait lisible par tout le monde.
+**La vraie IA (dossier `worker/`).** Les questions libres passent d'abord par un petit serveur Cloudflare Worker qui appelle Workers AI (Llama 3.3 70B, puis Llama 3.1 8B en secours), gratuit dans la limite quotidienne de Cloudflare. Il ne connaît que les faits écrits dans `worker/src/index.js` (`KNOWLEDGE`), ne donne jamais de prix, répond dans la langue du visiteur et garde les six derniers échanges. Il n'accepte que les appels venant du site (`ALLOWED_ORIGINS`) et limite chaque visiteur à 8 questions par minute.
+
+Si le serveur ne répond pas, ou tant que `AGENT_URL` est vide dans `assistant-sablio.js`, l'agent retombe sur la base `SAVOIR`, sans IA.
+
+Mettre en ligne : créer un compte Cloudflare (gratuit), puis dans `worker/` : `npx wrangler login` et `npx wrangler deploy`. Pour l’accueil, mettre l’adresse dans `IA` en haut de `assets/accueil.js` (source : Downloads/sablio-accueils). Copier l'adresse obtenue (`https://sablio-agent.<compte>.workers.dev`) dans `AGENT_URL`. Si le site change de domaine, l'ajouter à `ALLOWED_ORIGINS` dans `worker/wrangler.toml`.
 
 Pour enrichir les réponses : ajouter une entrée dans `SAVOIR`, avec ses mots-clés. Éviter les mots trop courants comme « client » ou « où », qui attirent à eux toutes les questions.
 

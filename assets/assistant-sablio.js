@@ -7,7 +7,9 @@
       réponse dans la base ci-dessous (SAVOIR) et, s'il ne trouve pas, il le dit
       et propose de transmettre. Il n'invente jamais.
 
-   Aucune clé API, aucun appel réseau : tout tourne dans le navigateur. */
+   Les questions libres passent d'abord par la vraie IA (le serveur du dossier worker/,
+   adresse dans AGENT_URL). Si elle ne répond pas, ou tant qu'AGENT_URL est vide,
+   l'agent retombe sur la base SAVOIR ci-dessous, qui tourne dans le navigateur. */
 (function () {
   'use strict';
 
@@ -34,7 +36,7 @@
     'A few more words, so I understand.': ['Unas palabras más, para que lo entienda.', 'Ein paar Worte mehr, damit ich es verstehe.', 'Qualche parola in più, così capisco.'],
     'Another question': ['Otra pregunta', 'Noch eine Frage', 'Un’altra domanda'],
     'All good, thanks': ['Todo bien, gracias', 'Alles klar, danke', 'A posto, grazie'],
-    'My pleasure. Come back anytime, or message us on Instagram: @sablio.fr': ['Un placer. Vuelve cuando quieras, o escríbenos en Instagram: @sablio.fr', 'Gern geschehen. Kommen Sie jederzeit wieder, oder schreiben Sie uns auf Instagram: @sablio.fr', 'Con piacere. Torna quando vuoi, oppure scrivici su Instagram: @sablio.fr'],
+    'My pleasure. Come back anytime, or message us on Instagram: @maisonsablio': ['Un placer. Vuelve cuando quieras, o escríbenos en Instagram: @maisonsablio', 'Gern geschehen. Kommen Sie jederzeit wieder, oder schreiben Sie uns auf Instagram: @maisonsablio', 'Con piacere. Torna quando vuoi, oppure scrivici su Instagram: @maisonsablio'],
     'What is it for?': ['¿Para qué es?', 'Wofür ist es?', 'Per cosa ti serve?'],
     'What is your business, and in which city?': ['¿Cuál es tu negocio y en qué ciudad?', 'Was ist Ihr Geschäft, und in welcher Stadt?', 'Qual è la tua attività, e in quale città?'],
     'E.g. bakery in Manchester': ['Ej.: pastelería en Valencia', 'Z. B.: Bäckerei in Hamburg', 'Es.: pasticceria a Torino'],
@@ -149,7 +151,7 @@
       sujet: 'instagram',
       mots: ['instagram', 'insta', 'dm', 'message', 'reseaux', 'facebook', 'whatsapp'],
       reponse: 'L’agent peut aussi répondre dans vos messages Instagram, pas seulement sur le site. '
-        + 'Vous nous trouvez d’ailleurs là-bas : @sablio.fr'
+        + 'Vous nous trouvez d’ailleurs là-bas : @maisonsablio'
     },
     {
       sujet: 'site-existant',
@@ -219,7 +221,7 @@
     { sujet: 'rendezvous', mots: ['appointment', 'appointments', 'calendar', 'booking', 'book', 'reservation', 'slot', 'schedule', 'availability'],
       reponse: 'Yes. The agent can offer your free slots, hold a date and send you the request already filled in. It connects to the calendar you already use.' },
     { sujet: 'instagram', mots: ['instagram', 'insta', 'dm', 'dms', 'message', 'social', 'facebook', 'whatsapp'],
-      reponse: 'The agent can also reply in your Instagram and WhatsApp messages, not only on your website. You can find us there too: @sablio.fr' },
+      reponse: 'The agent can also reply in your Instagram and WhatsApp messages, not only on your website. You can find us there too: @maisonsablio' },
     { sujet: 'site-existant', mots: ['already have', 'current site', 'my website', 'my site', 'redo', 'redesign', 'add', 'wordpress', 'wix', 'shopify', 'squarespace'],
       reponse: 'If you like your website, we leave it alone and simply add the agent. If it needs redoing, we start from fresh mockups.' },
     { sujet: 'langues', mots: ['language', 'languages', 'english', 'french', 'spanish', 'german', 'italian', 'translate', 'international', 'country'],
@@ -255,7 +257,7 @@
       { sujet: 'rendezvous', mots: ['cita', 'citas', 'agenda', 'reserva', 'reservas', 'reservar', 'calendario', 'hueco', 'disponibilidad'],
         reponse: 'Sí. El agente puede ofrecer tus huecos libres, apartar una fecha y enviarte la solicitud ya rellenada. Se conecta a la agenda que ya usas.' },
       { sujet: 'instagram', mots: ['instagram', 'insta', 'dm', 'mensajes', 'redes', 'facebook', 'whatsapp'],
-        reponse: 'El agente también puede responder en tus mensajes de Instagram y WhatsApp, no solo en tu web. Allí también nos encuentras: @sablio.fr' },
+        reponse: 'El agente también puede responder en tus mensajes de Instagram y WhatsApp, no solo en tu web. Allí también nos encuentras: @maisonsablio' },
       { sujet: 'site-existant', mots: ['ya tengo', 'mi web', 'mi pagina', 'rehacer', 'rediseno', 'anadir', 'wordpress', 'wix', 'shopify'],
         reponse: 'Si te gusta tu web, no la tocamos y solo añadimos el agente. Si hay que rehacerla, empezamos con maquetas nuevas.' },
       { sujet: 'langues', mots: ['idioma', 'idiomas', 'ingles', 'espanol', 'frances', 'aleman', 'italiano', 'traducir', 'internacional', 'pais'],
@@ -283,7 +285,7 @@
       { sujet: 'rendezvous', mots: ['termin', 'termine', 'kalender', 'buchung', 'buchen', 'reservierung', 'reservieren', 'verfugbarkeit'],
         reponse: 'Ja. Der Agent kann Ihre freien Termine anbieten, ein Datum vormerken und Ihnen die fertig ausgefüllte Anfrage schicken. Er verbindet sich mit dem Kalender, den Sie schon nutzen.' },
       { sujet: 'instagram', mots: ['instagram', 'insta', 'dm', 'nachrichten', 'social', 'facebook', 'whatsapp'],
-        reponse: 'Der Agent kann auch in Ihren Instagram- und WhatsApp-Nachrichten antworten, nicht nur auf Ihrer Website. Dort finden Sie auch uns: @sablio.fr' },
+        reponse: 'Der Agent kann auch in Ihren Instagram- und WhatsApp-Nachrichten antworten, nicht nur auf Ihrer Website. Dort finden Sie auch uns: @maisonsablio' },
       { sujet: 'site-existant', mots: ['habe schon', 'meine website', 'meine seite', 'neu machen', 'redesign', 'hinzufugen', 'wordpress', 'wix', 'shopify'],
         reponse: 'Wenn Ihnen Ihre Website gefällt, lassen wir sie, wie sie ist, und fügen nur den Agenten hinzu. Muss sie neu, starten wir mit frischen Entwürfen.' },
       { sujet: 'langues', mots: ['sprache', 'sprachen', 'englisch', 'deutsch', 'franzosisch', 'spanisch', 'italienisch', 'ubersetzen', 'international', 'land'],
@@ -311,7 +313,7 @@
       { sujet: 'rendezvous', mots: ['appuntamento', 'appuntamenti', 'agenda', 'prenotazione', 'prenotazioni', 'prenotare', 'calendario', 'disponibilita'],
         reponse: 'Sì. L’agente può proporre i tuoi orari liberi, bloccare una data e mandarti la richiesta già compilata. Si collega al calendario che usi già.' },
       { sujet: 'instagram', mots: ['instagram', 'insta', 'dm', 'messaggi', 'social', 'facebook', 'whatsapp'],
-        reponse: 'L’agente può rispondere anche nei tuoi messaggi Instagram e WhatsApp, non solo sul sito. Ci trovi anche lì: @sablio.fr' },
+        reponse: 'L’agente può rispondere anche nei tuoi messaggi Instagram e WhatsApp, non solo sul sito. Ci trovi anche lì: @maisonsablio' },
       { sujet: 'site-existant', mots: ['ho gia', 'il mio sito', 'rifare', 'restyling', 'aggiungere', 'wordpress', 'wix', 'shopify'],
         reponse: 'Se il tuo sito ti piace, non lo tocchiamo e aggiungiamo solo l’agente. Se va rifatto, partiamo da mockup nuovi.' },
       { sujet: 'langues', mots: ['lingua', 'lingue', 'inglese', 'italiano', 'francese', 'spagnolo', 'tedesco', 'tradurre', 'internazionale', 'paese'],
@@ -365,6 +367,30 @@
     return meilleur.reponse;
   }
 
+  /* La vraie IA. Adresse du serveur une fois déployé (npx wrangler deploy dans worker/),
+     par exemple 'https://sablio-agent.<compte>.workers.dev'. Vide = base SAVOIR seule. */
+  var AGENT_URL = window.SABLIO_AGENT_URL || '';
+  var echanges = [];
+
+  function repondreIA(question) {
+    if (!AGENT_URL || !window.fetch) return repondre(question);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var minuteur = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+    return fetch(AGENT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: question, lang: L, history: echanges.slice(-6) }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        clearTimeout(minuteur);
+        var rep = d && d.answer ? d.answer : repondre(question);
+        echanges.push({ role: 'user', content: question }, { role: 'assistant', content: rep });
+        return rep;
+      })
+      .catch(function () { clearTimeout(minuteur); return repondre(question); });
+  }
+
   /* ------------------------------------------------------------------
      3. Le parcours
      ------------------------------------------------------------------ */
@@ -405,7 +431,7 @@
     },
     {
       id: 'reponse', key: 'apres_reponse', type: 'choices',
-      say: function (a) { return repondre(a.question); },
+      say: function (a) { return repondreIA(a.question); },
       choices: [
         { label: t('Une autre question', 'Another question'), value: 'autre', next: 'question' },
         { label: t('Parler de mon projet', 'Talk about my project'), value: 'projet', next: 'besoin', main: true },
@@ -414,7 +440,7 @@
     },
     {
       id: 'au_revoir', type: 'message',
-      say: t('Avec plaisir. Revenez quand vous voulez, ou écrivez-nous sur Instagram : @sablio.fr', 'My pleasure. Come back anytime, or message us on Instagram: @sablio.fr'),
+      say: t('Avec plaisir. Revenez quand vous voulez, ou écrivez-nous sur Instagram : @maisonsablio', 'My pleasure. Come back anytime, or message us on Instagram: @maisonsablio'),
       next: null
     },
 
@@ -532,7 +558,7 @@
       {
         kind: 'instagram',
         label: t('Envoyer sur Instagram', 'Send on Instagram'),
-        url: 'https://ig.me/m/sablio.fr',
+        url: 'https://ig.me/m/maisonsablio',
         message: (IDX !== undefined) ? TR.HANDOFF[IDX] : EN ? 'Hello, I filled in the agent on your website.\n\n'
           + 'Name: {{prenom}}\nBusiness: {{activite}}\nNeed: {{besoin_nom}}\n'
           + 'Already online: {{existant}}\nWhat takes time: {{charge}}\nContact: {{contact}}' : 'Bonjour, j’ai rempli l’agent sur votre site.\n\n'
