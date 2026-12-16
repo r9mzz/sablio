@@ -24,7 +24,7 @@ function son(n,x){if(document.hidden||navigator.userActivation&&!navigator.userA
 const mots=(s,p=30,b=0)=>s.replace(/Maison Sablio/g,'Maison\u00a0Sablio').split(' ').map((m,i)=>`<span class="m" style="animation-delay:${b+i*p}ms">${h(m)} </span>`).join('');
 
 /* ---------- l'agent ---------- */
-let e=0,v=0,jeu=0,agi=false,joue=false,rate=0,vue='plan',survol=false,T=[];
+let e=0,v=0,jeu=0,agi=false,joue=false,rate=0,rateF=0,dernier='',vue='plan',survol=false,T=[];
 const fil=$('#fil'),agent=$('#agent');let Ta=0,tour=0,echanges=[];
 const bas=()=>fil.scrollTop=fil.scrollHeight,long=()=>{if(!agent.classList.contains('long')){fil.innerHTML='';agent.classList.add('long')}},court=()=>agent.classList.remove('long');
 function bulle(){const d=document.createElement('div');d.className='dit';d.innerHTML=`<span class="av">${LOGO}</span><div><small>${h(t('lab'))}</small><p dir="auto"></p></div>`;fil.append(d);while(fil.children.length>24)fil.firstChild.remove();return d}
@@ -52,9 +52,10 @@ function reponse(brut){const q=norme(brut),sujet=B.sujet(q),metier=B.metier(q),c
  if(sujet==='cal'){if(!(e===3&&vue==='plan'))volet('plan',1);return[t('cal')]}
  const i=metier?S.findIndex(s=>s[2]===metier):-1;
  if(metier&&(!sujet||['hi','role','mock','exist','refs'].includes(sujet))){voir(i,1);return[t('trade',t(metier),S[i][1]),[[t('q_'+S[i][3]),demo,1],SUIV()]]}
- if(['cava','bravo','bye','blague'].includes(sujet))return[t(sujet),sujet==='blague'?[PLAN(),ROLE()]:null];
+ if(['cava','bravo','bye','blague'].includes(sujet)){const r=t(dernier===sujet?'hi':sujet);dernier=dernier===sujet?'':sujet;return[r,sujet==='blague'?[PLAN(),ROLE()]:null]}
+ if(!sujet&&B.oui(q)&&q.length<16){if(e!==1)ouvrir(1);return[t('opened')]}
  /* pas compris : jamais deux fois la même phrase de suite */
- if(!sujet){const l=q.trim(),court=l.length<5||!/[aeiouy\u0600-\u06ff]/.test(l),n=rate++;return[t(court?['flou','flou2'][n%2]:['unknown2','unknown3','unknown'][n%3]),n%3===2?[IG(),ROLE(),PRIX()]:[ROLE(),PRIX(),e===0?OUVRE():PLAN()]]}
+ if(!sujet){const l=q.trim(),court=l.length<5||!/[aeiouy\u0600-\u06ff]/.test(l),n=court?rateF++:rate++;return[t(court?['flou','flou2'][n%2]:['unknown2','unknown3','unknown'][n%3]),n%3===2?[IG(),ROLE(),PRIX()]:[ROLE(),PRIX(),e===0?OUVRE():PLAN()]]}
  const p={price:[IG(),ROLE()],mock:e?[IG(),PRIX()]:[OUVRE(),IG()],contact:[IG()],refs:[IG()],isai:[IG(),ROLE()],thanks:null,hi:null}[sujet];
  if(metier)return[t(sujet),[[t('cSee'),()=>voir(i),1],[t('cInsta'),'https://ig.me/m/maisonsablio']]];
  return[t(sujet),p===undefined?[IG(),PRIX(),PLAN()]:p]}
@@ -77,7 +78,7 @@ function place(phase){const W=sc.clientWidth,H=sc.clientHeight,tel=W<700,Lg=Math
   c.classList.toggle('off',!ici);if(!ici)return pose(c,{x:'0px',y:px(H/2-60),r:'0deg',s:.06,z:2,t:'0s'});
   const q=i%PAR,col=q%n,li=Math.floor(q/n);pose(c,{x:px((col-(n-1)/2)*(lg+g)),y:px((li-(r-1)/2)*(hg+g)+(haut-pied)/2),r:'0deg',s:lg/Lg,z:20+q,t:(phase==='etale'?q*.04:0)+'s'})})}
 function etat(n){e=n;sc.dataset.e=n;T.forEach(clearTimeout);T=[];C.forEach((c,i)=>{c.tabIndex=n===1&&Math.floor(i/PAR)===jeu?0:-1;c.classList.toggle('vu',n===2&&i===v);pose(c,{rx:'0deg',ry:'0deg'})});const p=$('#prise');p.tabIndex=n>1?-1:0;p.setAttribute('aria-expanded',n===1);p.setAttribute('aria-label',n?t('fermer'):t('cOpen'))}
-function ouvrir(){stop();survol=false;son('ouvre');jeu=0;etat(1);place('leve');plus(()=>place('etale'),280);onglets($('#styles'),jeu);court();dit(t('opened'))}
+function ouvrir(muet){stop();agi=true;survol=false;son('ouvre');jeu=0;etat(1);place('leve');plus(()=>place('etale'),280);onglets($('#styles'),jeu);if(!muet){court();dit(t('opened'))}}
 function ranger(){son('ferme');survol=false;etat(0);place('leve');plus(()=>place(),360);court();accueil()}
 function style(k){jeu=k;son('clic');etat(1);place('etale');onglets($('#styles'),k)}
 function voir(i,muet){stop();agi=true;joue=!muet;v=(i+S.length)%S.length;jeu=Math.floor(v/PAR);son('zoom');etat(2);place();onglets($('#styles'),jeu);const s=S[v],im=C[v].firstElementChild,gd='img/maquettes/'+s[0]+'.webp';im.loading='eager';if(!im.src.endsWith(gd)){const g=new Image();g.src=gd;g.decode().then(()=>im.src=gd).catch(()=>{})}$('#nom').innerHTML=h(s[1])+` <span>${h(t('concept'))}, ${h(t(s[2]))}</span>`;if(!muet){court();dit(t('shop',s[1]),[[t('q_'+s[3]),demo,1],SUIV()])}}
