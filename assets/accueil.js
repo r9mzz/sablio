@@ -24,7 +24,7 @@ function son(n,x){if(document.hidden||navigator.userActivation&&!navigator.userA
 const mots=(s,p=30,b=0)=>s.replace(/Maison Sablio/g,'Maison\u00a0Sablio').split(' ').map((m,i)=>`<span class="m" style="animation-delay:${b+i*p}ms">${h(m)} </span>`).join('');
 
 /* ---------- l'agent ---------- */
-let e=0,v=0,jeu=0,agi=false,joue=false,vue='plan',survol=false,T=[];
+let e=0,v=0,jeu=0,agi=false,joue=false,rate=0,vue='plan',survol=false,T=[];
 const fil=$('#fil'),agent=$('#agent');let Ta=0,tour=0,echanges=[];
 const bas=()=>fil.scrollTop=fil.scrollHeight,long=()=>{if(!agent.classList.contains('long')){fil.innerHTML='';agent.classList.add('long')}},court=()=>agent.classList.remove('long');
 function bulle(){const d=document.createElement('div');d.className='dit';d.innerHTML=`<span class="av">${LOGO}</span><div><small>${h(t('lab'))}</small><p dir="auto"></p></div>`;fil.append(d);while(fil.children.length>24)fil.firstChild.remove();return d}
@@ -45,14 +45,16 @@ const demo=()=>{joue=true;const ty=S[v][3];scenette(t('q_'+ty),t('a_'+ty),[['�
 /* réponse écrite : rend [texte, propositions] et agit sur la page */
 function reponse(brut){const q=norme(brut),sujet=B.sujet(q),metier=B.metier(q),c=B.creneau(q),site=/ (site|sites|website|web|webseite|sito|sablio|maquet\S*|mockup\S*|agent\S*|موقع|سابليو) /.test(q);
  if(c&&c.k>=0)return reserve(c.j,c.k);
- if(e===2&&joue&&!site&&!['time','own','err','data','exist','langs','refs','not','role','content','mock','where','ig'].includes(sujet)&&!(metier&&metier!==S[v][2])){const ty=S[v][3];if(['thanks','isai','contact'].includes(sujet))return[t(sujet)];
+ if(e===2&&joue&&!site&&!['time','own','err','data','exist','langs','refs','not','role','content','mock','where','ig'].includes(sujet)&&!(metier&&metier!==S[v][2])){const ty=S[v][3];if(['thanks','isai','contact','cava','bye','blague','bravo'].includes(sujet))return[t(sujet)];
   if(sujet==='price')return[t('a_quote'),[SUIV(),PRIX()]];const com=norme(t('q_'+ty)).split(' ').filter(w=>w.length>3&&q.includes(' '+w+' ')).length;if(com>1||sujet==='cal'||c)return[t('a_'+ty),[SUIV(),PLAN()]];
   if(B.oui(q)||brut==='👍')return[t('shopYes'),[PLAN(),SUIV()]];return[t('shopNo'),[SUIV(),IG()]]}
  if(c&&(c.k>=0||sujet==='cal'||e===3))return reserve(c.j,c.k);
  if(sujet==='cal'){if(!(e===3&&vue==='plan'))volet('plan',1);return[t('cal')]}
  const i=metier?S.findIndex(s=>s[2]===metier):-1;
  if(metier&&(!sujet||['hi','role','mock','exist','refs'].includes(sujet))){voir(i,1);return[t('trade',t(metier),S[i][1]),[[t('q_'+S[i][3]),demo,1],SUIV()]]}
- if(!sujet)return[t('unknown'),[IG(),ROLE(),PRIX()]];
+ if(['cava','bravo','bye','blague'].includes(sujet))return[t(sujet),sujet==='blague'?[PLAN(),ROLE()]:null];
+ /* pas compris : jamais deux fois la même phrase de suite */
+ if(!sujet){const l=q.trim(),court=l.length<5||!/[aeiouy\u0600-\u06ff]/.test(l),n=rate++;return[t(court?['flou','flou2'][n%2]:['unknown2','unknown3','unknown'][n%3]),n%3===2?[IG(),ROLE(),PRIX()]:[ROLE(),PRIX(),e===0?OUVRE():PLAN()]]}
  const p={price:[IG(),ROLE()],mock:e?[IG(),PRIX()]:[OUVRE(),IG()],contact:[IG()],refs:[IG()],isai:[IG(),ROLE()],thanks:null,hi:null}[sujet];
  if(metier)return[t(sujet),[[t('cSee'),()=>voir(i),1],[t('cInsta'),'https://ig.me/m/maisonsablio']]];
  return[t(sujet),p===undefined?[IG(),PRIX(),PLAN()]:p]}
