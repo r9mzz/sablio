@@ -74,7 +74,7 @@ body>header{position:fixed;inset:0 0 auto;display:flex;align-items:center;justif
 #grand .ctl{display:flex;gap:8px;align-items:center}
 #fermer{position:absolute;top:20px;right:20px}
 /* agent : sur un vrai site */
-.ag{display:grid;grid-template-columns:minmax(280px,.72fr) 1.5fr;gap:clamp(30px,5vw,80px);align-items:center}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);align-items:end}.ag .ecran{grid-column:1/-1;margin-top:clamp(24px,4vh,40px);width:100%;max-width:1120px;justify-self:center}
 .ag h2{font-size:clamp(38px,4.6vw,76px)}
 .choix{display:inline-flex;gap:4px;padding:5px;margin-top:30px;border-radius:999px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff14;position:relative}
 .choix button{position:relative;z-index:1;height:40px;padding:0 16px;border-radius:999px;font-size:15px;color:#c9c9c5;transition:color .4s}
@@ -84,11 +84,11 @@ body>header{position:fixed;inset:0 0 auto;display:flex;align-items:center;justif
 .url{padding:3px 14px;border-radius:999px;background:#ffffff0f;font-size:13px;color:var(--gris)}
 .site{position:relative;aspect-ratio:16/9}.site img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--doux)}.site img.on{opacity:1}
 .site:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 40%,#00000059)}
-.widget{position:absolute;right:18px;bottom:18px;width:min(330px,46%);border-radius:20px;background:#f7f7f4;color:#111;box-shadow:0 30px 80px -20px #000,0 0 0 1px #0000000f;overflow:hidden;z-index:2;text-transform:none}
+.widget{position:absolute;right:22px;bottom:22px;width:300px;border-radius:20px;background:#f7f7f4;color:#111;box-shadow:0 30px 80px -20px #000,0 0 0 1px #0000000f;overflow:hidden;z-index:2;text-transform:none}
 .wtete{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #0000000f}
 .wtete .av{width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
 .wtete b{display:block;font-weight:600;font-size:14px;line-height:1.2}.wtete small{display:flex;align-items:center;gap:5px;font-size:12px;color:#77776f}.wtete small:before{content:"";width:6px;height:6px;border-radius:50%;background:#111}
-.wfil{display:flex;flex-direction:column;gap:6px;padding:12px 14px;height:286px;justify-content:flex-end;overflow:hidden}
+.wfil{display:flex;flex-direction:column;gap:6px;padding:12px 14px;height:270px;justify-content:flex-end;overflow:hidden}
 .m{max-width:84%;padding:8px 12px;border-radius:16px;font-size:13.5px;line-height:1.36;animation:entre .5s var(--doux) both}
 .m.cl{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:5px}.m.ag{align-self:flex-start;background:#e9e9e4;border-bottom-left-radius:5px}
 .m.pts{display:flex;gap:4px;padding:12px 14px}.m.pts i{width:6px;height:6px;border-radius:50%;background:#8a8a84;animation:saut .5s ease-in-out infinite alternate}.m.pts i:nth-child(2){animation-delay:.15s}.m.pts i:nth-child(3){animation-delay:.3s}
@@ -127,8 +127,8 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--pa
 
 <section class="bloc" id="agent">
  <div class="ag">
-  <div><h2 class="monte">imaginez-le sur votre site.</h2>
-   <p class="chapo monte">un client écrit, à minuit ou en plein rush. votre agent répond tout de suite, réserve et renseigne. ce qu’il ne sait pas, il vous le passe.</p>
+  <h2 class="monte">imaginez-le sur votre site.</h2>
+  <div><p class="chapo monte">un client écrit, à minuit ou en plein rush. votre agent répond tout de suite, réserve et renseigne. ce qu’il ne sait pas, il vous le passe.</p>
    <div class="choix monte" role="tablist" id="choix"><i></i></div>
    <p class="note">démonstration sur nos maquettes.</p></div>
   <div class="ecran monte"><div class="barre"><span class="url" id="url"></span></div><div class="site" id="site"></div>
@@ -160,7 +160,7 @@ if(gl){
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 /* le sablier : verre, cadre, sable qui coule (repris de la page immersive) */
 const SCENE=`precision highp float;
-uniform vec2 R;uniform float T,A,YAW,PITCH,FLIP,OFF,ZOOM,OY;
+uniform vec2 R;uniform float T,A,YAW,PITCH,FLIP,OFF,ZOOM,OY,PH,MS;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float sel,phase;
 vec3 obj(vec3 p){p.xz*=rot(-YAW);p.yz*=rot(-PITCH);p.xy*=rot(-FLIP);return p;}
@@ -168,7 +168,7 @@ float verre(vec3 q){float s=clamp(abs(q.y)/1.15,0.,1.);float r=.075+.58*pow(sin(
 float cadre(vec3 q){vec2 c=vec2(length(q.xz)-.8,abs(abs(q.y)-1.22)-.055);float pl=min(max(c.x,c.y),0.)+length(max(c,0.))-.015;
  float a=atan(q.z,q.x),sec=2.0944;a=mod(a+sec*.5,sec)-sec*.5;vec2 xz=vec2(cos(a),sin(a))*length(q.xz);
  float rr=.04+.014*sin(q.y*14.)+.02*smoothstep(.9,1.2,abs(q.y));float pi=max(length(xz-vec2(.71,0.))-rr,abs(q.y)-1.2);return min(pl,pi);}
-float sable(vec3 q){vec3 s=q;float f=phase;if(cos(FLIP)<0.){s.y=-s.y;}
+float sable(vec3 q){vec3 s=q;float f=phase;s.y*=MS;
  float hT=.92*(1.-f),hB=.06+.78*f,lT=.06+hT*.92,lB=-1.15+hB;float g=verre(s)+.025;float rr=length(s.xz);
  float bas=max(g,s.y-(lB+.16*(1.-smoothstep(0.,.62,rr))));float haut=max(max(g,s.y-(lT-.14*exp(-rr*7.))),.04-s.y);
  float fil=hT>.02?max(length(s.xz)-.013,abs(s.y-(lB+.06)*.5)-(.06-lB)*.5):9.;return min(min(bas,haut),fil);}
@@ -176,7 +176,7 @@ float carte(vec3 p){vec3 q=obj(p);float c=cadre(q),s=sable(q);sel=c<s?1.:2.;retu
 float coque(vec3 p){return abs(verre(obj(p)))-.008;}
 vec3 nrm(vec3 p){vec2 e=vec2(.002,0);return normalize(vec3(carte(p+e.xyy)-carte(p-e.xyy),carte(p+e.yxy)-carte(p-e.yxy),carte(p+e.yyx)-carte(p-e.yyx)));}
 vec3 nrmv(vec3 p){vec2 e=vec2(.002,0);return normalize(vec3(coque(p+e.xyy)-coque(p-e.xyy),coque(p+e.yxy)-coque(p-e.yxy),coque(p+e.yyx)-coque(p-e.yyx)));}
-void main(){vec2 u=gl_FragCoord.xy/R*2.-1.;u.x*=A;u.x-=OFF;u.y-=OY;phase=fract(T/22.);
+void main(){vec2 u=gl_FragCoord.xy/R*2.-1.;u.x*=A;u.x-=OFF;u.y-=OY;phase=PH;
  vec3 ro=vec3(0,0,4.6*ZOOM),rd=normalize(vec3(u,-2.3));
  float t=0.,d;float m=0.;for(int i=0;i<80;i++){d=carte(ro+rd*t);if(d<.002||t>9.)break;t+=d;}m=sel;
  float tv=0.;for(int i=0;i<60;i++){float dv=coque(ro+rd*tv);if(dv<.002||tv>9.)break;tv+=dv;}
@@ -208,7 +208,7 @@ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShade
 const prog=fs=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);return p};
 const P1=prog(SCENE),P2=prog(FS);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const U=(p,n)=>gl.getUniformLocation(p,n),u1={},u2={};['R','T','A','YAW','PITCH','FLIP','OFF','ZOOM','OY'].forEach(n=>u1[n]=U(P1,n));['P','C','T','N','EV','DPR','HO','G','S','TR','OD'].forEach(n=>u2[n]=U(P2,n));
+const U=(p,n)=>gl.getUniformLocation(p,n),u1={},u2={};['R','T','A','YAW','PITCH','FLIP','OFF','ZOOM','OY','PH','MS'].forEach(n=>u1[n]=U(P1,n));['P','C','T','N','EV','DPR','HO','G','S','TR','OD'].forEach(n=>u2[n]=U(P2,n));
 const tex=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));return t};
 const tG=tex(),tS=tex(),fb=gl.createFramebuffer();
 let d=1,pw=7,ph=13,cols=1,rows=1;
@@ -224,11 +224,14 @@ function image(now){const T=calme?6:(now-t0)/1000,H=innerHeight;regle();
  for(let i=0;i<NT;i++){const p=trace[i];TRb[i*3]=p?p.x:-1e4;TRb[i*3+1]=p?H-p.y:-1e4;TRb[i*3+2]=p?Math.min(1,(now-p.t)/550):1}
  for(let i=0;i<NW;i++){const o=ondes[i];ODb[i*4]=o?o.x:0;ODb[i*4+1]=o?H-o.y:0;ODb[i*4+2]=o&&now>=o.t?(now-o.t)/1000:-1;ODb[i*4+3]=o?o.s:0}
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,cols,rows);gl.useProgram(P1);gl.uniform2f(u1.R,cols,rows);gl.uniform1f(u1.T,T);gl.uniform1f(u1.A,innerWidth/innerHeight);
- gl.uniform1f(u1.YAW,etat.yaw+(calme?0:T*.18));gl.uniform1f(u1.PITCH,etat.pitch);gl.uniform1f(u1.FLIP,etat.flip);gl.uniform1f(u1.OFF,etat.off);gl.uniform1f(u1.ZOOM,etat.zoom);gl.uniform1f(u1.OY,etat.oy);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.uniform1f(u1.YAW,etat.yaw+(calme?0:T*.18));gl.uniform1f(u1.PITCH,etat.pitch);sablier(now);gl.uniform1f(u1.FLIP,etat.flip+tourne);gl.uniform1f(u1.PH,phase);gl.uniform1f(u1.MS,sens*(Math.cos(etat.flip)<0?-1:1));gl.uniform1f(u1.OFF,etat.off);gl.uniform1f(u1.ZOOM,etat.zoom);gl.uniform1f(u1.OY,etat.oy);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(P2);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tG);gl.uniform1i(u2.G,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tS);gl.uniform1i(u2.S,1);
  gl.uniform2f(u2.P,pw,ph);gl.uniform2f(u2.C,cols,rows);gl.uniform1f(u2.T,T);gl.uniform1f(u2.N,CAR.length);gl.uniform1f(u2.EV,calme?0:eveil);gl.uniform1f(u2.DPR,d);gl.uniform1f(u2.HO,etat.op);
  gl.uniform3fv(u2.TR,TRb);gl.uniform4fv(u2.OD,ODb);gl.drawArrays(gl.TRIANGLES,0,3)}
+/* 20 s d'écoulement, puis le sablier se retourne (1,8 s) au lieu de repartir d'un coup */
+let phase=.5,tourne=0,sens=1,cycle=performance.now(),base0=0;
+function sablier(now){if(calme){phase=.5;return}const e=(now-cycle)/1000;if(e<20){phase=e/20;tourne=base0}else if(e<21.8){phase=1;const k=(e-20)/1.8,v=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;tourne=base0+Math.PI*v}else{base0+=Math.PI;tourne=base0;sens=-sens;phase=0;cycle=now}}
 function boucle(now){requestAnimationFrame(boucle);if(!vis||now-der<30)return;der=now;image(now)}
 if(calme){image(0);addEventListener('scroll',()=>image(0),{passive:true})}else requestAnimationFrame(boucle);
 }
@@ -246,7 +249,7 @@ if(!calme){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
   if(scrollY<innerHeight*.5)bonus+=Math.PI},{passive:true});}
 
 /* ===== maquettes : le dossier, puis la table libre ===== */
-const LISTE=[['p-casa-teca','casa teca','hôtel'],['s-bloom-corner','bloom corner','fleuriste'],['p-hand-flour','hand & flour','boulangerie'],['p-night-garden','night garden','fleuriste'],['n-osteria-bruna','osteria bruna','restaurant'],['p-greenhouse-cafe','greenhouse café','café'],['p-riad-lune','riad lune','riad'],['s-flowfix','flowfix','plombier'],['p-brick-blade','brick & blade','barbier'],['p-slow-pour','slow pour','café'],['p-maison-claire','maison claire','hôtel'],['p-petal-studio','petal studio','fleuriste']];
+const LISTE=[['n-nero-assoluto','nero assoluto','parfum'],['e-lumo','lumo','luminaires'],['n-osteria-bruna','osteria bruna','restaurant'],['p-brasa','brasa','pizzeria'],['e-forme','forme','mobilier'],['n-lume','lume','restaurant'],['p-riad-lune','riad lune','riad'],['e-solea','solea','lunettes'],['p-maison-fauve','maison fauve','parfumerie'],['n-pasticceria-aurora','pasticceria aurora','pâtisserie'],['p-sel','sel','restaurant'],['e-alto','alto','location de bateaux']];
 const table=$('#table'),dossier=$('#dossier');
 LISTE.forEach(([f,n,m],i)=>table.insertAdjacentHTML('beforeend',`<figure class="carte" tabindex="0" role="button" aria-label="voir la maquette ${n}, ${m}" data-i="${i}"><img src="img/maquettes/${f}.webp" alt="" loading="${i<6?'eager':'lazy'}" decoding="async" draggable="false"><figcaption>${n}</figcaption></figure>`));
 const cartes=$$('.carte');let ouvert=false,zmax=20,cw=300;
