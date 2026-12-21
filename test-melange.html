@@ -99,15 +99,7 @@ html{background:#f4f4f1}
 /* l'agent en carte claire, comme la démo de glyphe */
 .boite{border-radius:26px!important;background:#fff!important;box-shadow:0 0 0 1px #00000012,0 30px 80px -34px #0005!important}
 .chips .fort{background:#0d0d0c!important;color:#fff!important}
-@media(min-width:960px){
- .scene{--px:clamp(150px,17vw,300px);--pdy:10px}
- .tete{inset:auto auto auto clamp(28px,6vw,100px)!important;top:calc(50% - 170px)!important;width:min(42vw,620px);text-align:left!important}
- .tete .p{margin:30px 0 0!important;justify-content:flex-start}
- .agent{margin-left:clamp(16px,6vw,100px)!important;margin-right:auto!important;width:min(520px,42vw)!important}
-}
-.asab{float:right;margin:0 0 12px 18px;font:500 13px/1.05 "JetBrains Mono",ui-monospace,monospace;color:var(--ink,#111);opacity:.85;white-space:pre}
-.vc .soir b,.vc .soir span{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em}
-@media(max-width:700px){.asab{float:none;margin:0 auto 14px;display:block;width:max-content;font-size:11px}}
+@media(min-width:701px){.scene{--pdy:44px}.pilule{--py:104px}#h1{font-size:clamp(34px,3.4vw,54px)!important}.tete .p{margin-top:20px!important}}
 @media(max-width:700px){.scene{--pdy:56px}.pilule{--py:80px;height:42px}#h1{font-size:31px!important;line-height:1.06!important}.tete .p{margin-top:16px!important}.scene[data-e="0"] .c{transform:translate(calc(sin(var(--i)*2.1)*10px),calc(cos(var(--i)*1.7)*6px - 10px + var(--pdy,0px))) rotate(calc(sin(var(--i)*2.9)*7deg)) scale(calc(var(--s)*1.15))}}
 </style><script src="assets/textes.js?v=mxuhbpze"></script><style>
 /* version blanche (test-accueil-blanc) : champ de caractères noirs sur blanc, gris neutres */
@@ -241,4 +233,9 @@ function dessin(p,k){const L=[],c=10;L.push(' '+'_'.repeat(19)+' ');
 function pose(){const vh=document.getElementById('vh');if(!vc.firstElementChild||vc.querySelector('.asab,.q')||(vh&&vh.className==='ong'))return;const pre=document.createElement('pre');pre.className='asab';pre.setAttribute('aria-hidden','true');vc.prepend(pre);
  let t0=performance.now(),k=0;const pas=()=>{if(!pre.isConnected)return;const p=calme?.5:((performance.now()-t0)/14000)%1;pre.textContent=dessin(p,k++);if(!calme)setTimeout(pas,160)};pas()}
 new MutationObserver(pose).observe(vc,{childList:true})})();</script>
+<script>(()=>{const ch=document.querySelector('#saisie input,#saisie textarea,.agent input,.agent textarea');if(!ch||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const Q=['vous avez de la place ce soir ?','c’est combien, un site ?','vous livrez à domicile ?','je peux réserver pour samedi ?','vous êtes ouverts dimanche ?'];
+const base=ch.placeholder;let q=0,n=0,sens=1,stop=false;ch.addEventListener('focus',()=>{stop=true;ch.placeholder=base});ch.addEventListener('blur',()=>{if(!ch.value){stop=false;setTimeout(pas,800)}});
+function pas(){if(stop)return;const t=Q[q];n+=sens;ch.placeholder=t.slice(0,n)+(sens>0?'▌':'');let d=sens>0?55+Math.random()*60:22;if(sens>0&&n>=t.length){sens=-1;d=1800}else if(sens<0&&n<=0){sens=1;q=(q+1)%Q.length;d=500}setTimeout(pas,d)}
+setTimeout(pas,2600)})();</script>
 </body></html>
