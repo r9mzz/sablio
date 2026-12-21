@@ -139,6 +139,10 @@ body:has(.agent.long) .tete{opacity:0;transform:translateY(-16px);pointer-events
 body:has(.agent.long) .scene{--pk:.72;--pdy:-80px;--py:58px}
 .agent.long .fil{max-height:min(230px,28dvh)!important}
 @media(max-width:700px){body:has(.agent.long) .scene{--pk:.7;--pdy:-134px;--py:70px}.agent.long .fil{max-height:min(220px,30dvh)!important}}
+
+/* téléphone : le sablier passe sous le titre, qui garde un fond clair et flou */
+.tete{isolation:isolate}.tete:before{content:"";position:absolute;inset:-22px -20px -8px;z-index:-1;background:#f3f3f0;opacity:.94;filter:blur(14px);pointer-events:none}
+@media(max-width:700px){#h1 b{color:#63605d}}
 </style></head><body><canvas id="fond" aria-hidden="true"></canvas>
 <nav><a class="logo" href="./"><svg aria-hidden="true" viewBox="0 0 28 36"><path fill="currentColor" d="M0 0h28L14.800 18 28 36H0l13.200-18z"/></svg> maison sablio</a><div class="ics"><a class="ic" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,32H80A48,48,0,0,0,32,80v96a48,48,0,0,0,48,48h96a48,48,0,0,0,48-48V80A48,48,0,0,0,176,32ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm64-84a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></a><button class="ic" id="lb" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg><span></span></button><button class="ic" id="mb" aria-expanded="false" aria-controls="menu"><span style="--d:-3.500px;--a:45deg"></span><span style="--d:3.500px;--a:-45deg"></span></button></div><div class="menu" id="menu"></div></nav>
 <main class="scene" id="scene" data-e="0">
@@ -242,7 +246,7 @@ if(calme){image(0);addEventListener('scroll',()=>image(0),{passive:true})}else r
 /* où est le sablier : à droite du dossier, il suit la souris ; plus discret quand le dossier est ouvert */
 const portable=()=>innerWidth<900||innerWidth/innerHeight<1.3;
 function regle(){const A=innerWidth/innerHeight,sc=document.getElementById('scene'),e=sc?+sc.dataset.e:0;
- cible.yaw=mx*.6;cible.pitch=my*.25;cible.flip=bonus;cible.off=portable()?0:Math.min(1.32,A*.8);cible.zoom=portable()?1.25:1.05;cible.oy=portable()?.15:0;cible.op=e?.16:portable()?.55:1}
+ cible.yaw=mx*.6;cible.pitch=my*.25;cible.flip=bonus;cible.off=portable()?0:Math.min(1.32,A*.72);cible.zoom=portable()?1.4:1.05;cible.oy=portable()?-.19:0;cible.op=e?.16:portable()?.55:1}
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
 if(!calme){addEventListener('pointermove',e=>{const now=performance.now();derMv=now;if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){sx=e.clientX;sy=e.clientY;trace.unshift({x:sx,y:sy,t:now});trace.length=Math.min(trace.length,NT)}},{passive:true});
  addEventListener('pointerdown',e=>{if(e.target.closest('input,.volet,.menu'))return;const now=performance.now(),s=Math.random();ondes.unshift({x:e.clientX,y:e.clientY,t:now,s},{x:e.clientX,y:e.clientY,t:now+300,s:s+.5});ondes.length=Math.min(ondes.length,NW);
@@ -252,7 +256,9 @@ if(!calme){addEventListener('pointermove',e=>{const now=performance.now();derMv=
 
 })();
 </script><script>(()=>{const sc=document.getElementById('scene'),p=document.getElementById('prise');if(!sc||!p)return;
-const b=document.createElement('button');b.type='button';b.className='pilule';b.innerHTML='voir les maquettes<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>';
+const b=document.createElement('button');b.type='button';b.className='pilule';b.innerHTML='<span></span><i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>';
+const V={en:'see the mockups',fr:'voir les maquettes',es:'ver las maquetas',de:'Entwürfe ansehen',it:'vedi i mockup',pt:'ver as maquetes',nl:'bekijk de ontwerpen',ar:'شاهد النماذج'};
+const mot=()=>{b.firstChild.textContent=V[document.documentElement.lang]||V.en};new MutationObserver(mot).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});mot();
 b.addEventListener('click',()=>p.click());sc.appendChild(b)})();</script>
 <script>(()=>{const vc=document.getElementById('vc');if(!vc)return;const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function dessin(p,k){const L=[],c=10;L.push(' '+'_'.repeat(19)+' ');
@@ -264,11 +270,18 @@ function pose(){const vh=document.getElementById('vh');if(!vc.firstElementChild|
  let t0=performance.now(),k=0;const pas=()=>{if(!pre.isConnected)return;const p=calme?.5:((performance.now()-t0)/14000)%1;pre.textContent=dessin(p,k++);if(!calme)setTimeout(pas,160)};pas()}
 new MutationObserver(pose).observe(vc,{childList:true})})();</script>
 <script>(()=>{const ch=document.querySelector('#saisie input,#saisie textarea,.agent input,.agent textarea');if(!ch||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const Q=['vous avez de la place ce soir ?','c’est combien, un site ?','vous livrez à domicile ?','je peux réserver pour samedi ?','vous êtes ouverts dimanche ?'];
-const base=ch.placeholder;let q=0,n=0,sens=1,stop=false;ch.addEventListener('focus',()=>{stop=true;ch.placeholder=base});ch.addEventListener('blur',()=>{if(!ch.value){stop=false;setTimeout(pas,800)}});
-function pas(){if(stop)return;const t=Q[q];n+=sens;ch.placeholder=t.slice(0,n)+(sens>0?'▌':'');let d=sens>0?55+Math.random()*60:22;if(sens>0&&n>=t.length){sens=-1;d=1800}else if(sens<0&&n<=0){sens=1;q=(q+1)%Q.length;d=500}setTimeout(pas,d)}
+const X={fr:['vous avez de la place ce soir ?','c’est combien, un site ?','vous livrez à domicile ?','je peux réserver pour samedi ?','vous êtes ouverts dimanche ?'],
+en:['any room tonight?','how much is a website?','do you deliver?','can I book for Saturday?','are you open on Sunday?'],
+es:['¿tenéis sitio esta noche?','¿cuánto cuesta una web?','¿hacéis envíos a domicilio?','¿puedo reservar para el sábado?','¿abrís el domingo?'],
+de:['haben Sie heute Abend Platz?','was kostet eine Website?','liefern Sie nach Hause?','kann ich für Samstag buchen?','haben Sie sonntags geöffnet?'],
+it:['avete posto stasera?','quanto costa un sito?','consegnate a domicilio?','posso prenotare per sabato?','siete aperti la domenica?'],
+pt:['têm lugar esta noite?','quanto custa um site?','fazem entregas?','posso reservar para sábado?','estão abertos ao domingo?'],
+nl:['is er vanavond plek?','wat kost een website?','bezorgen jullie thuis?','kan ik reserveren voor zaterdag?','zijn jullie zondag open?'],
+ar:['هل لديكم مكان هذا المساء؟','كم سعر الموقع؟','هل توصلون إلى المنزل؟','هل يمكنني الحجز ليوم السبت؟','هل تفتحون يوم الأحد؟']};
+let base=ch.placeholder;new MutationObserver(()=>{const t=(window.TEXTES[document.documentElement.lang]||{}).ph;if(t)base=t;n=0;sens=1}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});let q=0,n=0,sens=1,stop=false;ch.addEventListener('focus',()=>{stop=true;ch.placeholder=base});ch.addEventListener('blur',()=>{if(!ch.value){stop=false;setTimeout(pas,800)}});
+function pas(){if(stop)return;const Q=X[document.documentElement.lang]||X.en,t=Q[q];n=Math.min(n+sens,t.length);ch.placeholder=t.slice(0,n)+(sens>0?'▌':'');let d=sens>0?55+Math.random()*60:22;if(sens>0&&n>=t.length){sens=-1;d=1800}else if(sens<0&&n<=0){sens=1;q=(q+1)%Q.length;d=500}setTimeout(pas,d)}
 setTimeout(pas,2600)})();</script>
-<script>(()=>{const T={fr:['des sites pour tous','et un agent qui répond.'],en:['websites for everyone','and an agent that replies.']};
+<script>(()=>{const T={fr:['des sites pour tous','et un agent qui répond.'],en:['websites for everyone','and an agent that replies.'],es:['webs para todos','y un agente responde.'],de:['Websites für alle','und ein Agent antwortet.'],it:['siti per tutti','e un agente che risponde.'],pt:['sites para todos','e um agente responde.'],nl:['websites voor iedereen','en een agent antwoordt.'],ar:['مواقع للجميع','ووكيل يرد على زبائنك.']};
 const h=document.getElementById('h1');if(!h)return;let moi=false;
 function fixe(){const l=(document.documentElement.lang||'fr').slice(0,2),t=T[l];if(!t)return;const v=t[0]+'<b>'+t[1]+'</b>';if(h.innerHTML===v)return;moi=true;h.innerHTML=v;h.setAttribute('aria-label',t[0]+' '+t[1]);moi=false}
 new MutationObserver(()=>{if(!moi)fixe()}).observe(h,{childList:true,subtree:true,characterData:true});fixe()})();</script>
