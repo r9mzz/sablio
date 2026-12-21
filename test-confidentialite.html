@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f4f2"><meta name="robots" content="noindex">
+<title>Maison Sablio</title><link rel="icon" href="img/marque.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#f4f4f2;--encre:#0d0d0c;--gris:#63605d;--trait:#0d0d0c14;--vif:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{background:var(--papier);-webkit-text-size-adjust:100%}body{min-height:100vh;padding:84px 12px 12px;color:var(--encre);font:400 17px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.015em;text-transform:lowercase;-webkit-font-smoothing:antialiased}[lang=ar] body,[lang=ar] :is(h1,h2){letter-spacing:0!important}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--encre);outline-offset:3px}svg{display:block;flex:none}.tr{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#fond{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1}
+/* en haut : le nom, la langue, le menu (qui devient la croix) */
+.barre{position:absolute;z-index:60;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 28px 0}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-size:18px;font-weight:500;letter-spacing:-.035em}.logo svg{height:23px;transition:rotate .9s var(--vif)}
+.ics{display:flex;gap:6px}.rond{position:relative;display:grid;place-items:center;min-width:44px;height:44px;border-radius:99px;transition:background .3s,color .3s}.rond svg{width:18px;height:18px}
+#lb{grid-auto-flow:column;gap:6px;padding:0 12px;font-size:15px}
+#mb i{grid-area:1/1;width:18px;height:1.700px;border-radius:2px;background:currentColor;translate:0 var(--d);transition:translate .4s var(--vif),rotate .5s var(--vif)}.croix #mb i{translate:0 0;rotate:var(--a)}
+.rond[aria-expanded=true],.croix #mb{background:var(--encre);color:#fff}
+
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}#lb:focus-within{outline:2px solid var(--encre);outline-offset:3px}
+main{max-width:720px;margin:0 auto;padding:44px 48px 40px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px #0d0d0c0d,0 30px 60px -34px #0d0d0c80}
+h1{font-weight:500;font-size:46px;line-height:1.05;letter-spacing:-.055em}.maj{margin-top:10px;color:var(--gris);font-size:15px}
+h2{margin-top:30px;padding-top:24px;border-top:1px solid var(--trait);font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.04em}main p{margin-top:10px;color:var(--gris);text-wrap:pretty}main p.intro{margin-top:26px;color:var(--encre)}main p a,nav a{border-bottom:1px solid #0d0d0c33}nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:34px;padding-top:20px;border-top:1px solid var(--trait);color:var(--gris);font-size:15px}nav a{padding:8px 0}
+@media(hover:hover){.logo:hover svg{rotate:180deg}.rond:hover{background:#0d0d0c0f}#x:hover{background:var(--encre)}main a:hover{color:var(--encre);border-color:currentColor}}
+@media(max-width:699px){body{padding-top:66px;font-size:16px}.barre{padding:12px 16px 0}.logo{font-size:17px;gap:9px}.logo svg{height:20px}.rond{min-width:42px;height:42px}#lb{padding:0 10px;font-size:14px}main{padding:26px 20px 24px}h1{font-size:34px}h2{font-size:19px;margin-top:24px;padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body class="croix"><canvas id="fond" aria-hidden="true"></canvas>
+<header class="barre"><a class="logo" href="test-revue.html"><svg aria-hidden="true" viewBox="0 0 28 36"><path fill="currentColor" d="M0 0h28L14.800 18 28 36H0l13.200-18z"/></svg>maison sablio</a><div class="ics"><label class="rond" id="lb"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10h15M10 2.500c5 5 5 10 0 15M10 2.500c-5 5-5 10 0 15"/></svg><span>en</span><select><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="ar">العربية</option></select></label><a class="rond" id="x" href="test-revue.html" style="background:var(--encre);color:#fff"><svg class="tr" aria-hidden="true" viewBox="0 0 18 18"><path d="M3.500 3.500l11 11M14.500 3.500l-11 11"/></svg></a></div></header>
+<main lang="en">
+<h1>Privacy</h1><p class="maj">Last updated: 22 December 2026</p>
+<p class="intro">Maison Sablio collects as little data as possible. Here is what happens when you visit this site.</p>
+<h2>What the site does not do</h2><p>No advertising cookies, no audience tracking, no account to create.</p>
+<h2>The agent</h2><p>The agent runs entirely in your browser: what you write to it is not sent to any server. The conversation stays in the tab and disappears when you close it. Only the language you choose is kept on your device.</p><p>A message only reaches us if you send it to us yourself on Instagram. It is then handled by Instagram (Meta) under its own rules.</p>
+<h2>What we receive, and why</h2><p>If you write to us, we receive what you send (first name, shop, need, contact). We only use it to reply and prepare a quote. We never sell it or pass it on.</p><p>We keep it for three years after our last exchange, then delete it. If you become a client, invoices are kept for the period required by law.</p>
+<h2>Third-party services</h2><p>Fonts are loaded from Google Fonts, so Google receives your device’s IP address. The site is hosted on GitHub Pages, which may keep technical connection logs.</p>
+<h2>Your rights</h2><p>You can ask to see, correct or delete the data you sent us by writing to us on <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a>. You can also contact the French data protection authority (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) or your local one.</p>
+<nav><a href="test-revue.html">Home</a><a href="test-mentions-legales.html">Legal notice</a></nav>
+</main>
+<main lang="fr" hidden>
+<h1>Confidentialité</h1><p class="maj">Mise à jour : 22 décembre 2026</p>
+<p class="intro">Maison Sablio collecte le moins de données possible. Voici ce qui se passe quand vous visitez ce site.</p>
+<h2>Ce que le site ne fait pas</h2><p>Pas de cookie publicitaire, pas d’outil de mesure d’audience, pas de compte à créer.</p>
+<h2>L’agent</h2><p>L’agent fonctionne entièrement dans votre navigateur : ce que vous lui écrivez n’est envoyé à aucun serveur. La conversation reste dans l’onglet et disparaît quand vous le fermez. Seule la langue choisie est gardée sur votre appareil.</p><p>Un message ne nous parvient que si vous nous l’envoyez vous-même sur Instagram. Il est alors traité par Instagram (Meta) selon ses propres règles.</p>
+<h2>Ce que nous recevons, et pourquoi</h2><p>Si vous nous écrivez, nous recevons ce que vous nous envoyez (prénom, commerce, besoin, moyen de contact). Nous l’utilisons uniquement pour vous répondre et préparer un devis. Nous ne le vendons ni ne le transmettons à personne.</p><p>Nous le gardons trois ans après notre dernier échange, puis nous le supprimons. Si vous devenez client, les factures sont conservées le temps prévu par la loi.</p>
+<h2>Services tiers</h2><p>Les polices d’écriture sont chargées depuis Google Fonts : Google reçoit alors l’adresse IP de votre appareil. Le site est hébergé par GitHub Pages, qui peut garder des journaux techniques de connexion.</p>
+<h2>Vos droits</h2><p>Vous pouvez demander à voir, corriger ou supprimer les données que vous nous avez envoyées, en nous écrivant sur <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a>. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+<nav><a href="test-revue.html">Accueil</a><a href="test-mentions-legales.html">Mentions légales</a></nav>
+</main>
+<main lang="es" hidden>
+<h1>Privacidad</h1><p class="maj">Actualizado: 22 de diciembre de 2026</p>
+<p class="intro">Maison Sablio recoge los mínimos datos posibles. Esto es lo que pasa cuando visitas este sitio.</p>
+<h2>Lo que el sitio no hace</h2><p>Sin cookies publicitarias, sin medición de audiencia, sin cuentas que crear.</p>
+<h2>El agente</h2><p>El agente funciona por completo en tu navegador: lo que le escribes no se envía a ningún servidor. La conversación se queda en la pestaña y desaparece al cerrarla. Solo se guarda en tu dispositivo el idioma que eliges.</p><p>Un mensaje solo nos llega si nos lo envías tú por Instagram. Entonces lo trata Instagram (Meta) según sus propias normas.</p>
+<h2>Lo que recibimos y por qué</h2><p>Si nos escribes, recibimos lo que nos envías (nombre, comercio, necesidad, contacto). Solo lo usamos para responderte y preparar un presupuesto. No lo vendemos ni lo cedemos.</p><p>Lo guardamos tres años después de nuestro último intercambio y luego lo borramos. Si te haces cliente, las facturas se guardan el tiempo que exige la ley.</p>
+<h2>Servicios de terceros</h2><p>Las fuentes se cargan desde Google Fonts: Google recibe la dirección IP de tu dispositivo. El sitio está alojado en GitHub Pages, que puede guardar registros técnicos de conexión.</p>
+<h2>Tus derechos</h2><p>Puedes pedir ver, corregir o borrar los datos que nos enviaste escribiéndonos por <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a>. También puedes acudir a la autoridad de protección de datos francesa (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) o a la de tu país.</p>
+<nav><a href="test-revue.html">Inicio</a><a href="test-mentions-legales.html">Aviso legal</a></nav>
+</main>
+<main lang="de" hidden>
+<h1>Datenschutz</h1><p class="maj">Stand: 22. Dezember 2026</p>
+<p class="intro">Maison Sablio erhebt so wenige Daten wie möglich. Das passiert, wenn Sie diese Website besuchen.</p>
+<h2>Was die Website nicht macht</h2><p>Keine Werbe-Cookies, keine Reichweitenmessung, kein Konto zum Anlegen.</p>
+<h2>Der Agent</h2><p>Der Agent läuft vollständig in Ihrem Browser: Was Sie ihm schreiben, wird an keinen Server gesendet. Das Gespräch bleibt im Tab und verschwindet, wenn Sie ihn schließen. Nur die gewählte Sprache wird auf Ihrem Gerät gespeichert.</p><p>Eine Nachricht erreicht uns nur, wenn Sie sie uns selbst auf Instagram senden. Dort wird sie von Instagram (Meta) nach dessen Regeln verarbeitet.</p>
+<h2>Was wir erhalten, und warum</h2><p>Wenn Sie uns schreiben, erhalten wir, was Sie senden (Vorname, Geschäft, Anliegen, Kontakt). Wir nutzen es nur, um zu antworten und ein Angebot zu erstellen. Wir verkaufen es nicht und geben es nicht weiter.</p><p>Wir bewahren es drei Jahre nach unserem letzten Austausch auf und löschen es dann. Werden Sie Kunde, bewahren wir Rechnungen so lange auf, wie es das Gesetz verlangt.</p>
+<h2>Dienste Dritter</h2><p>Die Schriften werden von Google Fonts geladen: Google erhält dabei die IP-Adresse Ihres Geräts. Die Website wird bei GitHub Pages gehostet, das technische Verbindungsprotokolle speichern kann.</p>
+<h2>Ihre Rechte</h2><p>Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie uns auf <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a> schreiben. Sie können sich auch an die französische Datenschutzbehörde (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) oder die Ihres Landes wenden.</p>
+<nav><a href="test-revue.html">Start</a><a href="test-mentions-legales.html">Impressum</a></nav>
+</main>
+<main lang="it" hidden>
+<h1>Privacy</h1><p class="maj">Aggiornamento: 22 dicembre 2026</p>
+<p class="intro">Maison Sablio raccoglie meno dati possibile. Ecco cosa succede quando visiti questo sito.</p>
+<h2>Cosa il sito non fa</h2><p>Nessun cookie pubblicitario, nessuna misurazione del pubblico, nessun account da creare.</p>
+<h2>L’agente</h2><p>L’agente funziona interamente nel tuo browser: quello che gli scrivi non viene inviato a nessun server. La conversazione resta nella scheda e sparisce quando la chiudi. Solo la lingua scelta viene conservata sul tuo dispositivo.</p><p>Un messaggio ci arriva solo se ce lo invii tu su Instagram. Viene allora trattato da Instagram (Meta) secondo le sue regole.</p>
+<h2>Cosa riceviamo, e perché</h2><p>Se ci scrivi, riceviamo ciò che ci invii (nome, negozio, esigenza, contatto). Lo usiamo solo per risponderti e preparare un preventivo. Non lo vendiamo né lo cediamo a nessuno.</p><p>Lo conserviamo per tre anni dopo il nostro ultimo scambio, poi lo cancelliamo. Se diventi cliente, le fatture sono conservate per il tempo previsto dalla legge.</p>
+<h2>Servizi di terzi</h2><p>I caratteri sono caricati da Google Fonts: Google riceve l’indirizzo IP del tuo dispositivo. Il sito è ospitato da GitHub Pages, che può conservare registri tecnici di connessione.</p>
+<h2>I tuoi diritti</h2><p>Puoi chiedere di vedere, correggere o cancellare i dati che ci hai inviato scrivendoci su <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a>. Puoi anche rivolgerti all’autorità francese per la protezione dei dati (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) o a quella del tuo paese.</p>
+<nav><a href="test-revue.html">Home</a><a href="test-mentions-legales.html">Note legali</a></nav>
+</main>
+<main lang="pt" hidden>
+<h1>Privacidade</h1><p class="maj">Atualizado: 22 de dezembro de 2026</p>
+<p class="intro">A Maison Sablio recolhe o mínimo de dados possível. Eis o que acontece quando visita este site.</p>
+<h2>O que o site não faz</h2><p>Sem cookies publicitários, sem medição de audiência, sem conta para criar.</p>
+<h2>O agente</h2><p>O agente funciona inteiramente no seu navegador: o que lhe escreve não é enviado para nenhum servidor. A conversa fica no separador e desaparece quando o fecha. Só o idioma escolhido é guardado no seu dispositivo.</p><p>Uma mensagem só nos chega se a enviar pelo Instagram. É então tratada pelo Instagram (Meta) segundo as suas próprias regras.</p>
+<h2>O que recebemos, e porquê</h2><p>Se nos escrever, recebemos o que nos envia (nome, loja, necessidade, contacto). Só o usamos para responder e preparar um orçamento. Não o vendemos nem o cedemos a ninguém.</p><p>Guardamo-lo durante três anos após o nosso último contacto e depois apagamo-lo. Se se tornar cliente, as faturas são guardadas durante o prazo exigido por lei.</p>
+<h2>Serviços de terceiros</h2><p>As fontes são carregadas a partir do Google Fonts: a Google recebe o endereço IP do seu dispositivo. O site está alojado no GitHub Pages, que pode guardar registos técnicos de ligação.</p>
+<h2>Os seus direitos</h2><p>Pode pedir para ver, corrigir ou apagar os dados que nos enviou escrevendo-nos no <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a>. Pode também contactar a autoridade francesa de proteção de dados (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) ou a do seu país.</p>
+<nav><a href="test-revue.html">Início</a><a href="test-mentions-legales.html">Aviso legal</a></nav>
+</main>
+<main lang="nl" hidden>
+<h1>Privacy</h1><p class="maj">Bijgewerkt: 22 december 2026</p>
+<p class="intro">Maison Sablio verzamelt zo weinig mogelijk gegevens. Dit gebeurt er als je deze site bezoekt.</p>
+<h2>Wat de site niet doet</h2><p>Geen advertentiecookies, geen bezoekersmeting, geen account om aan te maken.</p>
+<h2>De agent</h2><p>De agent werkt volledig in je browser: wat je hem schrijft, wordt naar geen enkele server gestuurd. Het gesprek blijft in het tabblad en verdwijnt als je het sluit. Alleen de gekozen taal wordt op je apparaat bewaard.</p><p>Een bericht bereikt ons alleen als je het ons zelf stuurt op Instagram. Het wordt dan verwerkt door Instagram (Meta), volgens hun eigen regels.</p>
+<h2>Wat we ontvangen, en waarom</h2><p>Als je ons schrijft, ontvangen we wat je stuurt (voornaam, zaak, vraag, contact). We gebruiken het alleen om te antwoorden en een offerte te maken. We verkopen het niet en geven het niet door.</p><p>We bewaren het drie jaar na ons laatste contact en verwijderen het daarna. Word je klant, dan bewaren we facturen zolang de wet dat vraagt.</p>
+<h2>Diensten van derden</h2><p>De lettertypen worden geladen via Google Fonts: Google ontvangt dan het IP-adres van je apparaat. De site wordt gehost door GitHub Pages, dat technische verbindingslogs kan bewaren.</p>
+<h2>Jouw rechten</h2><p>Je kunt vragen om de gegevens die je ons stuurde in te zien, te corrigeren of te verwijderen door ons te schrijven op <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a>. Je kunt ook terecht bij de Franse privacytoezichthouder (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) of die van je eigen land.</p>
+<nav><a href="test-revue.html">Start</a><a href="test-mentions-legales.html">Juridische informatie</a></nav>
+</main>
+<main lang="ar" dir="rtl" hidden>
+<h1>الخصوصية</h1><p class="maj">آخر تحديث: 22 ديسمبر 2026</p>
+<p class="intro">تجمع Maison Sablio أقل قدر ممكن من البيانات. إليك ما يحدث عند زيارتك لهذا الموقع.</p>
+<h2>ما لا يفعله الموقع</h2><p>لا ملفات تعريف إعلانية، ولا قياس للجمهور، ولا حساب لإنشائه.</p>
+<h2>الوكيل</h2><p>يعمل الوكيل بالكامل داخل متصفحك: ما تكتبه له لا يُرسل إلى أي خادم. تبقى المحادثة في علامة التبويب وتختفي عند إغلاقها. اللغة التي تختارها وحدها تُحفظ على جهازك.</p><p>لا تصلنا أي رسالة إلا إذا أرسلتها بنفسك عبر Instagram. وعندها تعالجها Instagram (Meta) وفق قواعدها الخاصة.</p>
+<h2>ما نتلقاه ولماذا</h2><p>إذا كتبت لنا، نتلقى ما ترسله (الاسم، المتجر، الحاجة، وسيلة التواصل). نستخدمه فقط للرد عليك وإعداد عرض سعر. لا نبيعه ولا ننقله إلى أحد.</p><p>نحتفظ به ثلاث سنوات بعد آخر تواصل بيننا ثم نحذفه. وإذا أصبحت زبونًا، تُحفظ الفواتير للمدة التي يفرضها القانون.</p>
+<h2>خدمات أطراف أخرى</h2><p>تُحمّل الخطوط من Google Fonts، فتتلقى Google عنوان IP لجهازك. ويستضيف الموقعَ GitHub Pages، وقد يحتفظ بسجلات اتصال تقنية.</p>
+<h2>حقوقك</h2><p>يمكنك طلب الاطلاع على بياناتك التي أرسلتها لنا أو تصحيحها أو حذفها بمراسلتنا على <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a>. ويمكنك أيضًا التوجه إلى هيئة حماية البيانات الفرنسية (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) أو هيئة بلدك.</p>
+<nav><a href="test-revue.html">الرئيسية</a><a href="test-mentions-legales.html">إشعار قانوني</a></nav>
+</main>
+<script src="assets/revue/fond.js"></script>
+<script>
+/* la langue choisie sur l'accueil (ms-lang), sinon celle du navigateur, sinon l'anglais */
+(()=>{const M=[...document.querySelectorAll('main')],L=M.map(m=>m.lang),s=document.querySelector('select'),N={"en":["Close","Language"],"fr":["Fermer","Langue"],"es":["Cerrar","Idioma"],"de":["Schließen","Sprache"],"it":["Chiudi","Lingua"],"pt":["Fechar","Idioma"],"nl":["Sluiten","Taal"],"ar":["إغلاق","اللغة"]},c=[new URLSearchParams(location.search).get('lang')];
+try{c.push(localStorage.getItem('ms-lang'))}catch(e){}c.push(...(navigator.languages||[navigator.language]).map(x=>(x||'').slice(0,2)));
+const met=l=>{document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';M.forEach(m=>m.hidden=m.lang!==l);s.value=l;document.querySelector('#lb span').textContent=l;document.querySelector('#x').setAttribute('aria-label',N[l][0]);s.setAttribute('aria-label',N[l][1]);window.FOND.langue(l)};
+met(c.find(x=>L.includes(x))||'en');s.onchange=()=>{try{localStorage.setItem('ms-lang',s.value)}catch(e){}met(s.value)};
+const pose=()=>{const w=innerWidth,h=innerHeight,t=w<700;FOND.cadre({ox:w/2,oy:h*.44,hh:t?w*1.1:h*.92,hm:.5,en:.34,al:.012,z:30,zones:[]})};pose();addEventListener('resize',pose)})();
+</script>
+</body></html>

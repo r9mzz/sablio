@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#f4f4f2"><meta name="robots" content="noindex">
+<title>Maison Sablio</title>
+<meta name="description" content="Maison Sablio crée des sites pour les commerces, avec un agent qui répond aux clients. La première maquette est gratuite.">
+<meta property="og:title" content="Maison Sablio"><meta property="og:description" content="Websites for local shops, with an agent that replies to customers."><meta property="og:image" content="https://r9mzz.github.io/sablio/img/v/partage.jpg"><meta property="og:url" content="https://r9mzz.github.io/sablio/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/marque.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/marque-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/v/t/alto.webp" media="(max-width:699px)"><link rel="preload" as="image" href="img/v/s/alto.webp" media="(min-width:700px)">
+<style>
+/* trois teintes, une ombre, deux arrondis. La seule couleur de la page est la maquette qu'on regarde. */
+:root{--papier:#f4f4f2;--encre:#0d0d0c;--gris:#63605d;--trait:#0d0d0c14;--ombre:0 0 0 1px #0d0d0c0d,0 30px 60px -34px #0d0d0c80;--vif:cubic-bezier(.22,1,.36,1);--sort:cubic-bezier(.4,0,1,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;background:var(--papier);-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0 0 auto;height:var(--hv,100dvh);overflow:hidden;overscroll-behavior:none;color:var(--encre);font:400 16px/1.4 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.015em;text-transform:lowercase;-webkit-font-smoothing:antialiased}
+[lang=ar] body,[lang=ar] h1{letter-spacing:0}
+button,input{font:inherit;letter-spacing:inherit;color:inherit;text-transform:inherit;border:0;border-radius:0;background:none;padding:0}button{cursor:pointer;touch-action:manipulation}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--encre);outline-offset:3px}svg{display:block;flex:none}
+.tr{fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+/* rien ne se montre avant d'être à sa place */
+body:not(.pret) :is(main,.agent,#fond){opacity:0}.pret #fond{animation:vient 1.2s}
+#fond{position:absolute;inset:0 0 auto;width:100%;height:100lvh;z-index:-1}
+
+/* en haut : le nom, la langue, le menu (qui devient la croix) */
+.barre{position:absolute;z-index:60;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 28px 0}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-size:18px;font-weight:500;letter-spacing:-.035em}.logo svg{height:23px;transition:rotate .9s var(--vif)}
+.ics{display:flex;gap:6px}.rond{position:relative;display:grid;place-items:center;min-width:44px;height:44px;border-radius:99px;transition:background .3s,color .3s}.rond svg{width:18px;height:18px}
+#lb{grid-auto-flow:column;gap:6px;padding:0 12px;font-size:15px}
+#mb i{grid-area:1/1;width:18px;height:1.700px;border-radius:2px;background:currentColor;translate:0 var(--d);transition:translate .4s var(--vif),rotate .5s var(--vif)}.croix #mb i{translate:0 0;rotate:var(--a)}
+.rond[aria-expanded=true],.croix #mb{background:var(--encre);color:#fff}
+
+.menu{position:absolute;z-index:70;inset-inline-end:28px;top:70px;width:260px;padding:8px;border-radius:28px;background:var(--encre);color:#fff;transform-origin:100% 0;transition:opacity .3s,transform .5s var(--vif),visibility 0s}[dir=rtl] .menu{transform-origin:0 0}
+.menu:not(.ok){opacity:0;visibility:hidden;transform:scale(.92) translateY(-8px);transition:opacity .16s,transform .16s var(--sort),visibility 0s .16s}
+.menu ul{list-style:none;padding:0}.menu li button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:0 16px;border-radius:20px;text-align:start;font-size:19px;letter-spacing:-.03em;transition:background .2s}.menu.lg li button{min-height:44px;font-size:17px}
+.menu.ok li{animation:monte .5s var(--vif) calc(var(--n)*30ms) backwards}.menu p{display:flex;gap:18px;padding:10px 16px 8px;font-size:14px;color:#a8a5a1}.menu :focus-visible{outline-color:#fff;outline-offset:-3px}
+@keyframes monte{from{opacity:0;transform:translateY(10px)}}
+
+/* le titre, dans l'ampoule du haut */
+.tete{position:absolute;z-index:10;inset:var(--yt,96px) 0 auto;text-align:center;pointer-events:none;transition:opacity .5s,transform .7s var(--vif)}
+h1{font-weight:500;font-size:var(--ft,52px);line-height:1.04;letter-spacing:-.055em}h1 span{display:block;width:max-content;margin:0 auto;white-space:nowrap}h1 span+span{color:var(--gris)}
+h1 i{display:inline-block;font-style:normal;white-space:pre}.p{margin-top:14px;color:var(--gris)}
+.entre h1 i,.entre .p{animation:monte .8s var(--vif) calc(var(--n,8)*45ms) backwards}
+body:not([data-e=accueil]) .tete{opacity:0;transform:translateY(-16px);transition:opacity .18s,transform .18s var(--sort)}
+
+/* les maquettes : un éventail dans l'ampoule du bas, puis une seule en grand */
+.cartes{position:absolute;inset:0;z-index:20;pointer-events:none;direction:ltr;overflow:hidden}
+.c{position:absolute;left:50%;top:0;pointer-events:auto;overflow:hidden;background:#dddcd9;box-shadow:0 0 0 1px #0d0d0c14,0 40px 60px -36px #0d0d0c8c;cursor:pointer;touch-action:pan-y pinch-zoom;will-change:transform;user-select:none;-webkit-user-select:none}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;animation:vient .45s}
+.pilule{position:absolute;z-index:30;left:50%;top:var(--yb);display:flex;align-items:center;gap:14px;height:46px;padding:0 6px 0 21px;border-radius:99px;overflow:hidden;background:var(--encre);color:#fff;font-weight:500;white-space:nowrap;transform:translateX(-50%);transition:opacity .4s,transform .6s var(--vif),color .35s;box-shadow:0 0 0 1px #0d0d0c}
+[dir=rtl] .pilule{padding:0 21px 0 6px}.pilule span{position:relative;z-index:1}.pilule i{position:relative;display:grid;place-items:center;width:34px;height:34px;color:var(--encre)}.pilule i:before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;transition:scale .6s var(--vif)}.pilule svg{position:relative;width:15px;height:15px;transition:rotate .5s var(--vif)}[dir=rtl] .pilule svg{scale:-1 1}
+.entre #voir{animation:pose .8s var(--vif) .45s backwards}@keyframes pose{from{opacity:0;transform:translateX(-50%) translateY(20px)}}
+.cache{opacity:0!important;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(10px)!important;transition:opacity .16s,transform .16s var(--sort),visibility 0s .16s!important}
+.legende{position:absolute;z-index:25;left:50%;top:var(--yl);display:flex;align-items:center;justify-content:center;gap:10px;height:44px;transform:translateX(-50%);transition:opacity .4s .15s,transform .6s var(--vif) .15s;white-space:nowrap;direction:ltr}
+.legende p{min-width:min(300px,64vw);text-align:center}.legende b{font-weight:500}.legende span{color:var(--gris)}.fl{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:background .25s,transform .3s var(--vif)}.fl svg{width:20px;height:20px}.fl:active{transform:scale(.9)}
+
+/* le panneau : côté commerce, questions, à propos */
+.panneau{position:absolute;z-index:35;left:50%;top:var(--yp);width:min(860px,calc(100% - 24px));max-height:var(--hp);overflow:auto;padding:26px 28px 28px;border-radius:28px;background:#fff;box-shadow:var(--ombre);transform:translateX(-50%);transition:opacity .4s,transform .7s var(--vif);scrollbar-width:none;overscroll-behavior:contain;outline:0}
+.panneau.etroit{width:min(600px,calc(100% - 24px))}h2{font-weight:500;font-size:26px;letter-spacing:-.045em;line-height:1.1;margin-bottom:18px}h3{font-weight:500;font-size:17px;letter-spacing:-.025em}.note{color:var(--gris);font-size:15px}
+.deux{display:grid;grid-template-columns:1.25fr 1fr;gap:30px 40px}.deux>div>.note{margin-top:2px}
+.sem{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:4px;margin-top:14px;font-size:14px}.sem>span{display:grid;place-items:center;min-height:22px;padding-inline-end:6px;color:var(--gris);font-size:13px}
+.sem button{height:50px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--trait);overflow:hidden;white-space:nowrap;transition:background .25s,color .25s}.sem .plein{background:var(--papier);box-shadow:none;color:var(--gris);cursor:default}.sem .neuf{background:var(--encre);color:#fff;box-shadow:none;animation:pop .6s var(--vif)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.lig{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:11px 0;border-bottom:1px solid var(--trait)}.lig span{color:var(--gris);font-size:15px}.lig em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:14px}.lig b{font-weight:500}
+.soir{margin-top:12px;padding:14px 16px;border-radius:20px;border-start-start-radius:6px;background:var(--papier)}
+.q{border-top:1px solid var(--trait)}.q button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:54px;text-align:start;font-size:17px}.q svg{width:16px;height:16px;transition:rotate .5s var(--vif)}.q [aria-expanded=true] svg{rotate:45deg}.q>div{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--vif),visibility .45s}.q [aria-expanded=true]+div{grid-template-rows:1fr;visibility:visible}.q p{overflow:hidden;color:var(--gris)}.q p:after{content:"";display:block;height:16px}
+.grand{font-size:22px;line-height:1.32;letter-spacing:-.035em;text-wrap:pretty}.grand+.grand{margin-top:16px;color:var(--gris)}.liens{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;color:var(--gris);font-size:15px}.liens a{padding:8px 0;border-bottom:1px solid var(--trait)}
+
+/* l'agent, toujours là, à la base du sablier */
+.agent{position:absolute;z-index:50;left:50%;bottom:calc(var(--mb,20px) + env(safe-area-inset-bottom,0px)*.6);width:min(560px,calc(100% - 24px));height:var(--ha,126px);display:flex;flex-direction:column;justify-content:flex-end;padding:8px;border-radius:32px;overflow:hidden;background:#fff;box-shadow:var(--ombre);transform:translateX(-50%);transition:height .55s var(--vif)}
+.entre .agent{animation:pose .9s var(--vif) .3s backwards}
+.av{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--encre);color:#fff}.av svg{height:16px;transition:rotate 1s var(--vif)}.pense .av svg{animation:tourne 1.200s cubic-bezier(.6,0,.3,1) infinite}@keyframes tourne{to{rotate:180deg}}
+.mot{display:flex;align-items:center;gap:11px;flex:none;min-height:52px;margin-bottom:6px;padding:0 8px;text-align:start;transition:opacity .3s}.mot>span+span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:1.34;text-wrap:balance}.mot i,.dit i{font-style:normal;animation:vient .5s var(--vif) backwards}@keyframes vient{from{opacity:0}}
+.agent[data-d=champ] .mot{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}.agent[data-d=long] .mot,.agent:not([data-d=long]) :is(.haut,.fil,.chips){display:none}
+.haut{display:flex;align-items:center;gap:11px;flex:none;padding:2px 2px 8px 8px;color:var(--gris);font-size:15px}[dir=rtl] .haut{padding:2px 8px 8px 2px}.haut .fl{margin-inline-start:auto;color:var(--encre)}
+.fil{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:6px 10px 10px;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask:linear-gradient(#0000,#000 18px);mask:linear-gradient(#0000,#000 18px)}.fil:before{content:"";margin-top:auto}
+.dit{max-width:92%;line-height:1.42}.dit small{display:block;margin-top:5px;color:var(--gris);font-size:13.500px;line-height:1.35}.vous{align-self:flex-end;max-width:82%;padding:9px 16px;border-radius:21px;background:var(--encre);color:#fff;overflow-wrap:anywhere;animation:pop .5s var(--vif)}
+.pts{display:flex;gap:5px;padding:7px 0}.pts u{width:6px;height:6px;border-radius:50%;background:var(--gris);animation:saute .5s ease-in-out infinite alternate}.pts u:nth-child(2){animation-delay:.14s}.pts u:nth-child(3){animation-delay:.28s}@keyframes saute{from{opacity:.25}to{opacity:1;transform:translateY(-3px)}}
+.chips{display:flex;gap:6px;flex:none;margin:0 -8px;padding:2px 10px 8px;overflow-x:auto;scrollbar-width:none}.chips:empty{min-height:50px}.chips>*{display:flex;align-items:center;height:40px;flex:none;padding:0 15px;border-radius:99px;box-shadow:inset 0 0 0 1px #0d0d0c26;font-size:15px;white-space:nowrap;animation:monte .5s var(--vif) calc(var(--n)*50ms) backwards;transition:background .25s,color .25s}.chips .fort{background:var(--encre);color:#fff}
+.saisie{display:flex;align-items:center;flex:none;height:52px;padding:5px;border-radius:99px;background:var(--papier);transition:box-shadow .25s}.saisie:focus-within{box-shadow:inset 0 0 0 1.500px var(--encre)}
+.saisie input{flex:1;min-width:0;height:42px;padding:0 15px;outline:0}.saisie input::placeholder{color:var(--gris);opacity:1;font-size:15px}.saisie input:placeholder-shown{text-overflow:ellipsis}.saisie button{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:var(--encre);color:#fff;transition:transform .4s var(--vif)}.saisie button svg{width:18px;height:18px}.saisie button:active{transform:scale(.88)}
+@media(hover:hover){.logo:hover svg{rotate:180deg}.rond:hover:not([aria-expanded=true]){background:#0d0d0c0f}.croix #mb:hover{background:var(--encre)}.menu li button:hover{background:#ffffff1c}.menu a:hover{color:#fff}.pilule:hover{color:var(--encre)}.pilule:hover i:before{scale:14}.pilule:hover svg{rotate:-45deg}[dir=rtl] .pilule:hover svg{rotate:45deg}.fl:hover{background:#0d0d0c0f}.sem button:not(.plein):hover{background:var(--encre);color:#fff}.chips>*:hover{background:var(--encre);color:#fff}.saisie button:hover{transform:scale(1.07)}.mot:hover .av svg{rotate:180deg}.liens a:hover{color:var(--encre)}}
+@media(max-width:699px){.barre{padding:12px 16px 0}.logo{font-size:17px;gap:9px}.logo svg{height:20px}.rond{min-width:42px;height:42px}#lb{padding:0 10px;font-size:14px}.menu{inset-inline-end:16px;top:62px}.p{margin-top:10px;font-size:15px}.legende .fl{position:absolute;opacity:0;pointer-events:none}.legende .fl:focus-visible{opacity:1}.agent{border-radius:30px}.panneau{padding:20px 18px 22px}h2{font-size:23px;margin-bottom:14px}.deux{grid-template-columns:minmax(0,1fr);gap:28px}.sem{gap:3px;font-size:13px}.sem button{height:36px;border-radius:10px}.sem>span{font-size:12px;padding-inline-end:3px}.grand{font-size:19px}}
+@media(max-width:379px){.mot>span+span{font-size:14px;line-height:1.28;-webkit-line-clamp:3}.saisie input{padding:0 12px}.saisie input::placeholder{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style><noscript><style>body:not(.pret) :is(main,.agent){opacity:1}</style></noscript></head>
+<body data-e="accueil"><canvas id="fond" aria-hidden="true"></canvas>
+<header class="barre"><a class="logo" href="./"><svg aria-hidden="true" viewBox="0 0 28 36"><path fill="currentColor" d="M0 0h28L14.800 18 28 36H0l13.200-18z"/></svg>maison sablio</a>
+<div class="ics"><button class="rond" id="lb" aria-expanded="false"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10h15M10 2.500c5 5 5 10 0 15M10 2.500c-5 5-5 10 0 15"/></svg><span>fr</span></button><button class="rond" id="mb" aria-expanded="false"><i style="--d:-3.500px;--a:45deg"></i><i style="--d:3.500px;--a:-45deg"></i></button></div></header>
+<nav class="menu" id="menu"></nav>
+<main>
+<div class="tete" id="tete"><h1 id="h1"><span>des sites pour tous</span><span>et un agent qui répond.</span></h1><p class="p" data-t="p">la première maquette est gratuite.</p></div>
+<div class="cartes" id="cartes" aria-hidden="true"></div>
+<button class="pilule" id="voir"><span data-t="voir">voir les maquettes</span><i><svg class="tr" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button>
+<div class="legende cache" id="legende"><button class="fl" id="av" data-l="prec"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></svg></button><p id="nom" aria-live="polite"></p><button class="fl" id="ap" data-l="suiv"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg></button></div>
+<a class="pilule cache" id="mienne" href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener"><span data-t="mienne"></span><i><svg class="tr" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+<div class="panneau cache" id="panneau" role="region" tabindex="-1"></div>
+</main>
+<section class="agent" id="agent" data-d="mot" data-l="lab">
+<div class="haut"><span class="av"><svg aria-hidden="true" viewBox="0 0 28 36"><path fill="currentColor" d="M0 0h28L14.800 18 28 36H0l13.200-18z"/></svg></span><span data-t="lab"></span><button class="fl" id="reduire" data-l="reduire"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button></div>
+<div class="fil" id="fil" role="log" aria-live="polite"></div>
+<button class="mot" id="mot"><span class="av"><svg aria-hidden="true" viewBox="0 0 28 36"><path fill="currentColor" d="M0 0h28L14.800 18 28 36H0l13.200-18z"/></svg></span><span id="motp"></span></button>
+<div class="chips" id="chips"></div>
+<form class="saisie" id="saisie"><input id="champ" autocomplete="off" enterkeyhint="send" maxlength="400"><button data-l="envoyer"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button></form>
+</section>
+<script src="assets/revue/textes.js"></script><script src="assets/revue/bot.js"></script><script src="assets/revue/fond.js"></script><script src="assets/revue/page.js"></script>
+</body></html>
