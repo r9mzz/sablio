@@ -73,7 +73,7 @@ body>header{position:fixed;inset:0 0 auto;display:flex;align-items:center;justif
 .choix button{position:relative;z-index:1;height:40px;padding:0 16px;border-radius:999px;font-size:15px;color:#c9c9c5;transition:color .4s}
 .choix button[aria-selected=true]{color:#000}.choix i{position:absolute;top:5px;left:0;height:40px;border-radius:999px;background:#f4f4f1;transition:transform .6s var(--doux),width .6s var(--doux)}
 .ecran{position:relative;border-radius:18px;background:#0b0b0b;box-shadow:inset 0 1px 0 #ffffff26,0 0 0 1px #ffffff17,0 60px 160px -60px #ffffff33;overflow:hidden;height:620px}
-.plan{position:absolute;left:0;top:0;width:1100px;height:659px;transform-origin:0 0;transition:transform 1.3s var(--doux)}
+.ecran{transition:height 1.3s var(--doux)}.plan{position:absolute;left:0;top:0;width:1100px;height:659px;transform-origin:0 0;transition:transform 1.3s var(--doux)}
 .barre{display:flex;align-items:center;justify-content:center;height:40px;background:#111;border-bottom:1px solid var(--ligne)}
 .url{padding:3px 14px;border-radius:999px;background:#ffffff0f;font-size:13px;color:var(--gris)}
 .site{position:absolute;left:0;top:40px;width:1100px;height:619px;overflow:hidden}.site img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--doux)}.site img.on{opacity:1}
@@ -136,7 +136,7 @@ footer a:hover{color:#000}
  <div class="tete"><h2 class="monte">des sites qui vous ressemblent.</h2><p class="chapo monte">24 sites faits par nous. déplacez-les comme vous voulez, touchez-en un pour le voir en grand.</p></div>
  <div class="table" id="table">
  </div>
- <div class="sous"><button class="btn vide" id="ranger" type="button">rassembler les maquettes</button><button class="btn vide" id="toutes" type="button">toutes en grand</button></div>
+ <div class="sous"><button class="btn vide" id="ranger" type="button">rassembler les maquettes</button><a class="btn vide" href="test-maquettes.html?blanc">voir toutes nos maquettes</a></div>
 </section>
 
 <section class="bloc" id="agent">
@@ -256,7 +256,7 @@ function regle(){const H=innerHeight,y=scrollY,gal=$('#maquettes'),ag=$('#agent'
  const inGal=clamp((y-gal.offsetTop+H*.6)/(H*.6),0,1)*(1-clamp((y-ag.offsetTop+H*.6)/(H*.6),0,1)),pf=clamp((y-fin.offsetTop+H*.7)/(H*.6),0,1),dansAg=y>ag.offsetTop-H*.45&&pf<.5;
  cible.yaw=mx*.6;cible.pitch=my*.25;cible.flip=bonus+Math.PI*clamp((y-gal.offsetTop+H*.6)/H,0,1)+Math.PI*clamp((y-ag.offsetTop+H*.3)/H,0,1);
  const A=innerWidth/innerHeight,base=portable()?0:Math.min(1.02,A*.62);cible.off=inGal>.5||pf>.5?0:dansAg&&!portable()?-base*1.05:base;
- cible.zoom=portable()?(y<H*.6?1.55:1.3):1;cible.oy=portable()&&y<H*.6?.12:0;cible.op=inGal>.3?.28:pf>.3?.45:dansAg?.16:portable()?.42:.75}
+ const kd=clamp(y/(H*.9),0,1),ka=clamp((y-H)/H,0,1);cible.zoom=portable()?1.45-.2*kd:1;cible.oy=portable()?.34-.56*kd+.22*ka:0;cible.op=inGal>.3?.28:pf>.3?.45:dansAg?.16:portable()?.42:.75}
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
 if(!calme){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const now=performance.now();derMv=now;if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){sx=e.clientX;sy=e.clientY;trace.unshift({x:sx,y:sy,t:now});trace.length=Math.min(trace.length,NT)}},{passive:true});
  addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.carte,#ecran,#grand,.table'))return;const now=performance.now(),s=Math.random();ondes.unshift({x:e.clientX,y:e.clientY,t:now,s},{x:e.clientX,y:e.clientY,t:now+300,s:s+.5});ondes.length=Math.min(ondes.length,NW);
@@ -286,7 +286,7 @@ function place(c,p,t){c.style.setProperty('--x',p.x+'px');c.style.setProperty('-
 function ouvre(o){ouvert=o;table.classList.toggle('pile',!o);$('#ranger').textContent=o?'rassembler les maquettes':'étaler les maquettes';
  cartes.forEach((c,i)=>{c._bouge=null;c.style.zIndex=o?20+i:60-i;c.tabIndex=o&&!c._libre.cache?0:-1;place(c,o&&!c._libre.cache?c._libre:c._pile,o?.1+i*.045:(cartes.length-i)*.015);c.style.opacity=o&&c._libre.cache?0:1;c.style.pointerEvents=o&&c._libre.cache?'none':''})}
 dispose();ouvre(false);addEventListener('resize',dispose);
-$('#ranger').onclick=()=>{if(ouvert){ouvre(false);table.scrollIntoView({block:'start'})}else ouvre(true)};$('#toutes').onclick=()=>grand(0);
+$('#ranger').onclick=()=>{if(ouvert){ouvre(false);table.scrollIntoView({block:'start'})}else ouvre(true)};
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!table.dataset.auto){table.dataset.auto=1;setTimeout(()=>{if(!ouvert)ouvre(true)},calme?0:700);o.disconnect()}}),{threshold:.4}).observe(table);
 /* glisser une maquette ; un clic sans glisser l'ouvre en grand */
 cartes.forEach(c=>{let p0=null;
@@ -315,16 +315,16 @@ const onglets=$$('#choix button'),fonds=$$('#site img');
 function glisse(){const b=onglets[actif],i=choix.querySelector('i');i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
 /* le site à l'échelle réelle dans le cadre ; sur petit écran, on zoome sur la fenêtre de l'agent pendant la conversation */
 const ecran=$('#ecran'),plan=$('#plan'),wg=$('.widget');let zoome=false;
-function cadre(){const w=ecran.clientWidth,k0=w/1100,petit=k0<.72,H=petit?Math.max(659*k0,Math.min(500,innerHeight*.62)):659*k0;ecran.style.height=H+'px';
+function cadre(){const w=ecran.clientWidth,k0=w/1100,petit=k0<.72,H=petit&&zoome?Math.max(659*k0,Math.min(520,innerHeight*.64)):659*k0;ecran.style.height=H+'px';
  if(zoome&&petit){const wh=wg.offsetHeight||380,x0=1100-22-300,y0=659-22-wh,kz=Math.min((w-28)/300,(H-28)/wh);let tx=w/2-(x0+150)*kz,ty=H/2-(y0+wh/2)*kz;tx=Math.max(tx,w-1100*kz);ty=Math.max(ty,H-659*kz);plan.style.transform=`translate(${tx}px,${ty}px) scale(${kz})`}
- else if(petit){const k=H/659;plan.style.transform=`translate(${(w-1100*k)*.8}px,0px) scale(${k})`}else plan.style.transform=`translate(0px,${(H-659*k0)/2}px) scale(${k0})`}
+ else plan.style.transform=`translate(0px,${(H-659*k0)/2}px) scale(${k0})`}
 addEventListener('resize',cadre);cadre();
 function montre(k){tours.forEach(clearTimeout);tours=[];actif=k;zoome=false;wg.classList.add('ferme');cadre();const s=SITES[k];onglets.forEach((b,i)=>b.setAttribute('aria-selected',i===k));fonds.forEach((im,i)=>{if(i===k)im.loading='eager';im.classList.toggle('on',i===k)});glisse();
  $('#url').textContent=s.url;$('#wnom').textContent=s.n;$('#av').textContent=s.n[0];wfil.innerHTML='';
  const ajoute=(c,t)=>{wfil.insertAdjacentHTML('beforeend',c==='ok'?`<div class="m ok">${OK}<span>${t}</span></div>`:`<div class="m ${c}">${t}</div>`)};
  if(calme){wg.classList.remove('ferme');s.fil.forEach(([c,t])=>ajoute(c,t));return}
- tours.push(setTimeout(()=>wg.classList.remove('ferme'),1000));tours.push(setTimeout(()=>{zoome=true;cadre()},1500));
- let at=2300;s.fil.forEach(([c,t])=>{if(c==='ag'){tours.push(setTimeout(()=>ajoute('pts','<i></i><i></i><i></i>'),at));at+=1100;tours.push(setTimeout(()=>{wfil.querySelector('.pts')?.remove();ajoute(c,t)},at))}else{tours.push(setTimeout(()=>ajoute(c,t),at))}at+=c==='cl'?900:1300});
+ tours.push(setTimeout(()=>wg.classList.remove('ferme'),1600));tours.push(setTimeout(()=>{zoome=true;cadre()},2300));
+ let at=3300;s.fil.forEach(([c,t])=>{if(c==='ag'){tours.push(setTimeout(()=>ajoute('pts','<i></i><i></i><i></i>'),at));at+=1100;tours.push(setTimeout(()=>{wfil.querySelector('.pts')?.remove();ajoute(c,t)},at))}else{tours.push(setTimeout(()=>ajoute(c,t),at))}at+=c==='cl'?900:1300});
  tours.push(setTimeout(()=>{zoome=false;cadre()},at+2600))}
 onglets.forEach((b,i)=>b.onclick=()=>montre(i));
 choix.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=(actif+(e.key==='ArrowRight'?1:-1)+SITES.length)%SITES.length;montre(k);onglets[k].focus()}});
