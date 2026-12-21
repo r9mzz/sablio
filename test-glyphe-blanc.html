@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>maison sablio · des sites pour tous</title>
+<meta name="description" content="Maison Sablio crée des sites pour tous, avec un agent qui répond à vos clients. La première maquette est gratuite.">
+<link rel="icon" href="img/marque.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* test « glyphe » en blanc (22/12/2026) */
+:root{--fond:#000;--ink:#f4f4f1;--gris:#8d8d89;--gris2:#5a5a57;--ligne:#ffffff17;--doux:cubic-bezier(.22,1,.36,1);--res:cubic-bezier(.34,1.4,.5,1);--pad:clamp(20px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fond);color:var(--ink);font:400 17px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{text-transform:lowercase;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:inherit}
+img{display:block}
+::selection{background:#fff;color:#000}:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:999px}
+#champ{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main,body>header,footer{position:relative;z-index:2}
+h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1.02;text-wrap:balance}
+p{text-wrap:pretty}
+/* en-tête */
+body>header{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);z-index:10}
+.marque{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.005em}.marque svg{width:13px;height:17px}.marque b{font-weight:600}.marque i{font-style:normal;font-weight:300;color:var(--gris)}
+.nav{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#0a0a0acc;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #ffffff12}
+.nav a.lien{padding:9px 14px;border-radius:999px;font-size:15px;color:#c9c9c5;transition:color .3s,background .3s}.nav a.lien:hover{color:#fff;background:#ffffff0f}
+/* boutons : pilule, un rond qui grossit et remplit le bouton */
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 8px 0 24px;border-radius:999px;background:#f4f4f1;color:#000;font-weight:500;font-size:16px;overflow:hidden;isolation:isolate;transition:color .5s var(--doux),transform .4s var(--doux);will-change:transform}
+.btn .rond{position:relative;width:38px;height:38px;display:grid;place-items:center}
+.btn .rond:before{content:"";position:absolute;inset:0;border-radius:50%;background:#000;z-index:-1;transition:transform .7s var(--doux)}
+.btn .rond svg{width:14px;height:14px;color:#fff;transition:transform .6s var(--doux)}
+.btn:hover{color:#fff}.btn:hover .rond:before{transform:scale(9)}.btn:hover .rond svg{transform:rotate(-45deg)}
+.btn:active{transform:scale(.97)}
+.btn.petit{height:42px;padding:0 6px 0 18px;font-size:15px;gap:10px}.btn.petit .rond{width:30px;height:30px}
+.btn.vide{background:transparent;color:var(--ink);padding:0 24px;box-shadow:inset 0 0 0 1px #ffffff33;transition:box-shadow .4s,background .4s,transform .4s var(--doux)}.btn.vide:hover{background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff80}
+.rondb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #ffffff17;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s,transform .4s var(--doux)}.rondb:hover{background:#ffffff26}.rondb:active{transform:scale(.94)}.rondb svg{width:16px;height:16px}
+/* premier écran */
+.ouv{min-height:100svh;display:grid;align-content:end;padding:0 var(--pad) clamp(36px,8vh,80px)}
+.ouv h1{font-size:clamp(46px,6.4vw,112px);max-width:11em}
+.ouv h1 .l{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.ouv h1 .l>span{display:block;transform:translateY(110%);transition:transform 1.4s var(--doux)}.ouv h1 .l:nth-child(2)>span{transition-delay:.1s}
+.pret .ouv h1 .l>span{transform:none}
+.ouv .bas{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-top:clamp(26px,5vh,52px);flex-wrap:wrap}
+.ouv .bas p{max-width:29em;color:#c9c9c5;font-size:18px}.actions{display:flex;gap:10px;flex-wrap:wrap}
+/* sections */
+.bloc{padding:clamp(110px,20vh,200px) var(--pad) 0}
+.bloc h2{font-size:clamp(38px,5.4vw,88px);max-width:12em}
+.chapo{margin-top:22px;max-width:30em;color:#c9c9c5}
+/* maquettes : une pile au centre, qui s'étale sur la table ; on les déplace librement */
+.tete{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.table{position:relative;height:clamp(680px,92vh,900px);margin-top:clamp(30px,5vh,56px);touch-action:pan-y}
+.carte{position:absolute;left:0;top:0;width:var(--cw);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111;z-index:var(--z,10);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+ box-shadow:0 0 0 1px #ffffff1c,0 24px 60px -20px #000e;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,1));transition:transform 1.2s var(--res) var(--t,0s),box-shadow .4s}
+.carte img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04) brightness(.92);transition:filter .6s var(--doux);pointer-events:none}
+.carte:hover img,.carte:focus-visible img,.carte.prise img,.pile .carte:last-of-type img{filter:none}
+.carte:hover{--s:1.05;box-shadow:0 0 0 1px #ffffff40,0 30px 80px -20px #000,0 0 60px -10px #ffffff2a}
+.carte.prise{cursor:grabbing;transition:box-shadow .4s;--s:1.06}
+.carte:focus-visible{outline-offset:3px;border-radius:10px}
+.carte figcaption{position:absolute;left:8px;bottom:8px;padding:4px 10px;border-radius:999px;font-size:13px;background:#000000b3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--doux)}
+.carte:hover figcaption,.carte:focus-visible figcaption{opacity:1;transform:none}
+.pile .carte{cursor:pointer}
+.sous{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* grand aperçu */
+#grand{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:clamp(16px,4vw,60px);background:#000000d9;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .5s var(--doux),visibility .5s}
+#grand.on{opacity:1;visibility:visible}
+#grand figure{width:min(1180px,100%);transform:scale(.96);transition:transform .7s var(--doux)}#grand.on figure{transform:none}
+#grand img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 0 0 1px #ffffff1f,0 60px 160px -40px #000}
+#grand figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+#grand figcaption b{font-weight:500;font-size:22px;letter-spacing:-.03em}#grand figcaption span{color:var(--gris)}
+#grand .ctl{display:flex;gap:8px;align-items:center}
+#fermer{position:absolute;top:20px;right:20px}
+/* agent : sur un vrai site */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);align-items:end}.ag .ecran{grid-column:1/-1;margin-top:clamp(24px,4vh,40px);width:100%;max-width:1120px;justify-self:center}
+.ag h2{font-size:clamp(38px,4.6vw,76px)}
+.choix{display:inline-flex;gap:4px;padding:5px;margin-top:30px;border-radius:999px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff14;position:relative}
+.choix button{position:relative;z-index:1;height:40px;padding:0 16px;border-radius:999px;font-size:15px;color:#c9c9c5;transition:color .4s}
+.choix button[aria-selected=true]{color:#000}.choix i{position:absolute;top:5px;left:0;height:40px;border-radius:999px;background:#f4f4f1;transition:transform .6s var(--doux),width .6s var(--doux)}
+.ecran{position:relative;border-radius:18px;background:#0b0b0b;box-shadow:inset 0 1px 0 #ffffff26,0 0 0 1px #ffffff17,0 60px 160px -60px #ffffff33;overflow:hidden;height:620px}
+.plan{position:absolute;left:0;top:0;width:1100px;height:659px;transform-origin:0 0;transition:transform 1.3s var(--doux)}
+.barre{display:flex;align-items:center;justify-content:center;height:40px;background:#111;border-bottom:1px solid var(--ligne)}
+.url{padding:3px 14px;border-radius:999px;background:#ffffff0f;font-size:13px;color:var(--gris)}
+.site{position:absolute;left:0;top:40px;width:1100px;height:619px;overflow:hidden}.site img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--doux)}.site img.on{opacity:1}
+.widget{position:absolute;right:22px;bottom:22px;width:300px;border-radius:20px;background:#f7f7f4;color:#111;box-shadow:0 30px 80px -20px #000a,0 0 0 1px #0000000f;overflow:hidden;z-index:2;text-transform:none;transform-origin:100% 100%;transition:opacity .5s var(--doux),transform .6s var(--res)}
+.widget.ferme{opacity:0;transform:translateY(16px) scale(.86);pointer-events:none}
+.lanceur{position:absolute;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#111;display:grid;place-items:center;box-shadow:0 14px 40px -10px #000c;z-index:1;transition:opacity .4s,transform .5s var(--res)}
+.lanceur svg{width:24px;height:24px;color:#fff}.widget:not(.ferme)~.lanceur{opacity:0;transform:scale(.6)}
+.wtete{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #0000000f}
+.wtete .av{width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.wtete b{display:block;font-weight:600;font-size:14px;line-height:1.2}.wtete small{display:flex;align-items:center;gap:5px;font-size:12px;color:#77776f}.wtete small:before{content:"";width:6px;height:6px;border-radius:50%;background:#111}
+.wfil{display:flex;flex-direction:column;gap:6px;padding:12px 14px;height:270px;justify-content:flex-end;overflow:hidden}
+.m{max-width:84%;padding:8px 12px;border-radius:16px;font-size:13.5px;line-height:1.36;animation:entre .5s var(--doux) both}
+.m.cl{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:5px}.m.ag{align-self:flex-start;background:#e9e9e4;border-bottom-left-radius:5px}
+.m.pts{display:flex;gap:4px;padding:12px 14px}.m.pts i{width:6px;height:6px;border-radius:50%;background:#8a8a84;animation:saut .5s ease-in-out infinite alternate}.m.pts i:nth-child(2){animation-delay:.15s}.m.pts i:nth-child(3){animation-delay:.3s}
+.m.ok{align-self:stretch;max-width:none;display:flex;gap:10px;align-items:center;background:#fff;box-shadow:0 0 0 1px #0000001a;border-radius:14px;font-size:13px;color:#111;font-weight:500}.m.ok svg{flex:none;width:22px;height:22px}
+@keyframes entre{from{opacity:0;transform:translateY(8px)}}@keyframes saut{to{transform:translateY(-4px)}}
+.wpied{margin:0 12px 12px;padding:10px 14px;border-radius:999px;background:#ecece7;font-size:13px;color:#8a8a84}
+.note{margin-top:14px;font-size:14px;color:var(--gris2)}
+/* fin */
+.fin{min-height:92svh;display:grid;place-items:center;text-align:center;padding:0 var(--pad)}
+.fin h2{font-size:clamp(46px,7.4vw,124px);max-width:9em;margin:0 auto}.fin .actions{justify-content:center;margin-top:40px}.fin p{margin-top:18px;color:var(--gris)}
+footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--pad) 30px;border-top:1px solid var(--ligne);font-size:14px;color:var(--gris)}footer a:hover{color:#fff}
+/* apparitions */
+.monte{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--doux),transform 1.1s var(--doux)}.monte.vu{opacity:1;transform:none}
+@media(max-width:900px){.nav a.lien{display:none}.nav{padding:4px}.ag{grid-template-columns:1fr}.table{height:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.monte{opacity:1;transform:none}.ouv h1 .l>span{transform:none}html{scroll-behavior:auto}}
+
+/* version blanche */
+:root{--fond:#fff;--ink:#0d0d0c;--gris:#6b6b67;--gris2:#9a9a95;--ligne:#00000014}
+::selection{background:#000;color:#fff}:focus-visible{outline-color:#000}
+.marque i{color:var(--gris)}
+.nav{background:#ffffffcc;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #00000014,0 10px 30px -18px #0003}
+.nav a.lien{color:#3a3a37}.nav a.lien:hover{color:#000;background:#0000000a}
+.btn{background:#0d0d0c;color:#fff}.btn .rond:before{background:#fff}.btn .rond svg{color:#000}.btn:hover{color:#000;box-shadow:inset 0 0 0 1px #0000001f}
+.btn.vide{background:transparent;color:#0d0d0c;box-shadow:inset 0 0 0 1px #00000033}.btn.vide:hover{background:#0000000a;box-shadow:inset 0 0 0 1px #00000080}
+.rondb{background:#ffffffcc;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #00000017}
+.ouv .bas p,.chapo{color:#3a3a37}
+.carte{background:#eee;box-shadow:0 0 0 1px #00000012,0 24px 50px -26px #0006}
+.carte:hover{box-shadow:0 0 0 1px #00000026,0 30px 70px -24px #0007}
+.carte img{filter:grayscale(1) contrast(1.02) brightness(1.02)}
+.choix{background:#0000000a;box-shadow:inset 0 0 0 1px #00000012}.choix button{color:#3a3a37}.choix button[aria-selected=true]{color:#fff}.choix i{background:#0d0d0c}
+.ecran{background:#efefec;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #00000014,0 50px 120px -60px #0006}
+.barre{background:#f7f7f5}.url{background:#0000000a;color:#6b6b67}
+#grand{background:#ffffffe6}#grand img{box-shadow:0 0 0 1px #00000014,0 50px 120px -40px #0006}
+footer a:hover{color:#000}
+</style></head>
+<body>
+<canvas id="champ" aria-hidden="true"></canvas>
+<header><a class="marque" href="#" aria-label="maison sablio"><svg viewBox="0 0 28 36" aria-hidden="true"><path fill="currentColor" d="M0 0h28L14.8 18 28 36H0l13.2-18z"/></svg><span><i>maison</i> <b>sablio</b></span></a>
+<nav class="nav"><a class="lien" href="#maquettes">maquettes</a><a class="lien" href="#agent">l’agent</a><a class="btn petit" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">nous écrire<span class="rond"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a></nav></header>
+<main>
+<section class="ouv" id="haut">
+ <h1><span class="l"><span>des sites pour tous.</span></span><span class="l"><span>et un agent qui répond.</span></span></h1>
+ <div class="bas monte"><p>votre site, et quelqu’un pour répondre à chaque client, même quand vous êtes occupé. la première maquette est gratuite.</p>
+ <div class="actions"><a class="btn" href="#maquettes">voir les maquettes<span class="rond"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="btn vide" href="#agent">comment il répond</a></div></div>
+</section>
+
+<section class="bloc" id="maquettes">
+ <div class="tete"><h2 class="monte">des sites qui vous ressemblent.</h2><p class="chapo monte">24 sites faits par nous. déplacez-les comme vous voulez, touchez-en un pour le voir en grand.</p></div>
+ <div class="table" id="table">
+ </div>
+ <div class="sous"><button class="btn vide" id="ranger" type="button">rassembler les maquettes</button><button class="btn vide" id="toutes" type="button">toutes en grand</button></div>
+</section>
+
+<section class="bloc" id="agent">
+ <div class="ag">
+  <h2 class="monte">imaginez-le sur votre site.</h2>
+  <div><p class="chapo monte">un client écrit, à minuit ou en plein rush. votre agent répond tout de suite, réserve et renseigne. ce qu’il ne sait pas, il vous le passe.</p>
+   <div class="choix monte" role="tablist" id="choix"><i></i></div>
+   <p class="note">démonstration sur nos maquettes.</p></div>
+  <div class="ecran monte" id="ecran"><div class="plan" id="plan"><div class="barre"><span class="url" id="url"></span></div><div class="site" id="site"></div>
+   <div class="widget ferme" aria-live="polite"><div class="wtete"><span class="av" id="av"></span><div><b id="wnom"></b><small>répond tout de suite</small></div></div><div class="wfil" id="wfil"></div><div class="wpied">écrivez votre message…</div></div>
+   <span class="lanceur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div></div>
+ </div>
+</section>
+
+<section class="fin" id="fin">
+ <div><h2 class="monte">la première maquette est gratuite.</h2>
+ <div class="actions monte"><a class="btn" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">recevoir ma maquette<span class="rond"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+ <p class="monte">écrivez-nous sur instagram, on vous montre votre site.</p></div>
+</section>
+</main>
+<footer><span>© 2026 maison sablio</span><a href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">instagram ↗</a></footer>
+
+<div id="grand" role="dialog" aria-modal="true" aria-label="maquette en grand"><button class="rondb" id="fermer" type="button" aria-label="fermer"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
+ <figure><img id="gimg" alt=""><figcaption><div><b id="gnom"></b> <span id="gmet"></span></div><div class="ctl"><button class="rondb" id="gav" type="button" aria-label="maquette précédente"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="rondb" id="gap" type="button" aria-label="maquette suivante"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><a class="btn petit" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">je veux le même<span class="rond"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div></figcaption></figure></div>
+
+<script>
+(()=>{
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* ===== le fond : un champ de caractères, éclairé par le sablier 3D, des lueurs, le curseur et les clics ===== */
+const cv=$('#champ'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+const CAR='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+const NT=14,NW=6;let trace=[],ondes=[],eveil=0,derMv=0,sx=-1e4,sy=-1e4,mx=0,my=0,bonus=0;
+const etat={yaw:0,pitch:0,flip:0,off:.5,zoom:1,op:1,oy:0},cible={...etat};
+if(gl){
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+/* le sablier : verre, cadre, sable qui coule (repris de la page immersive) */
+const SCENE=`precision highp float;
+uniform vec2 R;uniform float T,A,YAW,PITCH,FLIP,OFF,ZOOM,OY,PH,MS;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float sel,phase;
+vec3 obj(vec3 p){p.xz*=rot(-YAW);p.yz*=rot(-PITCH);p.xy*=rot(-FLIP);return p;}
+float verre(vec3 q){float s=clamp(abs(q.y)/1.15,0.,1.);float r=.075+.58*pow(sin(3.14159*s*.86),.9);return max((length(q.xz)-r)*.62,abs(q.y)-1.15);}
+float cadre(vec3 q){vec2 c=vec2(length(q.xz)-.8,abs(abs(q.y)-1.22)-.055);float pl=min(max(c.x,c.y),0.)+length(max(c,0.))-.015;
+ float a=atan(q.z,q.x),sec=2.0944;a=mod(a+sec*.5,sec)-sec*.5;vec2 xz=vec2(cos(a),sin(a))*length(q.xz);
+ float rr=.04+.014*sin(q.y*14.)+.02*smoothstep(.9,1.2,abs(q.y));float pi=max(length(xz-vec2(.71,0.))-rr,abs(q.y)-1.2);return min(pl,pi);}
+float sable(vec3 q){vec3 s=q;float f=phase;s.y*=MS;
+ float hT=.92*(1.-f),hB=.06+.78*f,lT=.06+hT*.92,lB=-1.15+hB;float g=verre(s)+.025;float rr=length(s.xz);
+ float bas=max(g,s.y-(lB+.16*(1.-smoothstep(0.,.62,rr))));float haut=max(max(g,s.y-(lT-.14*exp(-rr*7.))),.04-s.y);
+ float fil=hT>.02?max(length(s.xz)-.013,abs(s.y-(lB+.06)*.5)-(.06-lB)*.5):9.;return min(min(bas,haut),fil);}
+float carte(vec3 p){vec3 q=obj(p);float c=cadre(q),s=sable(q);sel=c<s?1.:2.;return min(c,s);}
+float coque(vec3 p){return abs(verre(obj(p)))-.008;}
+vec3 nrm(vec3 p){vec2 e=vec2(.002,0);return normalize(vec3(carte(p+e.xyy)-carte(p-e.xyy),carte(p+e.yxy)-carte(p-e.yxy),carte(p+e.yyx)-carte(p-e.yyx)));}
+vec3 nrmv(vec3 p){vec2 e=vec2(.002,0);return normalize(vec3(coque(p+e.xyy)-coque(p-e.xyy),coque(p+e.yxy)-coque(p-e.yxy),coque(p+e.yyx)-coque(p-e.yyx)));}
+void main(){vec2 u=gl_FragCoord.xy/R*2.-1.;u.x*=A;u.x-=OFF;u.y-=OY;phase=PH;
+ vec3 ro=vec3(0,0,4.6*ZOOM),rd=normalize(vec3(u,-2.3));
+ float t=0.,d;float m=0.;for(int i=0;i<80;i++){d=carte(ro+rd*t);if(d<.002||t>9.)break;t+=d;}m=sel;
+ float tv=0.;for(int i=0;i<60;i++){float dv=coque(ro+rd*tv);if(dv<.002||tv>9.)break;tv+=dv;}
+ vec3 L=normalize(vec3(.55,.75,.6));float l=0.;
+ if(rd.y<0.){float tg=(-1.33-ro.y)/rd.y;vec3 g=ro+rd*tg;float x=g.x+OFF*1.2,z=g.z;vec3 SUN=normalize(vec3(OFF*.42+.05,.2,-1.));
+  vec3 gn=normalize(vec3(-(.121*cos(x*1.1+z*.6)+.162*cos(x*2.7-z*1.9+1.)+.18*cos(x*6.+z*4.)),1.,-(.066*cos(x*1.1+z*.6)-.114*cos(x*2.7-z*1.9+1.)+.12*cos(x*6.+z*4.))));
+  l=(.03+.3*max(dot(gn,SUN),0.))*exp(-max(tg-3.,0.)*.11)*.8;}
+ if(t<9.){vec3 p=ro+rd*t,n=nrm(p);float di=max(dot(n,L),0.),rim=pow(1.-max(dot(n,-rd),0.),3.),sp=pow(max(dot(reflect(rd,n),L),0.),28.);
+  l=m<1.5?(.1+.6*di)+sp*.8+rim*.4:(.35+.75*di)+sp*.25+rim*.6;}
+ if(tv<9.&&tv<t){vec3 p=ro+rd*tv,n=nrmv(p);float fr=pow(1.-abs(dot(n,-rd)),2.6),sp=pow(max(dot(reflect(rd,n),L),0.),40.);l+=fr*.7+sp;}
+ gl_FragColor=vec4(vec3(0.),clamp(l,0.,1.));}`;
+const FS=`precision highp float;
+uniform vec2 P,C;uniform float T,N,EV,DPR,HO;uniform sampler2D G,S;uniform vec3 TR[${NT}];uniform vec4 OD[${NW}];
+float h(vec2 v){return fract(sin(dot(v,vec2(12.9898,78.233)))*43758.5453);}
+float bruit(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*bruit(p);p=p*2.03+17.;a*=.5;}return s;}
+void main(){vec2 cel=floor(gl_FragCoord.xy/P),loc=fract(gl_FragCoord.xy/P);vec2 c=(cel+.5)*P/DPR;
+ float n=fbm((c+vec2(30.,30.)*T)/210.);float lum=smoothstep(.58,.84,n)*(.26+.3*EV);
+ lum+=texture2D(S,(cel+.5)/C).a*HO*1.15;
+ for(int i=0;i<${NT};i++){vec3 t=TR[i];if(t.z<1.){float d=length(c-t.xy);lum+=exp(-d*d/420.)*(1.-t.z)*.8;}}
+ for(int i=0;i<${NW};i++){vec4 o=OD[i];if(o.z>=0.&&o.z<4.){vec2 v=c-o.xy;float a=atan(v.y,v.x),d=length(v);
+  float r=(230.+70.*o.w)*(1.-exp(-o.z*2.3));r*=1.+.11*sin(3.*a+o.w*6.)+.05*sin(5.*a-o.z*2.);
+  float bord=smoothstep(r,r-4.,d)*smoothstep(r-46.,r,d);lum+=bord*exp(-o.z*1.2)*(1.-.45*step(.5,fract(o.w*7.)));}}
+ lum=clamp(lum,0.,1.2);
+ float k=floor(h(cel+floor(T*.35+h(cel*1.3)*9.))*N);float g=texture2D(G,vec2((k+loc.x)/N,1.-loc.y)).a;
+ vec2 vv=gl_FragCoord.xy/(C*P)-.5;
+ gl_FragColor=vec4(vec3(1.)-vec3(.86)*g*smoothstep(.04,.9,lum)*(1.-.5*dot(vv,vv))-vec3(.025)*g,1.);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+const prog=fs=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);return p};
+const P1=prog(SCENE),P2=prog(FS);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U=(p,n)=>gl.getUniformLocation(p,n),u1={},u2={};['R','T','A','YAW','PITCH','FLIP','OFF','ZOOM','OY','PH','MS'].forEach(n=>u1[n]=U(P1,n));['P','C','T','N','EV','DPR','HO','G','S','TR','OD'].forEach(n=>u2[n]=U(P2,n));
+const tex=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));return t};
+const tG=tex(),tS=tex(),fb=gl.createFramebuffer();
+let d=1,pw=7,ph=13,cols=1,rows=1;
+function atlas(){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=pw*CAR.length;c.height=ph;x.font=`500 ${Math.round(ph*.72)}px "JetBrains Mono",ui-monospace,monospace`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';[...CAR].forEach((k,i)=>x.fillText(k,i*pw+pw/2,ph*.55));gl.bindTexture(gl.TEXTURE_2D,tG);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)}
+function taille(){d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d|0;cv.height=innerHeight*d|0;const fs=innerWidth<700?9:11;pw=Math.round(fs*.62*d);ph=Math.round(fs*1.25*d);cols=Math.ceil(cv.width/pw);rows=Math.ceil(cv.height/ph);
+ gl.bindTexture(gl.TEXTURE_2D,tS);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cols,rows,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tS,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);atlas()}
+taille();addEventListener('resize',taille);document.fonts&&document.fonts.ready.then(atlas);
+const TRb=new Float32Array(NT*3),ODb=new Float32Array(NW*4);let t0=performance.now(),vis=true,der=0,premier=1;
+document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+function image(now){const T=calme?6:(now-t0)/1000,H=innerHeight;regle();
+ for(const k in etat)etat[k]+=(cible[k]-etat[k])*(calme||premier?1:.06);premier=0;
+ eveil+=((now-derMv<900?1:0)-eveil)*.06;
+ for(let i=0;i<NT;i++){const p=trace[i];TRb[i*3]=p?p.x:-1e4;TRb[i*3+1]=p?H-p.y:-1e4;TRb[i*3+2]=p?Math.min(1,(now-p.t)/550):1}
+ for(let i=0;i<NW;i++){const o=ondes[i];ODb[i*4]=o?o.x:0;ODb[i*4+1]=o?H-o.y:0;ODb[i*4+2]=o&&now>=o.t?(now-o.t)/1000:-1;ODb[i*4+3]=o?o.s:0}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,cols,rows);gl.useProgram(P1);gl.uniform2f(u1.R,cols,rows);gl.uniform1f(u1.T,T);gl.uniform1f(u1.A,innerWidth/innerHeight);
+ gl.uniform1f(u1.YAW,etat.yaw+(calme?0:T*.18));gl.uniform1f(u1.PITCH,etat.pitch);sablier(now);gl.uniform1f(u1.FLIP,etat.flip+tourne);gl.uniform1f(u1.PH,phase);gl.uniform1f(u1.MS,sens*(Math.cos(etat.flip)<0?-1:1));gl.uniform1f(u1.OFF,etat.off);gl.uniform1f(u1.ZOOM,etat.zoom);gl.uniform1f(u1.OY,etat.oy);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(P2);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tG);gl.uniform1i(u2.G,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tS);gl.uniform1i(u2.S,1);
+ gl.uniform2f(u2.P,pw,ph);gl.uniform2f(u2.C,cols,rows);gl.uniform1f(u2.T,T);gl.uniform1f(u2.N,CAR.length);gl.uniform1f(u2.EV,calme?0:eveil);gl.uniform1f(u2.DPR,d);gl.uniform1f(u2.HO,etat.op);
+ gl.uniform3fv(u2.TR,TRb);gl.uniform4fv(u2.OD,ODb);gl.drawArrays(gl.TRIANGLES,0,3)}
+/* 20 s d'écoulement, puis le sablier se retourne (1,8 s) au lieu de repartir d'un coup */
+let phase=.5,tourne=0,sens=1,cycle=performance.now(),base0=0;
+function sablier(now){if(calme){phase=.5;return}const e=(now-cycle)/1000;if(e<20){phase=e/20;tourne=base0}else if(e<21.8){phase=1;const k=(e-20)/1.8,v=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;tourne=base0+Math.PI*v}else{base0+=Math.PI;tourne=base0;sens=-sens;phase=0;cycle=now}}
+function boucle(now){requestAnimationFrame(boucle);if(!vis||now-der<30)return;der=now;image(now)}
+if(calme){image(0);addEventListener('scroll',()=>image(0),{passive:true})}else requestAnimationFrame(boucle);
+}
+/* où est le sablier selon la section : il tourne, suit la souris et se retourne en descendant */
+const portable=()=>innerWidth<820;
+function regle(){const H=innerHeight,y=scrollY,gal=$('#maquettes'),ag=$('#agent'),fin=$('#fin');
+ const inGal=clamp((y-gal.offsetTop+H*.6)/(H*.6),0,1)*(1-clamp((y-ag.offsetTop+H*.6)/(H*.6),0,1)),pf=clamp((y-fin.offsetTop+H*.7)/(H*.6),0,1),dansAg=y>ag.offsetTop-H*.45&&pf<.5;
+ cible.yaw=mx*.6;cible.pitch=my*.25;cible.flip=bonus+Math.PI*clamp((y-gal.offsetTop+H*.6)/H,0,1)+Math.PI*clamp((y-ag.offsetTop+H*.3)/H,0,1);
+ const A=innerWidth/innerHeight,base=portable()?0:Math.min(1.02,A*.62);cible.off=inGal>.5||pf>.5?0:dansAg&&!portable()?-base*1.05:base;
+ cible.zoom=portable()?(y<H*.6?1.55:1.3):1;cible.oy=portable()&&y<H*.6?.12:0;cible.op=inGal>.3?.28:pf>.3?.45:dansAg?.16:portable()?.42:.75}
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
+if(!calme){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const now=performance.now();derMv=now;if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){sx=e.clientX;sy=e.clientY;trace.unshift({x:sx,y:sy,t:now});trace.length=Math.min(trace.length,NT)}},{passive:true});
+ addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.carte,#ecran,#grand,.table'))return;const now=performance.now(),s=Math.random();ondes.unshift({x:e.clientX,y:e.clientY,t:now,s},{x:e.clientX,y:e.clientY,t:now+300,s:s+.5});ondes.length=Math.min(ondes.length,NW);
+  /* un clic dans le premier écran retourne le sablier */
+  if(scrollY<innerHeight*.5)bonus+=Math.PI},{passive:true});}
+
+/* ===== maquettes : la pile, puis la table libre ===== */
+const LISTE=[['e-alto','alto','location de bateaux'],['e-derive','dérive','planches de surf'],['e-houle','houle','école de surf'],['e-oree','orée','paysagiste'],['e-pivoine','pivoine','fleuriste'],['p-garage-atlas','garage atlas','garage'],['p-greenhouse-cafe','greenhouse café','café'],['p-casa-teca','casa teca','hôtel'],['p-brasa','brasa','pizzeria'],['p-atelier-ondes','atelier ondes','céramique'],['p-hand-flour','hand & flour','boulangerie'],['p-lalla-nour','lalla nour','bijoux'],['p-levain','levain','boulangerie'],['p-maison-boucle','maison boucle','coiffeur'],['p-maison-fauve','maison fauve','parfumerie'],['p-slow-pour','slow pour','café'],['p-sel','sel','restaurant'],['p-plan-light','plan & light','architecte'],['p-pink-hour','pink hour','ongles'],['p-studio-arno','studio arno','décoration'],['p-the-counter','the counter','restaurant'],['s-saveurs-fes','saveurs de fès','traiteur'],['s-sami-cuts','sami cuts','barbier'],['s-nonna-pizza','nonna pizza','pizzeria']];
+const table=$('#table');
+/* la première de la liste est posée en dernier, donc en haut de la pile */
+LISTE.map((x,i)=>i).reverse().forEach(i=>{const[f,n,m]=LISTE[i];table.insertAdjacentHTML('beforeend',`<figure class="carte" tabindex="0" role="button" aria-label="voir la maquette ${n}, ${m}" data-i="${i}"><img src="img/maquettes/${f}.webp" alt="" loading="${i<8?'eager':'lazy'}" decoding="async" draggable="false"><figcaption>${n}</figcaption></figure>`)});
+const cartes=$$('.carte').sort((a,b)=>a.dataset.i-b.dataset.i);let ouvert=false,zmax=60,cw=260;
+const graine=i=>{const x=Math.sin(i*91.7+3.3)*43758.5;return x-Math.floor(x)};
+function dispose(){const W=table.clientWidth,tel=W<700,n=tel?10:cartes.length,colsN=tel?2:6,rowsN=Math.ceil(n/colsN);
+ cw=tel?Math.min(W*.48,250):Math.min(270,W/5.1);const ch=cw*9/16;
+ if(tel)table.style.height=(rowsN*(ch+22)+60)+'px';else table.style.height='';table.style.setProperty('--cw',cw+'px');
+ const H=table.clientHeight;
+ cartes.forEach((c,i)=>{const cache=i>=n;
+  const col=i%colsN,row=Math.floor(i/colsN),jx=(graine(i)-.5)*(tel?10:56),jy=(graine(i+20)-.5)*(tel?14:56);
+  let x=(col/(colsN-1))*(W-cw)+jx,y=tel?24+row*(ch+22)+jy:30+row*((H-60-ch)/(rowsN-1))+jy;
+  c._libre={x:clamp(x,0,W-cw),y:clamp(y,0,H-ch),r:(graine(i+40)-.5)*(tel?5:8),cache};
+  c._pile={x:W/2-cw*(tel?.55:.7)+(graine(i+60)-.5)*(tel?12:24),y:Math.min(H*.42,tel?40:H*.42)-ch*(tel?0:.4)+(graine(i+80)-.5)*(tel?10:18),r:(graine(i+90)-.5)*(i?14:3),cache};
+  if(c._bouge){c._bouge.x=clamp(c._bouge.x,0,W-cw);c._bouge.y=clamp(c._bouge.y,0,H-ch);place(c,c._bouge,0)}else place(c,ouvert&&!cache?c._libre:c._pile,0);
+  c.style.opacity=ouvert&&cache?0:1;c.style.pointerEvents=ouvert&&cache?'none':''})}
+/* sur la pile, les cartes sont un peu plus grandes ; étalées, elles reprennent leur taille */
+function place(c,p,t){c.style.setProperty('--x',p.x+'px');c.style.setProperty('--y',p.y+'px');c.style.setProperty('--r',p.r+'deg');c.style.setProperty('--t',t+'s');c.style.setProperty('--s',ouvert?1:(innerWidth<700?1.1:1.4))}
+function ouvre(o){ouvert=o;table.classList.toggle('pile',!o);$('#ranger').textContent=o?'rassembler les maquettes':'étaler les maquettes';
+ cartes.forEach((c,i)=>{c._bouge=null;c.style.zIndex=o?20+i:60-i;c.tabIndex=o&&!c._libre.cache?0:-1;place(c,o&&!c._libre.cache?c._libre:c._pile,o?.1+i*.045:(cartes.length-i)*.015);c.style.opacity=o&&c._libre.cache?0:1;c.style.pointerEvents=o&&c._libre.cache?'none':''})}
+dispose();ouvre(false);addEventListener('resize',dispose);
+$('#ranger').onclick=()=>{if(ouvert){ouvre(false);table.scrollIntoView({block:'start'})}else ouvre(true)};$('#toutes').onclick=()=>grand(0);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!table.dataset.auto){table.dataset.auto=1;setTimeout(()=>{if(!ouvert)ouvre(true)},calme?0:700);o.disconnect()}}),{threshold:.4}).observe(table);
+/* glisser une maquette ; un clic sans glisser l'ouvre en grand */
+cartes.forEach(c=>{let p0=null;
+ c.addEventListener('pointerdown',e=>{if(e.button>0)return;if(!ouvert){ouvre(true);return}const r=c._bouge||c._libre;p0={x:e.clientX,y:e.clientY,ox:r.x,oy:r.y,r:r.r,bouge:false};c.setPointerCapture(e.pointerId);c.style.zIndex=++zmax});
+ c.addEventListener('pointermove',e=>{if(!p0)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y;if(!p0.bouge&&Math.hypot(dx,dy)<6)return;p0.bouge=true;c.classList.add('prise');
+  const W=table.clientWidth,H=table.clientHeight,ch=cw*9/16;c._bouge={x:clamp(p0.ox+dx,-cw*.3,W-cw*.7),y:clamp(p0.oy+dy,-ch*.3,H-ch*.7),r:p0.r*.4};place(c,c._bouge,0)});
+ const fin=()=>{if(!p0)return;const b=p0.bouge;p0=null;c.classList.remove('prise');if(!b)grand(+c.dataset.i)};
+ c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',()=>{p0=null;c.classList.remove('prise')});
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();grand(+c.dataset.i)}})});
+/* le grand aperçu */
+const G=$('#grand');let gi=0,avant=null;
+function grand(i){gi=(i+LISTE.length)%LISTE.length;const[f,n,m]=LISTE[gi];$('#gimg').src='img/maquettes/'+f+'.webp';$('#gimg').alt='maquette du site '+n;$('#gnom').textContent=n;$('#gmet').textContent=m;if(!G.classList.contains('on')){avant=document.activeElement;G.classList.add('on');$('#fermer').focus()}}
+function ferme(){G.classList.remove('on');avant&&avant.focus&&avant.focus()}
+$('#fermer').onclick=ferme;$('#gav').onclick=()=>grand(gi-1);$('#gap').onclick=()=>grand(gi+1);G.addEventListener('click',e=>{if(e.target===G)ferme()});
+addEventListener('keydown',e=>{if(!G.classList.contains('on'))return;if(e.key==='Escape')ferme();else if(e.key==='ArrowRight')grand(gi+1);else if(e.key==='ArrowLeft')grand(gi-1)});
+
+/* ===== l'agent, sur le site d'un commerce ===== */
+const OK='<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#111"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="1.8"/></svg>';
+const SITES=[
+ {k:'restaurant',f:'p-sel',n:'Sel',url:'sel-restaurant.fr',fil:[['cl','bonsoir, vous avez de la place demain soir pour 4 ?'],['ag','bonsoir ! oui, à 20 h 30 près de la fenêtre. c’est à quel nom ?'],['cl','martin'],['ag','c’est noté, à demain monsieur martin.'],['ok','table réservée · demain 20 h 30 · 4 personnes']]},
+ {k:'hôtel',f:'p-casa-teca',n:'Casa Teca',url:'casateca.com',fil:[['cl','vous avez une chambre ce week-end pour deux ?'],['ag','oui, la chambre jardin est libre vendredi et samedi. je vous la garde ?'],['cl','oui, avec le petit-déjeuner'],['ag','parfait. je vous envoie le lien pour confirmer.'],['ok','chambre jardin · ven. → dim. · petit-déjeuner']]},
+ {k:'barbier',f:'s-sami-cuts',n:'Sami Cuts',url:'samicuts.fr',fil:[['cl','vous avez un créneau aujourd’hui ?'],['ag','oui : 17 h 15 ou 18 h. lequel vous va ?'],['cl','17 h 15, coupe et barbe'],['ag','c’est réservé. à tout à l’heure !'],['ok','coupe + barbe · aujourd’hui 17 h 15']]}];
+const choix=$('#choix'),wfil=$('#wfil'),site=$('#site');let tours=[],actif=-1,vu=false;
+SITES.forEach((s,i)=>{choix.insertAdjacentHTML('beforeend',`<button role="tab" type="button" aria-selected="false">${s.k}</button>`);site.insertAdjacentHTML('beforeend',`<img src="img/maquettes/${s.f}.webp" alt="site ${s.n}" loading="lazy" decoding="async">`)});
+const onglets=$$('#choix button'),fonds=$$('#site img');
+function glisse(){const b=onglets[actif],i=choix.querySelector('i');i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
+/* le site à l'échelle réelle dans le cadre ; sur petit écran, on zoome sur la fenêtre de l'agent pendant la conversation */
+const ecran=$('#ecran'),plan=$('#plan'),wg=$('.widget');let zoome=false;
+function cadre(){const w=ecran.clientWidth,k0=w/1100,petit=k0<.72,H=petit?Math.max(659*k0,Math.min(500,innerHeight*.62)):659*k0;ecran.style.height=H+'px';
+ if(zoome&&petit){const wh=wg.offsetHeight||380,x0=1100-22-300,y0=659-22-wh,kz=Math.min((w-28)/300,(H-28)/wh);let tx=w/2-(x0+150)*kz,ty=H/2-(y0+wh/2)*kz;tx=Math.max(tx,w-1100*kz);ty=Math.max(ty,H-659*kz);plan.style.transform=`translate(${tx}px,${ty}px) scale(${kz})`}
+ else if(petit){const k=H/659;plan.style.transform=`translate(${(w-1100*k)*.8}px,0px) scale(${k})`}else plan.style.transform=`translate(0px,${(H-659*k0)/2}px) scale(${k0})`}
+addEventListener('resize',cadre);cadre();
+function montre(k){tours.forEach(clearTimeout);tours=[];actif=k;zoome=false;wg.classList.add('ferme');cadre();const s=SITES[k];onglets.forEach((b,i)=>b.setAttribute('aria-selected',i===k));fonds.forEach((im,i)=>{if(i===k)im.loading='eager';im.classList.toggle('on',i===k)});glisse();
+ $('#url').textContent=s.url;$('#wnom').textContent=s.n;$('#av').textContent=s.n[0];wfil.innerHTML='';
+ const ajoute=(c,t)=>{wfil.insertAdjacentHTML('beforeend',c==='ok'?`<div class="m ok">${OK}<span>${t}</span></div>`:`<div class="m ${c}">${t}</div>`)};
+ if(calme){wg.classList.remove('ferme');s.fil.forEach(([c,t])=>ajoute(c,t));return}
+ tours.push(setTimeout(()=>wg.classList.remove('ferme'),1000));tours.push(setTimeout(()=>{zoome=true;cadre()},1500));
+ let at=2300;s.fil.forEach(([c,t])=>{if(c==='ag'){tours.push(setTimeout(()=>ajoute('pts','<i></i><i></i><i></i>'),at));at+=1100;tours.push(setTimeout(()=>{wfil.querySelector('.pts')?.remove();ajoute(c,t)},at))}else{tours.push(setTimeout(()=>ajoute(c,t),at))}at+=c==='cl'?900:1300});
+ tours.push(setTimeout(()=>{zoome=false;cadre()},at+2600))}
+onglets.forEach((b,i)=>b.onclick=()=>montre(i));
+choix.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=(actif+(e.key==='ArrowRight'?1:-1)+SITES.length)%SITES.length;montre(k);onglets[k].focus()}});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&actif<0){montre(0);o.disconnect()}}),{threshold:.5}).observe(ecran);
+addEventListener('resize',()=>actif>=0&&glisse());
+
+/* secours si l'observateur ne se déclenche pas : on regarde aussi au défilement */
+let agVu=false;const dedans=(el,k)=>{const b=el.getBoundingClientRect();return b.top<innerHeight*(1-k)&&b.bottom>innerHeight*k};
+function verifie(){if(!ouvert&&!table.dataset.auto&&dedans(table,.3)){table.dataset.auto=1;setTimeout(()=>{if(!ouvert)ouvre(true)},calme?0:700)}if(!agVu&&dedans($('.ecran'),.25)){agVu=true;if(actif<0)montre(0)}$$('.monte:not(.vu)').forEach(el=>{if(dedans(el,.1))el.classList.add('vu')})}
+addEventListener('scroll',verifie,{passive:true});setTimeout(verifie,300);
+
+/* ===== apparitions ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vu');io.unobserve(e.target)}),{threshold:.25});
+$$('.monte').forEach(el=>io.observe(el));
+
+/* ===== boutons : légère attraction vers le curseur ===== */
+if(!calme&&matchMedia('(hover:hover)').matches)$$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.22}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+requestAnimationFrame(()=>document.documentElement.classList.add('pret'));
+})();
+</script>
+</body></html>
