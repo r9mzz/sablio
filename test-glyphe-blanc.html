@@ -291,10 +291,10 @@ function dispose(){const W=table.clientWidth,tel=W<700,n=tel?10:cartes.length,co
 function place(c,p,t){c.style.setProperty('--x',p.x+'px');c.style.setProperty('--y',p.y+'px');c.style.setProperty('--r',p.r+'deg');c.style.setProperty('--t',t+'s');c.style.setProperty('--s',ouvert?1:(innerWidth<700?1.1:1.4))}
 function lance(c,a,b,d,i){const sa=innerWidth<700?1.1:1.4,tf=(p,k)=>`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${k})`;
  const m={x:a.x+(b.x-a.x)*.55,y:Math.min(a.y,b.y)-50-graine(i+7)*60,r:b.r+(graine(i+3)-.5)*34};
- c.style.transition='box-shadow .4s';const an=c.animate([{transform:tf(a,sa)},{transform:tf(m,(sa+1)/2+.08),offset:.5},{transform:tf(b,1)}],{duration:1050,delay:d*1000,easing:'cubic-bezier(.33,.9,.25,1)',fill:'backwards'});
+ c.style.transition='box-shadow .4s';const an=c.animate([{transform:tf(a,sa)},{transform:tf(m,(sa+1)/2+.08),offset:.5},{transform:tf(b,1)}],{duration:640,delay:d*1000,easing:'cubic-bezier(.3,.85,.3,1)',fill:'backwards'});
  an.onfinish=an.oncancel=()=>{c.style.transition=''}}
 function ouvre(o){ouvert=o;table.classList.toggle('pile',!o);$('#ranger').textContent=o?'rassembler les maquettes':'étaler les maquettes';
- cartes.forEach((c,i)=>{c._bouge=null;c.style.zIndex=o?20+i:60-i;c.tabIndex=o&&!c._libre.cache?0:-1;if(o&&!c._libre.cache&&!calme){place(c,c._libre,0);lance(c,c._pile,c._libre,.08+i*.06,i)}else place(c,o&&!c._libre.cache?c._libre:c._pile,o?0:(cartes.length-i)*.015);c.style.opacity=o&&c._libre.cache?0:1;c.style.pointerEvents=o&&c._libre.cache?'none':''})}
+ cartes.forEach((c,i)=>{c._bouge=null;c.style.zIndex=o?20+i:60-i;c.tabIndex=o&&!c._libre.cache?0:-1;if(o&&!c._libre.cache&&!calme){place(c,c._libre,0);lance(c,c._pile,c._libre,.02+i*.022,i)}else place(c,o&&!c._libre.cache?c._libre:c._pile,o?0:(cartes.length-i)*.015);c.style.opacity=o&&c._libre.cache?0:1;c.style.pointerEvents=o&&c._libre.cache?'none':''})}
 dispose();ouvre(false);addEventListener('resize',dispose);
 $('#ranger').onclick=()=>{if(ouvert){ouvre(false);table.scrollIntoView({block:'start'})}else ouvre(true)};
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!table.dataset.auto){table.dataset.auto=1;setTimeout(()=>{if(!ouvert)ouvre(true)},calme?0:700);o.disconnect()}}),{threshold:.4}).observe(table);
