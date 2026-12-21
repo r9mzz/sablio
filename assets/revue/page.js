@@ -96,8 +96,9 @@ let Tm=0;function annonce(texte){const m=M[actif()];mot(texte||t('gal',m[1]));su
 
 /* ---------- les états ---------- */
 /* une seule entrée d'historique : le bouton retour du téléphone ferme ce qui est ouvert, sans quitter le site */
-let pile=false,ignore=0;const empile=()=>{if(!pile){pile=true;history.pushState({s:1},'')}},retour=()=>{if(pile){pile=false;ignore++;history.back()}accueil()};
-addEventListener('popstate',()=>{if(ignore)return void ignore--;pile=false;if(e!=='accueil'||parle)accueil()});
+/* tant qu'un retour est en route, on n'ajoute rien : on remet l'entrée quand il est arrivé, si quelque chose s'est rouvert entre-temps */
+let pile=false,enRoute=false;const pousse=()=>history.pushState({s:1},''),empile=()=>{if(!pile){pile=true;enRoute||pousse()}},retour=()=>{if(pile){pile=false;if(!enRoute){enRoute=true;history.back()}}accueil()};
+addEventListener('popstate',()=>{if(enRoute){enRoute=false;if(pile)pousse();return}pile=false;if(e!=='accueil'||parle)accueil()});
 const montre=(x,b)=>{x.classList.toggle('cache',!b);x.inert=!b};
 function etat(n){e=n;corps.dataset.e=n;if(n!=='accueil')corps.classList.remove('entre');OUVRE.c=0;GAL.c=n==='galerie'?1:0;CACHE.c=n==='panneau'||parle&&n==='accueil'?1:0;PETIT.c=parle&&n==='galerie'?1:0;
  montre($('#voir'),n==='accueil'&&!parle);montre($('#legende'),n==='galerie'&&!parle);montre($('#mienne'),n==='galerie'&&!parle);montre($('#panneau'),n==='panneau'&&!parle);
