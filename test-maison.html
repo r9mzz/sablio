@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0}html{background:var(--fond);color:var(--ink);font:400 17px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
 a{color:inherit;text-decoration:none}::selection{background:var(--or);color:var(--fond)}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;transition:opacity .9s var(--doux)}
-#voile{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#050403f0 0%,#050403b8 34%,#05040300 62%),linear-gradient(#05040300 70%,#050403cc)}@media(max-width:820px){#voile{background:linear-gradient(#05040300 22%,#050403d9 52%,#050403f2)}}.sans-gl #gl,.sans-gl #voile{display:none}.sans-gl body{background:radial-gradient(60% 50% at 70% 45%,#2a1d10,var(--fond))}
+#voile{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#000000f0 0%,#000000b3 34%,#00000000 62%),linear-gradient(#00000000 70%,#000000cc)}@media(max-width:820px){#voile{background:linear-gradient(#00000000 22%,#000000d9 52%,#000000f2)}}.sans-gl #gl,.sans-gl #voile{display:none}.sans-gl body{background:radial-gradient(60% 50% at 70% 45%,#2a1d10,var(--fond))}
 main,header,footer{position:relative;z-index:2}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
 /* barre du haut */
@@ -26,7 +26,7 @@ header .bouton{height:40px;padding:0 16px;font-size:14px}
 h1{font-weight:400;font-size:clamp(44px,5.9vw,100px);line-height:.92;letter-spacing:-.055em;max-width:9.5em}
 h1 em{font-style:normal;color:var(--mute)}
 .bas{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:clamp(24px,5vh,48px);flex-wrap:wrap}
-.bas p{max-width:30em;color:#cfc6b8}.actions{display:flex;gap:10px;flex-wrap:wrap}
+.bas p{max-width:30em;color:#c9c9c5}.actions{display:flex;gap:10px;flex-wrap:wrap}
 .cue{position:absolute;right:clamp(18px,4vw,48px);top:50%;writing-mode:vertical-rl;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--mute)}
 .cue:after{content:"";display:block;width:1px;height:60px;margin:14px auto 0;background:linear-gradient(var(--mute),transparent);animation:cue 2s var(--doux) infinite}@keyframes cue{from{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}to{transform:scaleY(0);transform-origin:bottom}}
 /* chapitre 2 : la phrase qui s'allume */
@@ -45,12 +45,12 @@ h1 em{font-style:normal;color:var(--mute)}
 .compte{font-family:var(--mono);font-size:12px;color:var(--mute)}
 /* chapitre 4 : l'agent */
 .agent{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;padding:12vh clamp(18px,4vw,48px)}
-.agent h2,.etapes h2{font-weight:400;font-size:clamp(36px,5vw,80px);line-height:.98;letter-spacing:-.05em}.agent .txt p{margin-top:22px;max-width:28em;color:#cfc6b8}
-.chat{border-radius:22px;background:#0f0c09e6;box-shadow:0 0 0 1px var(--ligne),0 40px 120px -40px #000;padding:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.agent h2,.etapes h2{font-weight:400;font-size:clamp(36px,5vw,80px);line-height:.98;letter-spacing:-.05em}.agent .txt p{margin-top:22px;max-width:28em;color:#c9c9c5}
+.chat{border-radius:22px;background:linear-gradient(#171717eb,#0a0a0aeb);box-shadow:inset 0 1px 0 #ffffff24,0 0 0 1px #ffffff12,0 40px 120px -40px #000,0 0 160px -60px #ffffff26;padding:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .chat .haut{display:flex;align-items:center;gap:10px;padding:4px 6px 16px;border-bottom:1px solid var(--ligne)}.chat .pastille{width:30px;height:30px;border-radius:50%;background:var(--or);display:grid;place-items:center}.chat .pastille svg{height:14px}
 .chat .haut b{font-weight:500;font-size:15px}.chat .haut i{font-style:normal;margin-inline-start:auto;font-family:var(--mono);font-size:11px;color:#7fbf8a}
 .fil{display:flex;flex-direction:column;gap:10px;min-height:330px;padding:18px 4px 4px}
-.bu{max-width:82%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.4;animation:pop .6s var(--doux) backwards}.bu.cl{align-self:flex-end;background:var(--ink);color:var(--fond);border-bottom-right-radius:6px}.bu.ag{background:#1f1a14;border-bottom-left-radius:6px}
+.bu{max-width:82%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.4;animation:pop .6s var(--doux) backwards}.bu.cl{align-self:flex-end;background:var(--ink);color:var(--fond);border-bottom-right-radius:6px}.bu.ag{background:linear-gradient(#232323,#1a1a1a);box-shadow:inset 0 1px 0 #ffffff12;border-bottom-left-radius:6px}
 .bu.pts{display:flex;gap:4px;padding:14px 16px}.bu.pts i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:saut .5s ease-in-out infinite alternate}.bu.pts i:nth-child(2){animation-delay:.15s}.bu.pts i:nth-child(3){animation-delay:.3s}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}@keyframes saut{to{transform:translateY(-4px)}}
 /* chapitre 5 : comment ça se passe */
@@ -122,10 +122,41 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 .essai{font:400 15px "Host Grotesk",system-ui,sans-serif;text-transform:none}
 .mini{font:400 15px "Host Grotesk",system-ui,sans-serif;text-transform:none;letter-spacing:-.01em}
 @media(max-width:1000px){.grille{grid-template-columns:1fr 1fr}}@media(max-width:620px){.grille{grid-template-columns:1fr;gap:36px}}
+/* minuscules, nuances, lumières, rail des maquettes, boutons (22/12/2026) */
+body{text-transform:lowercase}
+:root{--cw:min(64vw,1040px)}@media(max-width:820px){:root{--cw:84vw}}
+.logo svg{height:20px;width:auto;filter:drop-shadow(0 0 10px #ffffff40)}
+#lampe{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(560px circle at var(--lx,72%) var(--ly,38%),#ffffff14,#ffffff05 40%,transparent 70%)}
+@media(hover:none){#lampe{display:none}}
+h1,h2{background:linear-gradient(180deg,#fff 30%,#bdbdb9);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em,h2 em{background:linear-gradient(180deg,#9a9a96,#5d5d5a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vitrine{position:relative}.vitrine:before{content:"";position:absolute;left:50%;top:38%;width:90vw;height:70vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#ffffff12,transparent);pointer-events:none;z-index:-1}
+.rail{position:relative;display:flex;gap:clamp(16px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*clamp(18px,4vw,48px));padding:24px calc(50vw - var(--cw)/2) 36px;cursor:grab;outline:none}
+.rail::-webkit-scrollbar{display:none}.rail.tire{cursor:grabbing;scroll-snap-type:none;user-select:none}.rail:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.rail .carte{flex:0 0 var(--cw);scroll-snap-align:center;opacity:.28;transform:scale(.93);filter:grayscale(1);transition:opacity .7s var(--doux),transform .7s var(--doux),filter .7s var(--doux)}
+.rail .carte.actif{opacity:1;transform:none;filter:none}
+.rail .carte .img{clip-path:none;border-radius:14px;box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #ffffff1a;transition:box-shadow .7s var(--doux)}
+.rail .carte.actif .img{box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #ffffff26,0 60px 160px -60px #ffffff47}
+.rail .carte img{transform:none!important;pointer-events:none}.rail .carte figcaption{opacity:1;transform:none;font-size:19px}
+.vbas{display:flex;align-items:center;gap:clamp(16px,3vw,40px);margin-top:28px}
+.pilote{display:flex;align-items:center;gap:14px;font:500 13px var(--mono);font-variant-numeric:tabular-nums;color:var(--mute)}
+.fleche{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(#1d1d1d,#0c0c0c);color:#fff;font-size:17px;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff26,0 0 0 1px #ffffff1a;transition:transform .4s var(--doux),box-shadow .4s}
+.fleche:hover{box-shadow:inset 0 1px 0 #ffffff40,0 0 0 1px #ffffff40,0 0 30px -6px #ffffff40}.fleche:active{transform:scale(.92)}
+.trait{flex:1;height:1px;background:#ffffff1f;position:relative;overflow:hidden}.trait i{position:absolute;inset:0;background:linear-gradient(90deg,#ffffff40,#fff);transform-origin:left;transform:scaleX(0)}
+@media(max-width:820px){.trait{display:none}.vbas{justify-content:space-between}}
+.bouton{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#d6d6d2);box-shadow:inset 0 1px 0 #fff,4px 4px 0 #ffffff30}
+.bouton:hover{background:linear-gradient(180deg,#fff,#e8e8e4)}.bouton:active{transform:scale(.97)}
+.bouton:before{content:"";position:absolute;inset:-2px;background:linear-gradient(105deg,transparent 38%,#ffffffe6 50%,transparent 62%);transform:translateX(-110%);transition:transform 1s var(--doux);pointer-events:none}
+.bouton:hover:before{transform:translateX(110%)}
+.bouton.vide{background:linear-gradient(180deg,#151515,#000);box-shadow:inset 0 0 0 1px #ffffffb3,inset 0 1px 0 #fff}.bouton.vide:hover{background:linear-gradient(180deg,#222,#050505)}.bouton.vide:before{background:linear-gradient(105deg,transparent 38%,#ffffff33 50%,transparent 62%)}
+.roule{display:inline-flex;position:relative}.roule i{display:inline-block;overflow:hidden;height:1.2em;line-height:1.2;font-style:normal}
+.roule b{display:block;font-weight:inherit;transition:transform .6s var(--doux);transition-delay:calc(var(--d)*14ms)}
+.bouton:hover .roule b,header nav a:hover .roule b,a:focus-visible .roule b{transform:translateY(-100%)}
+@media(prefers-reduced-motion:reduce){.roule b{transition:none}.bouton:before{display:none}}
 </style></head>
 <body>
-<div id="intro" aria-hidden="true"><div class="charge"><pre id="introArt"></pre><div class="jauge"><i id="introBar"></i></div><p id="introPct">CHARGEMENT 000%</p></div></div><div id="grain" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><div id="voile" aria-hidden="true"></div>
-<header><a class="logo" href="#"><canvas id="pxlogo" width="11" height="15" aria-hidden="true"></canvas>maison sablio</a>
+<div id="intro" aria-hidden="true"><div class="charge"><pre id="introArt"></pre><div class="jauge"><i id="introBar"></i></div><p id="introPct">CHARGEMENT 000%</p></div></div><div id="grain" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><div id="voile" aria-hidden="true"></div><div id="lampe" aria-hidden="true"></div>
+<header><a class="logo" href="#"><svg viewBox="0 0 28 36" aria-hidden="true"><path fill="currentColor" d="M0 0h28L14.8 18 28 36H0l13.2-18z"/></svg>maison sablio</a>
 <nav><a href="#maquettes">Maquettes</a><a href="#agent">L’agent</a><a href="#fin">Comment</a><a class="bouton" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">Nous écrire</a></nav></header>
 <main>
 <section class="hero" id="haut">
@@ -137,8 +168,8 @@ h1,h2{text-wrap:balance}p{text-wrap:pretty}
 
 <section class="vitrine" id="maquettes">
  <div class="vtete monte"><h2>Des sites qui vous ressemblent.<em> Le vôtre sera le prochain.</em></h2></div>
- <div class="grille" id="grille"></div>
- <div class="vbas"><button class="bouton vide" id="plus" type="button">Voir les six autres</button><a class="bouton" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">Je veux le même <span aria-hidden="true">↗</span></a></div>
+ <div class="rail" id="rail" tabindex="0" aria-label="maquettes, faites glisser ou utilisez les flèches"></div>
+ <div class="vbas"><div class="pilote"><button class="fleche" id="prec" type="button" aria-label="maquette précédente">←</button><span id="compte">01 / 12</span><button class="fleche" id="suiv" type="button" aria-label="maquette suivante">→</button></div><span class="trait"><i id="avance"></i></span><a class="bouton" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">je veux le même ↗</a></div>
 </section>
 
 <section class="agent" id="agent">
@@ -215,6 +246,7 @@ void main(){vec2 cel=floor(gl_FragCoord.xy/P),loc=fract(gl_FragCoord.xy/P);vec4 
   vec3 tc=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+k+w*.3));tc*=smoothstep(.0,.25,ra)*(.55+.45*sin(z*2.+w*12.));
   vec3 tq=floor(tc*3.+b8(q))/3.;tq*=step(.5,mod(q.x+q.y,2.))*.35+.65;
   sortie=mix(sortie,tq,clamp(TUN,0.,1.));}
+ vec2 vv=gl_FragCoord.xy/(C*P)-.5;sortie*=1.-.7*dot(vv,vv);
  gl_FragColor=vec4(sortie,1.);}`
 function prog(fs){const p=gl.createProgram();for(const[t,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);gl.attachShader(p,s)}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);return p}
 try{P1=prog(SCENE);P2=prog(ASCII)}catch(e){console.error(e);document.documentElement.classList.add('sans-gl')}
@@ -239,7 +271,7 @@ function boucle(now){requestAnimationFrame(boucle);if(document.hidden)return;if(
 requestAnimationFrame(boucle);if(calme){regle();image(0)}
 }}
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
-addEventListener('pointerdown',e=>{if(calme||e.target.closest('a,button,input,.carte,.chat'))return;rip={x:e.clientX/innerWidth,y:1-e.clientY/innerHeight,t:performance.now()}},{passive:true});
+addEventListener('pointerdown',e=>{if(calme||e.target.closest('a,button,input,.rail,.chat'))return;rip={x:e.clientX/innerWidth,y:1-e.clientY/innerHeight,t:performance.now()}},{passive:true});
 
 /* où est le sablier selon le chapitre */
 const portable=()=>innerWidth<820;
@@ -284,9 +316,22 @@ function glitch(fig){const img=fig.querySelector('img'),boite=fig.querySelector(
   for(let b=0;b<n;b++){const j0=Math.random()*ro|0,hh=1+(Math.random()*ro*.22|0);q.fillStyle='#000';q.fillRect(0,j0*ch,w,hh*ch);q.fillStyle='#f4f4f1';
    for(let j=j0;j<Math.min(ro,j0+hh);j++)for(let i=0;i<co;i++){const a=(j*co+i)*4,l=(p[a]*.3+p[a+1]*.59+p[a+2]*.11)/255;const c=RP[Math.min(9,l*10|0)];if(c!==' ')q.fillText(c,i*cw,j*ch)}}
   const sj=Math.random()*h,sh=8+Math.random()*30;q.drawImage(img,0,sj/h*img.naturalHeight,img.naturalWidth,sh/h*img.naturalHeight,(Math.random()-.5)*40,sj,w,sh)},55)}
-/* la vitrine : une grille simple ; chaque maquette apparaît tramée en 1 bit puis se révèle, une seule fois */
-const grille=$('#grille');grille.innerHTML=LISTE.map(([f,n,m],i)=>`<figure class="carte${i>5?' cache':''}" data-z="1"><div class="img"><img src="img/maquettes/${f}.webp" alt="Maquette du site ${n}, ${m}" loading="lazy" decoding="async"></div><figcaption>${n}<span>${m}</span></figcaption></figure>`).join('');
-$('#plus').addEventListener('click',e=>{grille.querySelectorAll('.carte.cache').forEach(c=>{c.classList.remove('cache');io.observe(c)});e.currentTarget.remove()});
+/* la vitrine : un rail de grandes maquettes ; celle du centre est éclairée, les autres restent dans l'ombre */
+const rail=$('#rail');rail.innerHTML=LISTE.map(([f,n,m],i)=>`<figure class="carte" data-z="1" data-i="${i}"><div class="img"><img src="img/maquettes/${f}.webp" alt="Maquette du site ${n}, ${m}" loading="${i<3?'eager':'lazy'}" decoding="async" draggable="false"></div><figcaption>${n}<span>${m}</span></figcaption></figure>`).join('');
+const cartes=[...rail.children];let act=-1,railVu=false,rq=0;
+function majRail(){rq=0;const c=rail.scrollLeft+rail.clientWidth/2;let best=0,bd=1e9;cartes.forEach((k,i)=>{const d=Math.abs(k.offsetLeft+k.offsetWidth/2-c);if(d<bd){bd=d;best=i}});
+ $('#avance').style.transform='scaleX('+((rail.scrollLeft/Math.max(1,rail.scrollWidth-rail.clientWidth))||0).toFixed(3)+')';
+ if(best===act)return;act=best;cartes.forEach((k,i)=>k.classList.toggle('actif',i===act));$('#compte').textContent=String(act+1).padStart(2,'0')+' / '+LISTE.length;if(railVu)revele(cartes[act])}
+rail.addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(majRail)},{passive:true});addEventListener('resize',majRail);
+const aller=i=>{i=Math.max(0,Math.min(LISTE.length-1,i));const k=cartes[i];rail.scrollTo({left:k.offsetLeft-(rail.clientWidth-k.offsetWidth)/2,behavior:calme?'auto':'smooth'})};
+$('#prec').addEventListener('click',()=>aller(act-1));$('#suiv').addEventListener('click',()=>aller(act+1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();aller(act+1)}if(e.key==='ArrowLeft'){e.preventDefault();aller(act-1)}});
+let tir=null,bouge=false;rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;tir={x:e.clientX,s:rail.scrollLeft};bouge=false});
+addEventListener('pointermove',e=>{if(!tir)return;const dx=e.clientX-tir.x;if(!bouge&&Math.abs(dx)>5){bouge=true;rail.classList.add('tire')}if(bouge)rail.scrollLeft=tir.s-dx},{passive:true});
+addEventListener('pointerup',()=>{if(!tir)return;tir=null;if(bouge){rail.classList.remove('tire');majRail();aller(act)}});
+rail.addEventListener('click',e=>{if(bouge){e.preventDefault();return}const k=e.target.closest('.carte');if(k&&+k.dataset.i!==act)aller(+k.dataset.i)});
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!railVu){railVu=true;revele(cartes[act])}},{threshold:.35}).observe(rail);
+requestAnimationFrame(majRail);
 /* l'agent : on choisit une question, il répond */
 const QA=[['Une table pour 4 ce soir ?','Bonsoir ! Oui, à 20 h 30 en terrasse. Je la réserve à quel nom ?'],['Vous êtes ouverts dimanche ?','Oui, le dimanche de 12 h à 15 h. Le soir, c’est fermé.'],['Il y a un menu sans gluten ?','Oui, trois plats sans gluten sont marqués sur la carte. Je préviens la cuisine ?'],['Je peux venir avec mon chien ?','Bien sûr, en terrasse. On lui apporte même un bol d’eau.']];
 const puces=$('#puces');puces.innerHTML=QA.map(([q],i)=>`<button type="button" data-i="${i}">${q}</button>`).join('');
@@ -333,7 +378,10 @@ Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(()=
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target._vu){e.target._vu=1;brouille(e.target,e.target.matches('h2')?1000:600)}}),{threshold:.6});
 document.querySelectorAll('main h2').forEach(el=>io2.observe(el));
 /* les boutons se brouillent au survol */
-document.querySelectorAll('.bouton,header nav a').forEach(b=>b.addEventListener('pointerenter',()=>brouille(b,380)));
+document.querySelectorAll('.bouton,header nav a').forEach(b=>{const t=b.textContent.replace(/\s+/g,' ').trim();b.setAttribute('aria-label',t);const e=c=>c===' '?'&nbsp;':c.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ b.innerHTML='<span class="roule" aria-hidden="true">'+[...t].map((c,k)=>'<i style="--d:'+k+'"><b>'+e(c)+'</b><b>'+e(c)+'</b></i>').join('')+'</span>'});
+/* la lampe suit la souris */
+const lampe=$('#lampe');if(lampe&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{lampe.style.setProperty('--lx',e.clientX+'px');lampe.style.setProperty('--ly',e.clientY+'px')},{passive:true});
 /* les mots de la phrase se décodent en s'allumant */
 
 /* le logo en pixel art : 11 × 15 pixels, le sable descend grain par grain */
