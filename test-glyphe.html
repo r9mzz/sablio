@@ -32,6 +32,7 @@ body>header{position:fixed;inset:0 0 auto;display:flex;align-items:center;justif
 .btn.petit{height:42px;padding:0 6px 0 18px;font-size:15px;gap:10px}.btn.petit .rond{width:30px;height:30px}
 .btn.vide{background:transparent;color:var(--ink);padding:0 24px;box-shadow:inset 0 0 0 1px #ffffff33;transition:box-shadow .4s,background .4s,transform .4s var(--doux)}.btn.vide:hover{background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff80}
 .rondb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #ffffff17;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s,transform .4s var(--doux)}.rondb:hover{background:#ffffff26}.rondb:active{transform:scale(.94)}.rondb svg{width:16px;height:16px}
+.teinte{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background .3s,transform .6s var(--doux)}.teinte:hover{background:#ffffff14;transform:rotate(180deg)}.teinte svg{width:19px;height:19px}
 /* premier écran */
 .ouv{min-height:100svh;display:grid;align-content:end;padding:0 var(--pad) clamp(36px,8vh,80px)}
 .ouv h1{font-size:clamp(46px,6.4vw,112px);max-width:11em}
@@ -105,7 +106,7 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--pa
 <body>
 <canvas id="champ" aria-hidden="true"></canvas>
 <header><a class="marque" href="#" aria-label="maison sablio"><svg viewBox="0 0 28 36" aria-hidden="true"><path fill="currentColor" d="M0 0h28L14.8 18 28 36H0l13.2-18z"/></svg><span><i>maison</i> <b>sablio</b></span></a>
-<nav class="nav"><a class="lien" href="#maquettes">maquettes</a><a class="lien" href="#agent">l’agent</a><a class="btn petit" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">nous écrire<span class="rond"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a></nav></header>
+<nav class="nav"><a class="lien" href="#maquettes">maquettes</a><a class="lien" href="#agent">l’agent</a><a class="teinte" id="teinte" href="test-glyphe-blanc.html" aria-label="passer en blanc"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></a><a class="btn petit" href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">nous écrire<span class="rond"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a></nav></header>
 <main>
 <section class="ouv" id="haut">
  <h1><span class="l"><span>des sites pour tous.</span></span><span class="l"><span>et un agent qui répond.</span></span></h1>
@@ -237,7 +238,7 @@ function regle(){const H=innerHeight,y=scrollY,gal=$('#maquettes'),ag=$('#agent'
  const inGal=clamp((y-gal.offsetTop+H*.6)/(H*.6),0,1)*(1-clamp((y-ag.offsetTop+H*.6)/(H*.6),0,1)),pf=clamp((y-fin.offsetTop+H*.7)/(H*.6),0,1),dansAg=y>ag.offsetTop-H*.45&&pf<.5;
  cible.yaw=mx*.6;cible.pitch=my*.25;cible.flip=bonus+Math.PI*clamp((y-gal.offsetTop+H*.6)/H,0,1)+Math.PI*clamp((y-ag.offsetTop+H*.3)/H,0,1);
  const A=innerWidth/innerHeight,base=portable()?0:Math.min(1.02,A*.62);cible.off=inGal>.5||pf>.5?0:dansAg&&!portable()?-base*1.05:base;
- const kd=clamp(y/(H*.9),0,1),ka=clamp((y-H)/H,0,1);cible.zoom=portable()?1.45-.2*kd:1;cible.oy=portable()?.34-.56*kd+.22*ka:0;cible.op=inGal>.3?.28:pf>.3?.45:dansAg?.22:portable()?.6:1}
+ const kd=clamp(y/(H*.9),0,1),ka=clamp((y-H)/H,0,1);cible.zoom=portable()?1.45-.2*kd:1;cible.oy=portable()?.34-.56*kd+.22*ka:0;cible.op=inGal>.3?.34:pf>.3?.5:dansAg?.28:portable()?.72:1}
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
 if(!calme){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const now=performance.now();derMv=now;if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){sx=e.clientX;sy=e.clientY;trace.unshift({x:sx,y:sy,t:now});trace.length=Math.min(trace.length,NT)}},{passive:true});
  addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.carte,#ecran,#grand,.table'))return;const now=performance.now(),s=Math.random();ondes.unshift({x:e.clientX,y:e.clientY,t:now,s},{x:e.clientX,y:e.clientY,t:now+300,s:s+.5});ondes.length=Math.min(ondes.length,NW);
@@ -264,8 +265,12 @@ function dispose(){const W=table.clientWidth,tel=W<700,n=tel?10:cartes.length,co
   c.style.opacity=ouvert&&cache?0:1;c.style.pointerEvents=ouvert&&cache?'none':''})}
 /* sur la pile, les cartes sont un peu plus grandes ; étalées, elles reprennent leur taille */
 function place(c,p,t){c.style.setProperty('--x',p.x+'px');c.style.setProperty('--y',p.y+'px');c.style.setProperty('--r',p.r+'deg');c.style.setProperty('--t',t+'s');c.style.setProperty('--s',ouvert?1:(innerWidth<700?1.1:1.4))}
+function lance(c,a,b,d,i){const sa=innerWidth<700?1.1:1.4,tf=(p,k)=>`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${k})`;
+ const m={x:a.x+(b.x-a.x)*.55,y:Math.min(a.y,b.y)-50-graine(i+7)*60,r:b.r+(graine(i+3)-.5)*34};
+ c.style.transition='box-shadow .4s';const an=c.animate([{transform:tf(a,sa)},{transform:tf(m,(sa+1)/2+.08),offset:.5},{transform:tf(b,1)}],{duration:1050,delay:d*1000,easing:'cubic-bezier(.33,.9,.25,1)',fill:'backwards'});
+ an.onfinish=an.oncancel=()=>{c.style.transition=''}}
 function ouvre(o){ouvert=o;table.classList.toggle('pile',!o);$('#ranger').textContent=o?'rassembler les maquettes':'étaler les maquettes';
- cartes.forEach((c,i)=>{c._bouge=null;c.style.zIndex=o?20+i:60-i;c.tabIndex=o&&!c._libre.cache?0:-1;place(c,o&&!c._libre.cache?c._libre:c._pile,o?.1+i*.045:(cartes.length-i)*.015);c.style.opacity=o&&c._libre.cache?0:1;c.style.pointerEvents=o&&c._libre.cache?'none':''})}
+ cartes.forEach((c,i)=>{c._bouge=null;c.style.zIndex=o?20+i:60-i;c.tabIndex=o&&!c._libre.cache?0:-1;if(o&&!c._libre.cache&&!calme){place(c,c._libre,0);lance(c,c._pile,c._libre,.08+i*.06,i)}else place(c,o&&!c._libre.cache?c._libre:c._pile,o?0:(cartes.length-i)*.015);c.style.opacity=o&&c._libre.cache?0:1;c.style.pointerEvents=o&&c._libre.cache?'none':''})}
 dispose();ouvre(false);addEventListener('resize',dispose);
 $('#ranger').onclick=()=>{if(ouvert){ouvre(false);table.scrollIntoView({block:'start'})}else ouvre(true)};
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!table.dataset.auto){table.dataset.auto=1;setTimeout(()=>{if(!ouvert)ouvre(true)},calme?0:700);o.disconnect()}}),{threshold:.4}).observe(table);
@@ -317,6 +322,9 @@ let agVu=false;const dedans=(el,k)=>{const b=el.getBoundingClientRect();return b
 function verifie(){if(!ouvert&&!table.dataset.auto&&dedans(table,.3)){table.dataset.auto=1;setTimeout(()=>{if(!ouvert)ouvre(true)},calme?0:700)}if(!agVu&&dedans($('.ecran'),.25)){agVu=true;if(actif<0)montre(0)}$$('.monte:not(.vu)').forEach(el=>{if(dedans(el,.1))el.classList.add('vu')})}
 addEventListener('scroll',verifie,{passive:true});setTimeout(verifie,300);
 
+/* changer de couleur en gardant l'endroit où l'on est */
+$('#teinte').addEventListener('click',()=>{try{sessionStorage.setItem('sablio-y',scrollY)}catch(e){}});
+try{const y=sessionStorage.getItem('sablio-y');if(y){sessionStorage.removeItem('sablio-y');scrollTo({top:+y,behavior:'instant'})}}catch(e){}
 /* ===== apparitions ===== */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vu');io.unobserve(e.target)}),{threshold:.25});
 $$('.monte').forEach(el=>io.observe(el));
