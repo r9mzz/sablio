@@ -102,6 +102,9 @@ h1{font-size:24px;line-height:1.22}.p{font-size:14px;margin-top:10px}.tete{inset
 @media(min-width:701px){.scene{--pdy:44px}.pilule{--py:104px}#h1{font-size:clamp(34px,3.4vw,54px)!important}.tete .p{margin-top:20px!important}}
 @media(max-width:700px){.scene{--pdy:56px}.pilule{--py:80px;height:42px}#h1{font-size:31px!important;line-height:1.06!important}.tete .p{margin-top:16px!important}.scene[data-e="0"] .c{transform:translate(calc(sin(var(--i)*2.1)*10px),calc(cos(var(--i)*1.7)*6px - 10px + var(--pdy,0px))) rotate(calc(sin(var(--i)*2.9)*7deg)) scale(calc(var(--s)*1.15))}}
 
+/* pas de carré bleu quand on touche un bouton sur téléphone */
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
 /* titre fixe sur une ligne courte, lisible devant le sablier */
 #h1 b{display:block}
 #h1,.tete .p{text-shadow:0 0 16px #000,0 0 30px #000}
@@ -138,6 +141,9 @@ h1{color:#f4f4f1}h1 b{color:#7d7d79}
 .agent:not(.long) .dit{color:#c9c9c5}.agent:not(.long) .chips>:not(.fort),.agent:not(.long) .saisie{background:#141414cc;box-shadow:0 0 0 1px #ffffff12}
 :focus-visible{outline-color:#fff}button,input{text-transform:inherit}
 
+/* pas de carré bleu quand on touche un bouton sur téléphone */
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
 /* titre fixe sur une ligne courte, lisible devant le sablier */
 #h1 b{display:block}
 #h1,.tete .p{text-shadow:0 0 16px #000,0 0 30px #000}
