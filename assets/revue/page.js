@@ -26,7 +26,7 @@ const amorce=()=>{if(!ac)try{ac=new AudioContext();prepare()}catch(e){}};
 function son(n){if(document.hidden||navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;amorce();try{ac.state==='running'?SON[n]():ac.resume().then(()=>SON[n]())}catch(e){}}
 
 /* ---------- ressorts : tout ce qui bouge peut être repris en cours de route ---------- */
-const ressort=(x,r=150,a=23)=>({x,v:0,c:x,r,a}),POS=ressort(0,210,28),GAL=ressort(0),CACHE=ressort(0,240,31),PETIT=ressort(0),OUVRE=ressort(0,190,20),ENTRE=ressort(0,70,15),TOUS=[POS,GAL,CACHE,PETIT,OUVRE,ENTRE];
+const ressort=(x,r=150,a=23)=>({x,v:0,c:x,r,a}),POS=ressort(0,210,28),GAL=ressort(0),CACHE=ressort(0,240,31),PETIT=ressort(0),PLACE=ressort(1),OUVRE=ressort(0,190,20),ENTRE=ressort(0,70,15),TOUS=[POS,GAL,CACHE,PETIT,PLACE,OUVRE,ENTRE];
 let anime=0,avant=0;
 function lance(){if(calme){TOUS.forEach(s=>{s.x=s.c;s.v=0});place();return}if(!anime){avant=performance.now();anime=requestAnimationFrame(boucle)}}
 function boucle(n){let dt=Math.min(.05,(n-avant)/1000),vif=!!geste;avant=n;while(dt>0){const p=Math.min(dt,.008);dt-=p;for(const s of TOUS){if(s===POS&&geste?.glisse)continue;s.v+=((s.c-s.x)*s.r-s.v*s.a)*p;s.x+=s.v*p}}
@@ -36,25 +36,30 @@ function boucle(n){let dt=Math.min(.05,(n-avant)/1000),vif=!!geste;avant=n;while
 /* ---------- la mise en page : le sablier, le titre, l'éventail et l'agent tiennent sur un même axe ---------- */
 let e='accueil',parle=false,quoi='',W=0,H=0,G={},tel=false,titre='',tH=0,lT=0;
 const met=(k,v)=>corps.style.setProperty('--'+k,typeof v==='number'?v.toFixed(1)+'px':v),large=i=>tel?.8:M[i][4]||1.8;
-function mesure(){const st=corps.style;W=innerWidth;H=corps.clientHeight;tel=W<700;const haut=tel?60:76,mb=tel?12:20,dock=126,ras=H<520;
+function mesure(){const st=corps.style;W=innerWidth;H=corps.clientHeight;tel=W<700;const haut=tel?60:76,mb=tel?12:borne(H*.027,18,32),ras=H<520,dock=ras?64:124;if(voulu==='mot')agent.dataset.d=corps.dataset.d=ras?'champ':'mot';
  /* le titre ne se remesure que si l'écran, la langue ou la police ont changé */
  const cle=[W,H,L,document.fonts?.status].join();if(cle!==titre){titre=cle;const larg=()=>Math.max(...$$('#h1 span').map(x=>x.offsetWidth)),ft=tel?Math.min(W*.088,37):borne(Math.min(W*.07,H*.067),30,64),dispo=tel?W-36:W-120;met('ft',ft);const lg=larg();if(lg>dispo)met('ft',ft*dispo/lg);tH=$('#tete').offsetHeight;lT=larg()}
- const yD=H-mb-dock,hb=46,yB=yD-(tel?14:22)-hb;
- const hf=ras?0:tel?borne(Math.min(W*.6,H*.312),110,262):borne(H*.255,110,290),ch=tel||H<800?9:24,yHaut=yB+ch-hf;let yT=haut+(tel?22:14),vide=yHaut-yT-tH;const mini=tel?112:140;if(vide>mini)yT+=(vide-mini)*(tel?.26:.16);vide=yHaut-yT-tH;
- const bT=yT+tH;
- /* la galerie : une maquette en grand, les voisines au bord */
- const hl=44,place=yB-haut-hl-(tel?12:18),hg=Math.max(90,Math.min(place,(W-(tel?60:Math.min(250,W*.16)))/(tel?.8:1.8))),yg=haut+(tel?2:0)+(place-hg)*.42+hg/2,yl=yg+hg/2+(tel?6:9),lc=tel?Math.max(260,Math.min(H-bT-(H>640?44:H),470)):borne(H*.58,300,560);
+ /* l'accueil, de haut en bas : le titre, le bouton dans le col du sablier, l'éventail, l'agent. L'espace libre se partage entre eux */
+ const hb=48,yD=H-mb-dock,yC=H-mb-64,y0=haut+(tel?12:8),k=tel?.05:.2,reste=yD-y0-tH-hb;let hf=ras?0:Math.min(tel?W*.66:340,W<1000&&!tel?W*.36:1e4,H*(tel?.32:.27),(reste-H*.13)/(1+k));if(hf<90)hf=0;
+ const air=reste-hf*(1+k),yT=y0+air*.14,bT=yT+tH,yv=bT+air*.34,yf=yv+hb+air*.24+hf/2;
+ /* la galerie : une maquette en grand, les voisines au bord, puis une ligne : son nom à gauche, la demande à droite */
+ const ligne=tel?92:48,sous=tel?4:20,loin=tel?20:borne(H*.046,24,54),place=yD-loin-ligne-sous-haut,hg=Math.max(90,Math.min(place,(W-(tel?60:Math.min(250,W*.16)))/(tel?.8:1.8))),yg=haut+(tel?2:0)+(place-hg)*.42+hg/2,yl=yg+hg/2+sous,lc=tel?Math.max(260,Math.min(H-bT-(H>640?44:H),470)):borne(H*.58,300,560);
  /* la conversation : sur téléphone elle laisse voir le titre ; clavier ouvert, elle prend la place */
  let ha=parle?(tel&&H<560||!tel&&H<520?H-haut-mb-6:tel?H-bT-mb-46:lc):dock;if(parle)ha=Math.max(230,Math.min(ha,[...fil.children].reduce((a,x)=>a+x.offsetHeight+14,176)));
- const chat=H-mb-ha,hp=Math.max(80,chat-haut-20);
- G={haut,hf,yf:yB+ch-hf/2,dx:hf*(tel?.29:.52),dy:hf*(tel?.05:.068),nf:tel?1:2,hg,yg,hp:Math.min(hp,hg),yp:haut+6+Math.min(hp,hg)/2,ecart:tel?14:26,bT,yT,lT,yB,yl,chat,yD};
- met('yt',yT);met('yb',yB);met('yl',yl);met('mb',mb);met('yp',haut+8);met('hp',yD-haut-8+(corps.dataset.d==='champ'?46:-12));met('ha',agent.dataset.d==='champ'?68:ha);
+ const chat=H-mb-ha,hp=Math.max(80,chat-haut-6-(tel?16:borne(H*.028,20,34)));
+ G={haut,hf,yf,yv,dx:hf*(tel?.29:.52),dy:hf*(tel?.05:.055),nf:W<1000?1:2,hg,yg,ecart:tel?14:26,bT,yT,lT,yl,chat,yD,yC};
+ met('yt',yT);met('yv',yv);met('yl',yl);met('lg',ligneL());met('mb',mb);met('ha',agent.dataset.d==='champ'?64:ha);if(e==='panneau')centre();
+ PLACE.c=Math.min(1,hp/hg);if(PETIT.x<.02)PLACE.x=PLACE.c;if(PLACE.x!==PLACE.c)lance();
  $('#tete').style.visibility=parle&&chat<bT+4?'hidden':'';
  C.forEach((c,i)=>{const l=large(i)*hg;pose(c,'width',l+'px');pose(c,'height',hg+'px');pose(c,'marginLeft',-l/2+'px')});cadreFond()}
+/* sur grand écran, le panneau se pose un peu au-dessus du milieu ; il garde la place de déplier une réponse */
+let yPan=0;function centre(){const p=$('#panneau'),y=G.haut+8,seul=corps.dataset.d==='champ',bas=(seul?G.yC:G.yD)-(tel?14:28);if(tel)yPan=0;else if(seul){p.style.maxHeight='none';yPan=Math.max(0,bas-y-p.offsetHeight)*.36;p.style.maxHeight=''}met('yp',y+yPan);met('hp',bas-y-yPan)}
+/* la ligne sous la maquette suit sa largeur */
+const ligneL=()=>Math.min(W-40,Math.max(680,large(actif())*G.hg));
 function cadreFond(){const u=1/1.275,ent=[[tel?14:26,14,tel?142:164,tel?54:64],[W-(tel?112:134),14,W-(tel?14:26),tel?54:64]].map(([a,b,c,d])=>L==='ar'?[W-c,b,W-a,d]:[a,b,c,d]),tp=Math.min(W-28,G.lT+(tel?16:40))/2;
- if(e==='accueil'){const bas=parle?G.chat:G.yf-G.hf/2,trou=Math.max(60,bas-G.bT),oy=G.bT+trou*(tel?.68:.6),hh=tel?W*.98:Math.min(H*.98,Math.max(H*.8,(tp+46)*1.275/.6));
+ if(e==='accueil'){const oy=parle?G.bT+Math.max(60,G.chat-G.bT)*(tel?.68:.6):G.yv+24,hh=tel?W*.98:Math.min(H*.98,Math.max(H*.8,(tp+46)*1.275/.6));
   F.cadre({ox:W/2,oy,hh,hm:borne((oy-G.bT-(tel?8:16))/(hh*u),.12,.62),en:.86,al:.02,z:tel?22:40,zones:[tel?[-60,G.yT-2,W+60,G.bT-4]:[W/2-tp+10,G.yT+6,W/2+tp-10,G.bT-2],...ent]})}
- else F.cadre({ox:W/2,oy:e==='galerie'?G.yg:H*.44,hh:tel?W*1.1:H*.92,hm:.5,en:.34,al:.012,z:30,zones:e==='galerie'?[[W/2-150,G.yl+6,W/2+150,G.yB+40],...ent]:ent})}
+ else F.cadre({ox:W/2,oy:e==='galerie'?G.yg:H*.44,hh:tel?W*1.1:H*.92,hm:.5,en:.34,al:.012,z:30,zones:e==='galerie'?[tel?[W/2-150,G.yl+4,W/2+150,G.yl+36]:[W/2-G.hg*.9-12,G.yl-4,W/2+G.hg*.9+12,G.yl+50],...ent]:ent})}
 
 /* ---------- les maquettes ---------- */
 $('#cartes').innerHTML='<div class="c"></div>'.repeat(M.length);const C=$$('.c'),vues={};
@@ -69,7 +74,7 @@ function place(){if(!G.hg)return;const n=ordre.length,p=POS.x,k=GAL.x,o=OUVRE.x,
  for(let j=b-nb;j<=b+nb+1;j++){const m=j-p,a=Math.abs(m),i=ordre[mod(j,n)];if(vus.has(i))continue;
   let x=-cam;for(let q=b;q<j;q++)x+=pas(q);for(let q=j;q<b;q++)x-=pas(q);
   const av=Math.max(0,1-a),s1=sf*(1-a*.075),x1=m*G.dx*(1+.14*o)*en,y1=G.yf+Math.pow(a,1.5)*G.dy-7*o*av+(1-en)*G.hf*.7,r1=m*(tel?6:5.500)*(1+.12*o)*en,o1=borne((G.nf+.75-a)*2.5,0,1)*borne(en*5,0,1);
-  const s2=(1-.1*Math.min(1,a))*mel(1,G.hp/G.hg,z),x2=x*mel(1,G.hp/G.hg,z),y2=mel(G.yg,G.yp,z),o2=borne(2.6-a,0,1);
+  const pl=mel(1,PLACE.x,z),s2=(1-.1*Math.min(1,a))*pl,x2=x*pl,y2=mel(G.yg,G.haut+6+PLACE.x*G.hg/2,z),o2=borne(2.6-a,0,1);
   const op=mel(o1,o2,borne(k,0,1))*(1-borne(CACHE.x*1.4,0,1));if(op<=.004)continue;vus.add(i);
   const c=C[i],s=mel(s1,s2,k)*(1-.04*CACHE.x),g=borne(a,0,1),ray=mel((tel?20:18)/sf,tel?26:28,borne(k,0,1));
   pose(c,'visibility','visible');pose(c,'opacity',op.toFixed(2));pose(c,'zIndex',100-Math.round(a*10));pose(c,'borderRadius',Math.round(ray)+'px');pose(c,'filter',g>.04?`grayscale(${g.toFixed(1)})`:'none');pose(c,'pointerEvents',CACHE.c||k>.5&&a>1.6?'none':'auto');
@@ -90,7 +95,7 @@ if(souris){zone.addEventListener('pointerover',x=>{if(e==='accueil'&&x.target.cl
 
 /* change de maquette */
 function va(p){if(p!==POS.c)son('glisse');POS.c=p;lance();if(e==='galerie'){legende();annonce()}}
-function legende(){const m=M[actif()];$('#nom').innerHTML=`<b>${h(m[1])}</b> <span>${h(t(m[2]))}${L==='ar'?'،':','} ${h(t('concept'))}</span>`;$('#nom').dir=document.documentElement.dir}
+function legende(){const m=M[actif()];met('lg',ligneL());$('#nom').innerHTML=`<b>${h(m[1])}</b> <span>${h(t(m[2]))}${L==='ar'?'،':','} ${h(t('concept'))}</span>`;$('#nom').dir=document.documentElement.dir}
 /* l'agent parle au nom du commerce affiché, puis se fait petit */
 let Tm=0;function annonce(texte){const m=M[actif()];mot(texte||t('gal',m[1]));suggere(sc(m[3])[0]);forme('mot');clearTimeout(Tm);Tm=setTimeout(()=>{if(e==='galerie'&&!parle)forme('champ')},texte?7000:4200)}
 
@@ -101,10 +106,10 @@ let pile=false,enRoute=false;const pousse=()=>history.pushState({s:1},''),empile
 addEventListener('popstate',()=>{if(enRoute){enRoute=false;if(pile)pousse();return}pile=false;if(e!=='accueil'||parle)accueil()});
 const montre=(x,b)=>{x.classList.toggle('cache',!b);x.inert=!b};
 function etat(n){e=n;corps.dataset.e=n;if(n!=='accueil')corps.classList.remove('entre');OUVRE.c=0;GAL.c=n==='galerie'?1:0;CACHE.c=n==='panneau'||parle&&n==='accueil'?1:0;PETIT.c=parle&&n==='galerie'?1:0;
- montre($('#voir'),n==='accueil'&&!parle);montre($('#legende'),n==='galerie'&&!parle);montre($('#mienne'),n==='galerie'&&!parle);montre($('#panneau'),n==='panneau'&&!parle);
+ montre($('#voir'),n==='accueil'&&!parle);montre($('#legende'),n==='galerie'&&!parle);montre($('#panneau'),n==='panneau'&&!parle);
  corps.classList.toggle('croix',n!=='accueil');mb.setAttribute('aria-label',t(n==='accueil'?'menu':'fermer'));
  if(n!=='galerie'||parle)clearTimeout(Tm);forme(parle?'long':n==='panneau'?'champ':'mot');mesure();lance()}
-function forme(d){agent.dataset.d=d;corps.dataset.d=d;met('ha',d==='champ'?68:d==='mot'?126:parseFloat(corps.style.getPropertyValue('--ha')))}
+let voulu='mot';function forme(d){voulu=d;if(d==='mot'&&H<520)d='champ';agent.dataset.d=d;corps.dataset.d=d;met('ha',d==='champ'?64:d==='mot'?124:parseFloat(corps.style.getPropertyValue('--ha')))}
 function accueil(){if(e!=='accueil')son('ferme');parle=false;jeu=false;const v=actif();if(ordre.length!==BASE.length)ordre=[...BASE];POS.c=mod(v<BASE.length?BASE.indexOf(v):0,ordre.length);POS.x=POS.c;POS.v=0;etat('accueil');bonjour();tape()}
 function ouvrir(p,texte){empile();parle=false;son('ouvre');if(p!==undefined&&p>=0){const n=ordre.length,d=mod(p-POS.c+n/2,n)-n/2;if(Math.abs(d)>3)POS.x+=d;POS.c+=d}etat('galerie');legende();annonce(texte);[-1,1].forEach(d=>charge(ordre[mod(POS.c+d,ordre.length)],!tel))}
 /* un métier : on va droit à la bonne maquette */
@@ -159,15 +164,17 @@ function tape(){clearTimeout(Tp);if(parle){sug='';champ.placeholder=t('ph');retu
  const pas=()=>{if(document.hidden||champ.value)return Tp=setTimeout(pas,900);n+=s;champ.placeholder=q.slice(0,n)||'\u200b';if(s>0&&n>=q.length){s=-1;return Tp=setTimeout(pas,2600)}if(s<0&&n<=0){qi++;return tape()}Tp=setTimeout(pas,s>0?46+Math.random()*44:16)};pas()}
 
 /* ---------- le panneau ---------- */
+const ACTION=()=>`<a class="pilule" href="${IG}" target="_blank" rel="noopener"><span>${h(t('mienne'))}</span><i><svg class="tr" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>`;
 let P=[];const apres=(f,x)=>P.push(setTimeout(f,calme?0:x)),depart=()=>({'0-1':'Sofia','0-3':'Marco','1-0':'Lina','1-2':'Noah','2-1':'Adam','2-4':'Sofia','3-0':'Karim','3-2':'Lina','4-1':'Marco','4-3':'Zoé'});let plein=depart();
-function panneau(n,prendre){empile();P.forEach(clearTimeout);P=[];parle=false;quoi=n;son('ouvre');const p=$('#panneau');p.scrollTop=0;p.classList.toggle('etroit',n!=='cote');
+function panneau(n,prendre){empile();P.forEach(clearTimeout);P=[];parle=false;quoi=n;son('ouvre');const p=$('#panneau');p.scrollTop=0;p.classList.toggle('etroit',n!=='cote');p.setAttribute('aria-label',t({cote:'mPlan',faq:'mFaq',about:'mAbout'}[n]));
  if(n==='cote'){const j=new Intl.DateTimeFormat(L,{weekday:'short'}),hr=new Intl.DateTimeFormat(L,{hour:'numeric'});
   p.innerHTML=`<h2>${h(t('mPlan'))}</h2><div class="deux"><div><h3>${h(t('v1'))}</h3><p class="note">${h(t('v1n'))}</p><div class="sem"><span></span>${[0,1,2,3,4].map(i=>`<span>${h(j.format(moment(i,0)))}</span>`).join('')}${HEURES.map((x,a)=>`<span>${h(hr.format(moment(0,a)).replace(' Uhr',' h'))}</span>`+[0,1,2,3,4].map(i=>`<button data-c="${i}-${a}"></button>`).join('')).join('')}</div></div><div><h3>${h(t('v2'))}</h3>${t('rows').split(';').map(x=>{const[a,b,c]=x.split('|');return`<div class="lig"><b>${h(a)}</b><span>${h(b)}</span><em>${h(c)}</em></div>`}).join('')}<h3 style="margin-top:26px">${h(t('v3'))}</h3><p class="soir">${h(t('sum'))}</p><p class="note" style="margin-top:12px">${h(t('ex'))}</p></div></div>`;
-  $$('.sem button').forEach(b=>{habille(b);b.onclick=()=>{if(b.classList.contains('plein')||b.classList.contains('neuf'))return;const[i,a]=b.dataset.c.split('-').map(Number);prends(i,a);dernier='';mot(t('booked',dire(moment(i,a))));forme('mot')}});
+  $$('.sem button').forEach(b=>{habille(b);b.onclick=()=>{if(b.classList.contains('plein')||b.classList.contains('neuf'))return;const[i,a]=b.dataset.c.split('-').map(Number);prends(i,a);dernier='';mot(t('booked',dire(moment(i,a))));forme('mot');mesure()}});
   if(prendre){const c=libres().find(([,a])=>a>=2)||libres()[0];if(c)apres(()=>prends(...c),900)}}
  else if(n==='faq'){p.innerHTML=`<h2>${h(t('mFaq'))}</h2>`+['price','time','own','err','seo','data','not'].map(k=>`<section class="q"><button aria-expanded="false">${h(t('f_'+k))}<svg class="tr" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button><div><p>${h(t(k))}</p></div></section>`).join('');
   const b=$$('.q button');b.forEach(x=>x.onclick=()=>{const o=x.getAttribute('aria-expanded')==='true';b.forEach(y=>y.setAttribute('aria-expanded',false));x.setAttribute('aria-expanded',!o);son(o?'menuf':'menu')})}
- else p.innerHTML=`<h2>${h(t('mAbout'))}</h2><p class="grand">${h(t('about'))}</p><p class="grand">${h(t('about2'))}</p><p class="liens"><a href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">Instagram</a><a href="test-mentions-legales.html">${h(t('mLegal'))}</a><a href="test-confidentialite.html">${h(t('mPriv'))}</a></p>`;
+ else p.innerHTML=`<h2>${h(t('mAbout'))}</h2><p class="grand">${h(t('about'))}</p><p class="grand">${h(t('about2'))}</p><p class="liens"><a href="https://www.instagram.com/maisonsablio/" target="_blank" rel="noopener">Instagram</a><a href="mentions-legales.html">${h(t('mLegal'))}</a><a href="confidentialite.html">${h(t('mPriv'))}</a></p>`;
+ p.insertAdjacentHTML('beforeend',`<div class="agir"><span class="note">${h(t('p'))}</span>${ACTION()}</div>`);
  etat('panneau');tape();p.focus({preventScroll:true})}
 const libres=()=>Array.from({length:25},(x,n)=>[n%5,Math.floor(n/5)]).filter(([x,y])=>!plein[x+'-'+y]);
 function habille(b){const p=plein[b.dataset.c],d=moment(...b.dataset.c.split('-').map(Number));b.className=p===1?'neuf':p?'plein':'';b.textContent=p===1?t('moi'):p||'';b.setAttribute('aria-label',p?dire(d)+', '+(p===1?t('moi'):p):dire(d));b.setAttribute('aria-disabled',!!p)}
@@ -180,7 +187,7 @@ function reserve(i,a){const l=libres();if(!l.length)plein=depart();if(a<0)a=(lib
 /* ---------- le menu ---------- */
 const menu=$('#menu'),mb=$('#mb'),lb=$('#lb');let quel=null;
 function menuOuvre(b){if(!b&&!quel)return;if(b){const lg=b===lb,it=lg?Object.keys(D).map(k=>[`<span lang="${k}">${h(D[k]._nom)}</span>${k===L?'<span>✓</span>':''}`,()=>langue(k)]):[['mProj',()=>ouvrir(mod(POS.c,ordre.length))],['mPlan',()=>panneau('cote')],['mFaq',()=>panneau('faq')],['mAbout',()=>panneau('about')]].map(([k,f])=>[h(t(k)),f]);
-  menu.innerHTML=`<ul>${it.map((x,i)=>`<li style="--n:${i}"><button>${x[0]}</button></li>`).join('')}</ul>${lg?'':`<p><a href="test-mentions-legales.html">${h(t('mLegal'))}</a><a href="test-confidentialite.html">${h(t('mPriv'))}</a></p>`}`;menu.classList.toggle('lg',lg);menu.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>{son('clic');menuOuvre(null);it[i][1]()})}
+  menu.innerHTML=`<ul>${it.map((x,i)=>`<li style="--n:${i}"><button>${x[0]}</button></li>`).join('')}</ul>${lg?'':`${ACTION()}<p><a href="mentions-legales.html">${h(t('mLegal'))}</a><a href="confidentialite.html">${h(t('mPriv'))}</a></p>`}`;menu.classList.toggle('lg',lg);menu.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>{son('clic');menuOuvre(null);it[i][1]()})}
  menu.classList.toggle('ok',!!b);quel=b;mb.setAttribute('aria-expanded',b===mb);lb.setAttribute('aria-expanded',b===lb);son(b?'menu':'menuf')}
 mb.onclick=()=>e!=='accueil'?retour():menuOuvre(quel===mb?null:mb);lb.onclick=()=>menuOuvre(quel===lb?null:lb);document.addEventListener('pointerdown',x=>{if(quel&&!menu.contains(x.target)&&!x.target.closest('.ics'))menuOuvre(null)});
 addEventListener('keydown',x=>{if(x.key==='Escape'){if(quel){const b=quel;menuOuvre(null);b.focus()}else if(parle)reduit();else if(e!=='accueil')retour()}else if(e==='galerie'&&!parle&&document.activeElement!==champ&&/^Arrow(Left|Right)$/.test(x.key))va(POS.c+(x.key==='ArrowRight'?1:-1))});

@@ -63,9 +63,9 @@ float let(vec2 cel,float li,vec2 loc,float gr){float k=floor(texture2D(X,(mod(ve
  float v=1.-loc.y;return mix(texture2D(G,vec2((k+loc.x)/N,v*.5)).a,texture2D(G,vec2((k+loc.x)/N,.5+v*.5)).a,gr);}
 void main(){vec2 cel=floor(gl_FragCoord.xy/P),loc=fract(gl_FragCoord.xy/P);vec4 s=texture2D(S,(cel+.5)/C);
  float m=floor(texture2D(S,(cel+.25)/C).r*4.+.5),li=C.y-1.-cel.y,gr=smoothstep(.36,.6,s.a),a;
- /* le sable du haut descend en fondu, le filet tombe */
+ /* le sable du haut descend : une lettre s'efface, la suivante arrive, jamais les deux ensemble. Le filet tombe */
  if(m>3.5)a=let(cel,li-floor(T*15.),loc,1.);
- else if(m>2.5){float q=T*.8+h(vec2(cel.x,3.))*.14,e=smoothstep(.8,1.,fract(q));a=mix(let(cel,li-floor(q),loc,gr),let(cel,li-floor(q)-1.,loc,gr),e);}
+ else if(m>2.5){float q=T*.8+h(vec2(cel.x,3.))*.14,e=smoothstep(.84,1.,fract(q))*2.-1.;a=let(cel,li-floor(q)-step(0.,e),loc,gr)*abs(e);}
  else a=let(cel,li,loc,gr);
  float enc=a*(smoothstep(.03,.66,s.a)*EN+smoothstep(.02,.7,s.b)*.5+AL*s.g);
  gl_FragColor=vec4(mix(vec3(.957,.957,.949),vec3(.05,.05,.047),min(enc,1.)),1.);}`;

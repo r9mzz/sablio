@@ -1,37 +1,43 @@
-# Sablio
+# Maison Sablio
 
-Site vitrine de **Sablio**, studio d'agents ia pour les commerces et les indépendants.
+Site de **Maison Sablio** : des sites pour les commerces, avec un agent qui répond aux clients.
 
-Un site statique, sans outil de build. Version « épurée » du 2026-12-06 (l'ancienne version est sur la branche `sauvegarde-avant-2026-12-06`).
+En ligne : https://r9mzz.github.io/sablio/ (GitHub Pages, branche `main`). Site statique, sans outil de build : on modifie les fichiers directement.
+
+## L'idée
+
+Toute la page est un sablier. Le titre est dans l'ampoule du haut, le bouton dans le col, les maquettes dans l'ampoule du bas, l'agent à la base. Le sable est écrit avec les questions que posent les clients. Tout est en noir et blanc : la seule couleur est la maquette qu'on regarde.
+
+## Les règles d'interface
+
+- Sur l'accueil, l'espace libre se partage entre le titre, le bouton, les maquettes et l'agent (`mesure()` dans `page.js`) : rien ne se touche, quelle que soit la taille d'écran.
+- Espacements sur une grille de 4 px. Arrondi extérieur = arrondi intérieur + marge : 32 = 24 + 8 pour le menu et l'agent.
+- Tout ce qui se touche fait au moins 44 px, même quand le dessin est plus petit.
+- Une seule action, la même partout : « demander ma maquette », vers Instagram. Elle est dans la galerie, le menu et les trois panneaux.
+- Une animation peut toujours être interrompue, et disparaît si le visiteur a demandé moins de mouvement.
 
 ## Les fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | La page entière : structure, styles, parallaxe souris, grains de sable, filet de sable du sablier, apparitions |
-| `img/dunes.webp` | Le tableau des dunes au sablier, image de l'accueil |
-| `assets/verre-liquide.js`, `assets/liquid-glass.js` | Le verre liquide discret des pastilles (Chrome, Edge, Samsung Internet) |
-| `assets/assistant.js` | Le moteur du widget, repris tel quel de Mon Site Studio |
-| `assets/assistant-sablio.js` | Tout ce que l'agent dit et sait, et son parcours |
+| `index.html` | La page et ses styles |
+| `assets/revue/page.js` | La mise en page, les animations, les maquettes, la conversation, le menu |
+| `assets/revue/bot.js` | Ce que l'agent comprend : les mots-clés, dans les 8 langues |
+| `assets/revue/textes.js` | Tout ce que la page et l'agent disent, dans les 8 langues |
+| `assets/revue/fond.js` | Le sablier en caractères (WebGL) |
+| `img/v/` | Les maquettes : `l` ordinateur, `s` ordinateur en petit, `t` téléphone |
+| `mentions-legales.html`, `confidentialite.html` | Les pages légales, dans les 8 langues |
 
-Tout bouton marqué `data-agent` ouvre l'agent. Ajouter `#serif` à l'adresse affiche les titres en Cormorant Garamond pour comparer les polices.
+Les fichiers `test-*.html` et `essai-ascii.html` sont d'anciens essais. Ils utilisent les autres scripts du dossier `assets/`.
+
+Après une modification d'un script, augmenter le `?v=` de son adresse en bas de `index.html`, pour que les visiteurs reçoivent la nouvelle version.
 
 ## L'agent
 
-Le moteur vient de Mon Site Studio et n'a pas été modifié : il est piloté entièrement par la configuration. Seul `assistant-sablio.js` est propre à Sablio — thème clair, parcours Sablio, et une base de connaissances.
+Il répond avec des textes écrits à l'avance, dans le navigateur : rien n'est envoyé à un serveur. Dans une maquette, il joue l'agent du commerce affiché. S'il ne comprend pas, il le dit et propose Instagram.
 
-Il répond de deux façons :
+Pour lui apprendre un sujet : ajouter ses mots-clés dans `bot.js`, puis sa réponse dans `textes.js`, pour chaque langue. Éviter les mots trop courants comme « client » ou « où », qui attirent toutes les questions.
 
-1. **Le parcours guidé** — activité, ville, ce qui est déjà en ligne, ce qui prend du temps, prénom, contact. À la fin, le message part sur Instagram, prêt à coller. Rien n'est envoyé sans le visiteur.
-2. **Les questions libres** — le visiteur écrit ce qu'il veut. L'agent cherche dans `SAVOIR` (quinze sujets : l'agent, les prix, les délais, les maquettes, la propriété, les erreurs, les rendez-vous, Instagram, un site existant, les photos, le suivi, les références, les métiers, la zone, les données) et répond avec les mots du site.
+**La vraie IA (dossier `worker/`), pas encore branchée.** Un petit serveur Cloudflare Worker qui appelle Workers AI, gratuit dans la limite quotidienne de Cloudflare. Il ne connaît que les faits écrits dans `worker/src/index.js` (`KNOWLEDGE`), ne donne jamais de prix et n'accepte que les appels venant du site (`ALLOWED_ORIGINS` dans `worker/wrangler.toml`).
 
-**S'il ne trouve pas, il le dit.** Il ne devine jamais : il annonce qu'il transmet la question telle quelle. C'est la même règle que celle qu'on vend aux clients.
-
-**La vraie IA (dossier `worker/`).** Les questions libres passent d'abord par un petit serveur Cloudflare Worker qui appelle Workers AI (Llama 3.3 70B, puis Llama 3.1 8B en secours), gratuit dans la limite quotidienne de Cloudflare. Il ne connaît que les faits écrits dans `worker/src/index.js` (`KNOWLEDGE`), ne donne jamais de prix, répond dans la langue du visiteur et garde les six derniers échanges. Il n'accepte que les appels venant du site (`ALLOWED_ORIGINS`) et limite chaque visiteur à 8 questions par minute.
-
-Si le serveur ne répond pas, ou tant que `AGENT_URL` est vide dans `assistant-sablio.js`, l'agent retombe sur la base `SAVOIR`, sans IA.
-
-Mettre en ligne : créer un compte Cloudflare (gratuit), puis dans `worker/` : `npx wrangler login` et `npx wrangler deploy`. Pour l’accueil, mettre l’adresse dans `IA` en haut de `assets/accueil.js` (source : Downloads/sablio-accueils). Copier l'adresse obtenue (`https://sablio-agent.<compte>.workers.dev`) dans `AGENT_URL`. Si le site change de domaine, l'ajouter à `ALLOWED_ORIGINS` dans `worker/wrangler.toml`.
-
-Pour enrichir les réponses : ajouter une entrée dans `SAVOIR`, avec ses mots-clés. Éviter les mots trop courants comme « client » ou « où », qui attirent à eux toutes les questions.
-
+Pour la brancher : dans `worker/`, lancer `npx wrangler login` puis `npx wrangler deploy`, et mettre l'adresse obtenue dans `IA`, en haut de `assets/revue/page.js`. Il faut alors corriger la page confidentialité, qui dit que rien n'est envoyé à un serveur. Si le serveur ne répond pas, l'agent reprend ses textes.
