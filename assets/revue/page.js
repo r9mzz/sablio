@@ -1,7 +1,9 @@
 (()=>{
 /* Adresse de l'IA (Cloudflare Worker, dossier worker/). Vide : l'agent répond avec bot.js et textes.js. */
 const IA=window.SABLIO_AGENT_URL||'',IG='https://ig.me/m/maisonsablio';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],corps=document.body,calme=matchMedia('(prefers-reduced-motion: reduce)').matches,souris=matchMedia('(hover: hover)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],corps=document.body,calme=matchMedia('(prefers-reduced-motion: reduce)').matches,souris=matchMedia('(hover: hover)').matches,
+ /* un téléphone, debout ou couché : la même règle que dans la page */
+ QT=matchMedia('(max-width:699px),(hover:none) and (orientation:landscape) and (max-device-width:519px),(hover:none) and (orientation:landscape) and (max-device-height:519px)');
 const h=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),mod=(a,n)=>(a%n+n)%n,borne=(v,a,b)=>Math.min(b,Math.max(a,v)),mel=(a,b,k)=>a+(b-a)*k,cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const D=window.TEXTES,B=window.BOT,F=window.FOND,{moment,HEURES}=B;
 /* langue : ?lang=, puis le choix gardé, puis celle du navigateur, sinon l'anglais */
@@ -26,33 +28,37 @@ const amorce=()=>{if(!ac)try{ac=new AudioContext();prepare()}catch(e){}};
 function son(n){if(document.hidden||navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;amorce();try{ac.state==='running'?SON[n]():ac.resume().then(()=>SON[n]())}catch(e){}}
 
 /* ---------- ressorts : tout ce qui bouge peut être repris en cours de route ---------- */
-const ressort=(x,r=150,a=23)=>({x,v:0,c:x,r,a}),POS=ressort(0,210,28),GAL=ressort(0),CACHE=ressort(0,240,31),PETIT=ressort(0),PLACE=ressort(1),OUVRE=ressort(0,190,20),ENTRE=ressort(0,70,15),TOUS=[POS,GAL,CACHE,PETIT,PLACE,OUVRE,ENTRE];
+const ressort=(x,r=150,a=23)=>({x,v:0,c:x,r,a}),POS=ressort(0,210,28),GAL=ressort(0),CACHE=ressort(0,240,31),PETIT=ressort(0),PLACE=ressort(1),OUVRE=ressort(0,190,20),ENTRE=ressort(0,70,15),PLEIN=ressort(0,150,24.5),ORDI=ressort(0,110,21),TOUS=[POS,GAL,CACHE,PETIT,PLACE,OUVRE,ENTRE,PLEIN,ORDI];
 let anime=0,avant=0;
 function lance(){if(calme){TOUS.forEach(s=>{s.x=s.c;s.v=0});place();return}if(!anime){avant=performance.now();anime=requestAnimationFrame(boucle)}}
-function boucle(n){let dt=Math.min(.05,(n-avant)/1000),vif=!!geste;avant=n;while(dt>0){const p=Math.min(dt,.008);dt-=p;for(const s of TOUS){if(s===POS&&geste?.glisse)continue;s.v+=((s.c-s.x)*s.r-s.v*s.a)*p;s.x+=s.v*p}}
+function boucle(n){let dt=Math.min(.05,(n-avant)/1000),vif=!!geste;avant=n;while(dt>0){const p=Math.min(dt,.008);dt-=p;for(const s of TOUS){if(geste&&(geste.axe==='x'&&s===POS||geste.axe==='y'&&s===PLEIN))continue;s.v+=((s.c-s.x)*s.r-s.v*s.a)*p;s.x+=s.v*p}}
  for(const s of TOUS)if(Math.abs(s.c-s.x)>.0006||Math.abs(s.v)>.006)vif=true;else{s.x=s.c;s.v=0}
  place();anime=vif?requestAnimationFrame(boucle):0}
 
 /* ---------- la mise en page : un sablier entier, du haut de l'écran jusqu'à l'agent ---------- */
 const POL='500 20px "Host Grotesk"',police=()=>{try{return document.fonts.check(POL,t('h')+t('h2'))}catch(x){return true}};
-let e='accueil',parle=false,quoi='',W=0,H=0,G={},tel=false,titre='',tH=0,lT=0,lV=0;
+let e='accueil',parle=false,quoi='',W=0,H=0,WS=0,HS=0,G={},tel=false,droit=false,choix=false,titre='',tH=0,lT=0,lV=0;const DOCK={champ:64,mot:124,outils:116};
 const page=$('#page'),met=(k,v)=>corps.style.setProperty('--'+k,typeof v==='number'?v.toFixed(1)+'px':v),large=i=>tel?.8:M[i][4]||1.8;
-function mesure(){W=innerWidth;H=corps.clientHeight;tel=W<700;const haut=tel?60:76,mb=tel?12:borne(H*.027,18,32),ras=H<520,dock=ras?64:124;if(voulu==='mot')agent.dataset.d=corps.dataset.d=ras?'champ':'mot';
+function mesure(){W=innerWidth;H=corps.clientHeight;tel=QT.matches;const haut=tel?60:76,mb=tel?12:borne(H*.027,18,32),ras=H<520,dock=ras?64:124;if(voulu==='mot'||voulu==='outils')agent.dataset.d=corps.dataset.d=ras?'champ':voulu;
+ /* la maquette en plein écran garde sa taille quand le clavier s'ouvre */
+ if(W!==WS||H>HS||!parle){WS=W;HS=H}
+ const d0=droit;droit=tel&&W>HS*1.15;if(d0!==droit){corps.classList.toggle('droit',droit);format()}
  /* le titre ne se remesure que si l'écran, la langue ou la police ont changé */
  const cle=[W,H,L,police()].join();if(cle!==titre){titre=cle;const larg=()=>Math.max(...$$('#h1 span').map(x=>x.offsetWidth)),ft=tel?Math.min(W*.0795,34):borne(Math.min(W*.07,H*.061),30,64),dispo=tel?W-84:W-120;met('ft',ft);const lg=larg();if(lg>dispo)met('ft',ft*dispo/lg);tH=$('#tete').offsetHeight;lT=larg();lV=$('#voir').offsetWidth}
  /* ampoule du haut : le titre, la phrase, le bouton. Le col reste libre. Ampoule du bas : les maquettes. L'agent porte le socle */
  const hb=tel?44:48,gb=tel?16:borne(H*.021,14,24),yD=H-mb-dock,yC=H-mb-64,sH=tel?haut+2:borne(H*.04,20,50),sB=yD-(tel?4:8),bloc=tH+gb+hb,col=Math.max((sH+sB)/2,sH+bloc+(tel?44:40)),pu=(col-sH)/1.232,yT=sH+.08*pu+(col-sH-.08*pu-bloc)*.4,bT=yT+tH,yv=bT+gb,gr=borne((lT+(tel?48:borne(W*.07,64,140)))/(1.364*pu),1,1.9);
- const k=tel?.08:.2,yF=col+borne((sB-col)*.17,16,80);let hf=ras?0:Math.min(tel?W*.54:340,W<1000&&!tel?W*.36:1e4,(sB-(sB-col)*.06-yF)/(1+k));if(hf<84)hf=0;
+ const k=tel?.08:.2,yF=col+borne((sB-col)*.17,16,80);let hf=ras?0:Math.min(tel?W*.6:340,W<1000&&!tel?W*.36:1e4,(sB-(sB-col)*.06-yF)/(1+k));if(hf<84)hf=0;
  /* ordinateur, la galerie : une maquette en grand, les voisines au bord, puis une ligne : son nom à gauche, la demande à droite */
  const loin=borne(H*.046,24,54),place=yD-loin-68-haut,hg=tel?Math.max(84,hf):Math.max(90,Math.min(place,(W-Math.min(250,W*.16))/1.8)),yg=haut+(place-hg)*.42+hg/2,yl=yg+hg/2+20;
  /* la conversation : sur téléphone elle laisse voir le titre ; clavier ouvert, elle prend la place */
- let ha=parle?(tel&&H<560||!tel&&H<520?H-haut-mb-6:tel?H-bT-mb-40:borne(H*.58,300,560)):dock;if(parle)ha=Math.max(230,Math.min(ha,[...fil.children].reduce((a,x)=>a+x.offsetHeight+14,176)));
+ let ha=parle?(tel&&H<560||!tel&&H<520?H-haut-mb-6:tel?e==='galerie'?H*.58:H-bT-mb-40:borne(H*.58,300,560)):dock;if(parle)ha=Math.max(230,Math.min(ha,[...fil.children].reduce((a,x)=>a+x.offsetHeight+14,176)));
  const chat=H-mb-ha,hp=Math.max(80,chat-haut-6-borne(H*.028,20,34));
  G={haut,hf,yf:yF+hf/2,yv,hb,dx:hf*(tel?.29:.52),dy:hf*(tel?.05:.055),nf:W<1000?1:2,hg,yg,ecart:tel?14:26,bT,yT,yl,chat,yD,yC,col,pu,gr,sH};
- met('yt',yT);met('yv',yv);met('yl',yl);met('lg',ligneL());met('mb',mb);met('ha',agent.dataset.d==='champ'?64:ha);if(e==='panneau')centre();
+ met('yt',yT);met('yv',yv);met('yl',yl);met('lg',ligneL());met('mb',mb);met('ha',parle?ha:DOCK[agent.dataset.d]||124);if(e==='panneau')centre();
  PLACE.c=tel?1:Math.min(1,hp/hg);if(PETIT.x<.02)PLACE.x=PLACE.c;if(PLACE.x!==PLACE.c)lance();
  $('#tete').style.visibility=parle&&e==='accueil'&&chat<bT+4?'hidden':'';
- C.forEach((c,i)=>{const l=large(i)*hg;pose(c,'width',l+'px');pose(c,'height',hg+'px');pose(c,'marginLeft',-l/2+'px')});if(tel){met('rem',44-mb-dock);remplit();jauge()}corps.classList.toggle('serre',tel&&108+li.mh>H-mb-180);cadreFond()}
+ C.forEach((c,i)=>{const l=large(i)*hg;pose(c,'width',l+'px');pose(c,'height',hg+'px');pose(c,'marginLeft',-l/2+'px')});
+ if(tel){const k=W/390,s=scene.style;s.height=HS+'px';s.setProperty('--ks',k.toFixed(4));s.setProperty('--hs',(HS/k).toFixed(1)+'px');s.setProperty('--z',`calc(${((mb+122)/k).toFixed(1)}px + env(safe-area-inset-bottom,0px)*.6)`)}cadreFond()}
 /* sur grand écran, le panneau se pose un peu au-dessus du milieu ; il garde la place de déplier une réponse */
 let yPan=0;function centre(){const p=$('#panneau'),y=G.haut+8,seul=corps.dataset.d==='champ',bas=(seul?G.yC:G.yD)-(tel?14:28);if(tel)yPan=0;else if(seul){p.style.maxHeight='none';yPan=Math.max(0,bas-y-p.offsetHeight)*.36;p.style.maxHeight=''}met('yp',y+yPan);met('hp',bas-y-yPan)}
 /* la ligne sous la maquette suit sa largeur */
@@ -70,59 +76,75 @@ function charge(i,grand){const d=tel?'t':grand?'l':'s',v=vues[i];if(v===d||v==='
 /* n'écrit que ce qui change : c'est ce qui garde l'animation fluide sur un petit téléphone */
 const pose=(c,k,v)=>{const d=c._d||(c._d={});if(d[k]!==v)c.style[k]=d[k]=v};
 const actif=()=>ordre[mod(Math.round(POS.c),ordre.length)];
-function place(){if(!G.hg)return;const n=ordre.length,p=POS.x,k=GAL.x,o=OUVRE.x,z=PETIT.x,en=ENTRE.x,b=Math.floor(p),l=j=>large(ordre[mod(j,n)])*G.hg,pas=j=>(l(j)+l(j+1))*.475+G.ecart,cam=(p-b)*pas(b),sf=G.hf/G.hg,vus=new Set;
+function place(){if(!G.hg)return;if(tel&&PLEIN.c&&PLEIN.x>.999&&(geste||POS.x!==POS.c))return enGrand();const n=ordre.length,p=POS.x,k=GAL.x,o=OUVRE.x,z=PETIT.x,en=ENTRE.x,b=Math.floor(p),l=j=>large(ordre[mod(j,n)])*G.hg,pas=j=>(l(j)+l(j+1))*.475+G.ecart,cam=(p-b)*pas(b),sf=G.hf/G.hg,vus=new Set;
  const nb=k>.01?3:G.nf+1;
  for(let j=b-nb;j<=b+nb+1;j++){const m=j-p,a=Math.abs(m),i=ordre[mod(j,n)];if(vus.has(i))continue;
   let x=-cam;for(let q=b;q<j;q++)x+=pas(q);for(let q=j;q<b;q++)x-=pas(q);
-  const av=Math.max(0,1-a),s1=sf*(1-a*.075),x1=m*G.dx*(1+.14*o)*en,y1=G.yf+Math.pow(a,1.5)*G.dy-7*o*av+(1-en)*G.hf*.7,r1=m*(tel?6:5.500)*(1+.12*o)*en,o1=borne((G.nf+.75-a)*2.5,0,1)*borne(en*5,0,1);
+  const av=Math.max(0,1-a),bat=tel?Math.sin(Math.PI*borne(m,-1,1)):0,s1=sf*(1-a*.075),x1=(m*G.dx*(1+.14*o)+bat*G.hf*.28)*en,y1=G.yf+Math.pow(a,1.5)*G.dy-7*o*av+(1-en)*G.hf*.7,r1=(m*(tel?6:5.500)*(1+.12*o)+bat*5)*en,o1=borne((G.nf+.75-a)*2.5,0,1)*borne(en*5,0,1);
   const pl=mel(1,PLACE.x,z),s2=(1-.1*Math.min(1,a))*pl,x2=x*pl,y2=mel(G.yg,G.haut+6+PLACE.x*G.hg/2,z),o2=borne(2.6-a,0,1);
   const op=mel(o1,o2,borne(k,0,1))*(1-borne(CACHE.x*1.4,0,1));if(op<=.004)continue;vus.add(i);
   const c=C[i],s=mel(s1,s2,k)*(1-.04*CACHE.x),g=borne(a,0,1),ray=mel((tel?20:18)/sf,tel?26:28,borne(k,0,1));
   pose(c,'visibility','visible');pose(c,'opacity',op.toFixed(2));pose(c,'zIndex',100-Math.round(a*10));pose(c,'borderRadius',Math.round(ray)+'px');pose(c,'filter',g>.04?`grayscale(${g.toFixed(1)})`:'none');pose(c,'pointerEvents',CACHE.c||k>.5&&a>1.6?'none':'auto');
   pose(c,'transform',`translate(${mel(x1,x2,k).toFixed(2)}px,${(mel(y1,y2,k)-G.hg/2+CACHE.x*46).toFixed(2)}px) rotate(${(r1*(1-k)).toFixed(2)}deg) scale(${s.toFixed(4)})`);
   charge(i,!tel&&(k>.02||GAL.c)&&a<1.6)}
- C.forEach((c,i)=>{if(!vus.has(i))pose(c,'visibility','hidden')})}
+ C.forEach((c,i)=>{if(!vus.has(i))pose(c,'visibility','hidden')});if(tel)enGrand()}
 
-/* glisser, toucher */
-let geste=null;const zone=$('#cartes'),pasDoigt=()=>mel(G.dx*2.4,large(actif())*G.hg+G.ecart,GAL.x);
-zone.addEventListener('pointerdown',x=>{const c=x.target.closest('.c');if(!c||x.button)return;geste={id:x.pointerId,x:x.clientX,y:x.clientY,p:POS.x,d:Math.round(POS.c),c:C.indexOf(c),v:0,tx:x.clientX,tt:performance.now(),glisse:false};c.setPointerCapture(x.pointerId)});
-zone.addEventListener('pointermove',x=>{if(!geste){return}const dx=x.clientX-geste.x;if(!geste.glisse){if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(x.clientY-geste.y))return;geste.glisse=true;POS.v=0}
- const now=performance.now(),dt=Math.max(1,now-geste.tt),u=pasDoigt();geste.v=mel(geste.v,(x.clientX-geste.tx)/dt,.4);geste.tx=x.clientX;geste.tt=now;POS.x=geste.p-dx/u;lance()});
-const lache=x=>{if(!geste)return;const g=geste;geste=null;if(x.type==='pointercancel'&&!g.glisse)return;if(g.glisse){const u=pasDoigt(),vise=POS.x-g.v*130/u;POS.v=-g.v*1000/u;va(borne(Math.round(vise),g.d-2,g.d+2));return}
- if(e==='accueil')return ouvrir(ordre.indexOf(g.c));const m=mod(ordre.indexOf(g.c)-POS.c+ordre.length/2,ordre.length)-ordre.length/2;if(m)va(POS.c+m);else va(POS.c+(x.clientX>W/2?1:-1))};
-zone.addEventListener('pointerup',lache);zone.addEventListener('pointercancel',lache);
+/* glisser, toucher. Au doigt, on peut partir de n'importe où : la carte suit pixel pour pixel, et un petit coup suffit pour la tourner */
+let geste=null,mort=0;const zone=$('#cartes'),pasDoigt=()=>tel?PLEIN.c?ORDI.c?couche(actif()).pas:W+10:G.dx+Math.PI*G.hf*.28||W:mel(G.dx*2.4,large(actif())*G.hg+G.ecart,GAL.x);
+page.addEventListener('pointerdown',x=>{if(x.button||geste||quel||e==='panneau'||parle&&(e==='accueil'||x.target.closest('.agent'))||vv&&vv.scale>1.02)return;const c=x.target.closest('.c'),doigt=tel||x.pointerType==='touch';if(!c&&!doigt||x.target.closest('.legende,#ferme'))return;
+ geste={id:x.pointerId,x:x.clientX,y:x.clientY,x0:x.clientX,tx:x.clientX,ty:x.clientY,tt:performance.now(),p:POS.x,q:PLEIN.x,d:POS.c,i:c?C.indexOf(c):-1,el:x.target,v:0,w:0,axe:'',doigt};if(c&&!doigt)c.setPointerCapture(x.pointerId)});
+page.addEventListener('pointermove',x=>{const g=geste;if(!g||x.pointerId!==g.id)return;const X=x.clientX,Y=x.clientY,now=performance.now();
+ if(!g.axe){const dx=Math.abs(X-g.x),dy=Math.abs(Y-g.y);if(Math.max(dx,dy)<7)return;if(dx>dy*(g.doigt?.8:1))g.axe='x';else if(tel)g.axe='y';else return;
+  /* on part de là où est la carte à cet instant, même en mouvement ; le doigt ne perd que ses 7 premiers pixels */
+  Object.assign(g,{x:g.x+Math.sign(X-g.x)*7,y:g.y+Math.sign(Y-g.y)*7,p:POS.x,q:PLEIN.x});if(g.axe==='x')POS.v=0;else PLEIN.v=0}
+ const dt=Math.max(1,now-g.tt),u=pasDoigt(),av=X-g.tx;g.v=mel(g.v,av/dt,.4);g.w=mel(g.w,(Y-g.ty)/dt,.4);g.tx=X;g.ty=Y;g.tt=now;
+ if(g.axe==='x'){POS.x=g.p-(X-g.x)/u;if(g.doigt&&e==='accueil')F.tire((X-g.x)/u,av,g.v)}else PLEIN.x=borne(g.q-(Y-g.y)/(HS*.75),0,1);lance()});
+const lache=x=>{const g=geste;if(!g||x.pointerId!==g.id)return;geste=null;const fige=x.type==='pointercancel'||performance.now()-g.tt>90,v=fige?0:g.v,w=fige?0:g.w;
+ if(g.axe==='x'){mort=performance.now();const u=pasDoigt(),dx=g.tx-g.x0,net=Math.abs(dx)/u;POS.v=-v*1000/u;if(!g.doigt)return va(borne(Math.round(POS.x-v*130/u),Math.round(g.d)-2,Math.round(g.d)+2));
+  /* un coup sec dans le sens du geste, ou un cinquième de carte : on tourne. Un coup en arrière, ou un doigt revenu à son départ : rien ne change */
+  const coup=Math.abs(v)>.2,n=Math.abs(dx)<12||coup&&v*dx<0?0:coup||net>.18?Math.min(tel&&e==='galerie'?1:3,Math.max(1,Math.round(net+Math.abs(v)*180/u))):0;return va(g.d-Math.sign(dx)*n)}
+ if(g.axe==='y'){mort=performance.now();PLEIN.v=-w*1000/(HS*.75);if(e==='accueil'&&(w<-.25||PLEIN.x>.22))ouvrir(mod(POS.c,ordre.length));else if(e==='galerie'&&(w>.3||PLEIN.x<.8))retour();else lance();return}
+ if(x.type==='pointercancel'||g.el.closest('.agent'))return;const n=ordre.length,ecart=g.i<0?0:mod(ordre.indexOf(g.i)-POS.c+n/2,n)-n/2;
+ if(tel&&e==='galerie'){if(parle)reduit();else if(g.el.closest('.bo'))demande(sug||sc(M[actif()][3])[0]);else if(g.x0>W*.66)va(POS.c+1);else if(g.x0<W*.34)va(POS.c-1);return}
+ if(g.i<0)return;if(e==='accueil')return tel&&ecart?va(POS.c+ecart):ouvrir(ordre.indexOf(g.i));va(POS.c+(ecart||(x.clientX>W/2?1:-1)))};
+page.addEventListener('pointerup',lache);page.addEventListener('pointercancel',lache);
+addEventListener('click',x=>{if(performance.now()-mort<300){x.stopPropagation();x.preventDefault()}},true);
 if(souris){zone.addEventListener('pointerover',x=>{if(e==='accueil'&&x.target.closest('.c')){OUVRE.c=1;lance()}});zone.addEventListener('pointerout',x=>{if(!x.relatedTarget?.closest?.('.c')){OUVRE.c=0;lance()}});
  zone.addEventListener('pointermove',x=>{if(e==='galerie'&&!geste)zone.style.cursor=''},{passive:true})}
 
 /* change de maquette */
-function va(p){if(tel&&e==='galerie')return verse(borne(p,0,ordre.length-1));if(p!==POS.c)son('glisse');POS.c=p;lance();if(e==='galerie'){legende();annonce()}}
+function va(p){const d=p-POS.c;if(d)son('glisse');POS.c=p;lance();if(e==='galerie'){legende();if(d)annonce()}else if(d){qr=0;raconte(-Math.sign(d));if(tel)setTimeout(()=>site(actif()),600)}else F.lache()}
 const metierDe=i=>`${t(M[i][2])}${L==='ar'?'،':','} ${t('concept')}`;
-function legende(){const i=actif();met('lg',ligneL());$('#nom').innerHTML=`<b>${h(M[i][1])}</b> <span>${h(metierDe(i))}</span>`;$('#nom').dir=document.documentElement.dir}
-/* l'agent parle au nom du commerce affiché, puis se fait petit. Sur téléphone il ne se présente qu'une fois */
-let Tm=0,vuGal=false;function annonce(texte){const m=M[actif()],court=tel&&vuGal&&!texte;vuGal=true;mot(texte||t('gal',m[1]));suggere(sc(m[3])[0]);clearTimeout(Tm);forme(court?'champ':'mot');if(!court)Tm=setTimeout(()=>{if(e==='galerie'&&!parle)forme('champ')},(texte?7000:4200)*(corps.classList.contains('serre')?.62:1))}
+function legende(){const i=actif();met('lg',ligneL());$('#nom').innerHTML=`<b>${h(M[i][1])}</b> <span>${h(metierDe(i))}</span>`;$('#nom').dir=document.documentElement.dir;corps.classList.toggle('clair',SITES.clair(M[i][0]))}
+/* l'agent parle au nom du commerce affiché, puis se fait petit. Sur téléphone, il explique le geste une seule fois */
+let Tm=0,vuGal=false;function annonce(texte){const m=M[actif()];suggere(sc(m[3])[0]);clearTimeout(Tm);if(parle){if(!texte){bulle(t('gal',m[1]));boutique=actif();puces(debut())}return}
+ if(tel&&vuGal&&!texte)return forme('outils');mot(texte||(tel?t('g0'):t('gal',m[1])));forme('mot');Tm=setTimeout(()=>{if(e==='galerie'&&!parle)forme(tel?'outils':'champ')},tel?texte?5200:3600:texte?7000:4200);
+ /* la première fois, la page glisse un peu et revient : il y en a une autre à côté */
+ if(tel&&!vuGal&&!calme)setTimeout(()=>{if(e==='galerie'&&!geste&&POS.x===POS.c){POS.v=3.4;lance()}},1100);vuGal=true}
 
-/* ---------- téléphone : la page défile, les maquettes se suivent. C'est le défilement du téléphone, rien n'est simulé ---------- */
-let liste='',iv=-1,cible=null,yAvant=0,Ts=0,Ta=0,li={pad:0,pm:1,mh:0};const figs=()=>$('#liste').children;
-function remplit(){const c=[L,W,ordre].join();if(c===liste)return;liste=c;iv=-1;
- $('#liste').innerHTML=ordre.map((i,n)=>`<figure class="m"><button data-n="${n}" aria-label="${h(M[i][1]+', '+t(M[i][2]))}"><img alt="" decoding="async" draggable="false"></button><figcaption><b>${h(M[i][1])}</b> <span>${h(metierDe(i))}</span></figcaption></figure>`).join('')+`<div class="bout"><p class="grand">${h(t('p'))}</p>${ACTION()}<p class="liens">${[['cote','mPlan'],['faq','mFaq'],['about','mAbout']].map(([k,x])=>`<button data-p="${k}">${h(t(x))}</button>`).join('')}<a href="mentions-legales.html">${h(t('mLegal'))}</a><a href="confidentialite.html">${h(t('mPriv'))}</a></p></div>`;
-}
-function jauge(){const f=figs(),hh=$('#hero').offsetHeight-$('#liste').offsetTop;li={pad:f[0].offsetTop-hh,pm:f[1].offsetTop-f[0].offsetTop,mh:f[0].firstElementChild.offsetHeight,fin:f[ordre.length].offsetTop-hh};if(e==='galerie'&&iv<0)colore(mod(Math.round(POS.c),ordre.length))}
-/* une image se charge un peu avant d'arriver à l'écran */
-const voit=n=>{const x=n>=0&&n<ordre.length&&figs()[n]?.querySelector('img');if(x&&!x.src){const f=M[ordre[n]][0]+'.webp';x.sizes='calc(100vw - 32px)';x.srcset=`img/v/t/${f} 760w,img/v/g/${f} 1080w`;x.src='img/v/t/'+f}};
-function colore(n){figs()[iv]?.classList.remove('vue');iv=n;figs()[n].classList.add('vue');for(let j=n-1;j<n+4;j++)voit(j)}
-/* la maquette qu'on regarde est la seule en couleur, et l'agent répond pour elle */
-function suis(){const y=page.scrollTop,n=borne(Math.round((y-H*.6-li.pad-li.mh/2)/li.pm),0,ordre.length-1);corps.classList.toggle('fin',y>li.fin+90);if(n===iv)return;colore(n);POS.c=POS.x=n;POS.v=0;legende();clearTimeout(Ta);Ta=setTimeout(()=>{if(e==='galerie'&&!parle)annonce()},200)}
-/* va à une maquette, ou tout en haut avec -1 */
-function verse(n,doux=true){const y=n<0?0:H+li.pad+n*li.pm-72;if(n>=0)colore(n);clearTimeout(Ts);Ts=setTimeout(repos,700);cible=Math.abs(page.scrollTop-y)<3?null:y;page.scrollTo({top:y,behavior:doux&&!calme?'smooth':'auto'})}
-/* ouvrir un panneau ou la discussion pendant un défilement : on arrive tout de suite */
-const arrive=()=>{if(tel&&cible!==null){const y=cible;cible=null;page.scrollTo({top:y,behavior:'auto'})}};
-const dodo=()=>F.dort(tel&&(page.scrollTop>H||e==='panneau')),repos=()=>{cible=null;dodo();if(tel&&e==='galerie'&&!parle)suis()};
-page.addEventListener('scroll',()=>{if(!tel)return;const y=page.scrollTop,descend=y>yAvant;yAvant=y;corps.classList.toggle('defile',y>6);F.dort(true);clearTimeout(Ts);Ts=setTimeout(repos,160);
- if(cible!==null){if(Math.abs(y-cible)>=3)return;cible=null}if(parle||e==='panneau')return;
- if(e==='accueil'&&descend&&y>H*.5){etat('galerie');iv=-1}else if(e==='galerie'&&!descend&&y<H*.4){etat('accueil');bonjour();tape();if(pile){pile=false;if(!enRoute){enRoute=true;history.back()}}}
- if(e==='galerie')suis()},{passive:true});
-for(const n of['touchstart','wheel'])page.addEventListener(n,()=>cible=null,{passive:true});
-$('#liste').onclick=x=>{const b=x.target.closest('button');if(!b)return;if(b.dataset.p)return panneau(b.dataset.p);const n=+b.dataset.n;if(n!==iv){colore(n);POS.c=POS.x=n;legende()}mot(t('gal',M[actif()][1]));son('clic');discute()};
+/* ---------- téléphone : la maquette en plein écran. C'est une vraie page (sites.js), à la taille de l'écran ---------- */
+const scene=$('#scene'),piste=$('#piste'),carte=$('#carte'),pages={},ecrans={};
+const site=i=>{if(!pages[i]){const d=document.createElement('div');d.className='s';d.style.visibility='hidden';d.innerHTML=SITES.page(M[i][0],h(t('concept')));piste.append(d);pages[i]=d}return pages[i]};
+const ecran=i=>{if(!ecrans[i]){const g=new Image;g.className='o';g.alt='';g.decoding='async';g.draggable=false;g.style.visibility='hidden';g.src=`img/v/l/${M[i][0]}.webp`;piste.append(g);ecrans[i]=g}return ecrans[i]};
+/* le format ordinateur : l'image se couche pour remplir l'écran, on tourne le téléphone pour la regarder. Si la page tourne avec lui, l'image reste droite et prend tout l'écran */
+function couche(i){const r=M[i][4]||1.8,haut=60,bas=HS-152,l=droit?Math.min(W-112,(HS-20)*r):Math.min(bas-haut,(W-44)*r);return{l,h:l/r,y:droit?HS/2:(haut+bas)/2,pas:droit?(W+l)/2+8:l/r+16}}
+/* les pages voisines se préparent une par une, quand rien ne bouge */
+let Tv=0;function voisines(v){clearTimeout(Tv);const i=v.find(i=>!pages[i]);if(i!==undefined)Tv=setTimeout(()=>{if(e==='galerie'&&!geste&&POS.x===POS.c){site(i);enGrand()}},80)}
+function enGrand(){const k=borne(PLEIN.x,0,1),o=borne(ORDI.x,0,1),n=ordre.length,p=POS.x,b=Math.round(p),A=new Set,O=new Set;
+ if(k>.002){const hf=G.hf||120,wf=hf*.8,w=mel(wf,W,k),hh=mel(hf,HS,k),x0=(W-w)/2,y0=(G.hf?G.yf-hf/2:G.col)*(1-k),fait=k>.999,tr=`translate(${x0.toFixed(2)}px,${y0.toFixed(2)}px) scale(${(w/W).toFixed(4)})`,i0=ordre[mod(b,n)];
+  /* la carte de devant s'ouvre comme une fenêtre jusqu'aux bords de l'écran */
+  pose(scene,'clipPath',fait?'none':`inset(${y0.toFixed(1)}px ${x0.toFixed(1)}px ${Math.max(0,HS-y0-hh).toFixed(1)}px round ${(20*(1-k*k*k)).toFixed(1)}px)`);pose(piste,'transform',fait?'none':tr);
+  if(carte._i!==i0){carte._i=i0;carte.src=`img/v/t/${M[i0][0]}.webp`}pose(carte,'transform',tr);pose(carte,'opacity',droit?'0':(1-borne(k*3.4-.1,0,1)).toFixed(2));
+  for(const j of fait?[b,b-1,b+1]:[b]){const i=ordre[mod(j,n)],m=j-p,seul=j===b;if(!seul&&!o&&!pages[i]&&!geste&&p===POS.c)continue;
+   if(o<.995&&!A.has(i)){A.add(i);const d=site(i);pose(d,'display','block');pose(d,'opacity',(1-borne(o*2.4,0,1)).toFixed(2));pose(d,'transform',`translateX(${(m*(W+10)).toFixed(1)}px) scale(${(1-.12*o).toFixed(3)})`)}
+   if(o>.005&&!O.has(i)){O.add(i);const g=ecran(i),q=couche(i);pose(g,'display','block');pose(g,'width',q.l.toFixed(1)+'px');pose(g,'height',q.h.toFixed(1)+'px');pose(g,'opacity',(seul?borne(o*3,0,1):borne(o*4-3,0,1)).toFixed(2));
+    pose(g,'transform',`translate(${(W/2-q.l/2+m*q.pas).toFixed(1)}px,${(q.y-q.h/2).toFixed(1)}px) rotate(${(droit?0:90*o).toFixed(2)}deg) scale(${(droit?1:mel(Math.min(1,(W-24)/q.l),1,o)).toFixed(4)})`)}}
+  /* au repos, on prépare les suivantes et on range les plus loin : le téléphone ne garde que cinq pages */
+  if(fait&&!geste&&POS.x===POS.c&&o===ORDI.c){const v=[0,1,-1,2,-2].map(d=>ordre[mod(b+d,n)]);if(!o)voisines(v);for(const l of[pages,ecrans])for(const i in l)pose(l[i],'display',v.includes(+i)?'block':'none')}}
+ pose(scene,'visibility',k>.002?'visible':'hidden');pose(scene,'background',o>.005?'var(--papier)':'none');
+ for(const i in pages)pose(pages[i],'visibility',A.has(+i)?'visible':'hidden');for(const i in ecrans)pose(ecrans[i],'visibility',O.has(+i)?'visible':'hidden')}
+function format(o=choix){choix=o;const v=o||droit;ORDI.c=v?1:0;corps.classList.toggle('ordi',v);$('#fTel').setAttribute('aria-pressed',!v);$('#fOrdi').setAttribute('aria-pressed',v);if(droit)ORDI.x=1;lance()}
+$('#fTel').onclick=()=>{if(choix){son('glisse');format(false)}};$('#fOrdi').onclick=()=>{if(!choix){son('glisse');format(true)}};$('#ferme').onclick=()=>retour();
 
 /* ---------- les états ---------- */
 /* une seule entrée d'historique : le bouton retour du téléphone ferme ce qui est ouvert, sans quitter le site */
@@ -130,18 +152,14 @@ $('#liste').onclick=x=>{const b=x.target.closest('button');if(!b)return;if(b.dat
 let pile=false,enRoute=false;const pousse=()=>history.pushState({s:1},''),empile=()=>{if(!pile){pile=true;enRoute||pousse()}},retour=()=>{if(pile){pile=false;if(!enRoute){enRoute=true;history.back()}}accueil()};
 addEventListener('popstate',()=>{if(enRoute){enRoute=false;if(pile)pousse();return}pile=false;if(e!=='accueil'||parle)accueil()});
 const montre=(x,b)=>{x.classList.toggle('cache',!b);x.inert=!b};
-function etat(n){e=n;corps.dataset.e=n;if(n!=='accueil')corps.classList.remove('entre');OUVRE.c=0;GAL.c=n==='galerie'&&!tel?1:0;CACHE.c=n==='panneau'&&!tel||parle&&n==='accueil'?1:0;PETIT.c=parle&&n==='galerie'&&!tel?1:0;
- montre($('#voir'),!parle&&(tel||n==='accueil'));montre($('#legende'),n==='galerie'&&!parle);montre($('#panneau'),n==='panneau'&&!parle);$('#hero').inert=$('#liste').inert=n==='panneau';
- if(n!=='galerie'||parle)clearTimeout(Tm);forme(parle?'long':n==='panneau'?'champ':'mot');mesure();lance();dodo()}
-/* le navigateur peut décaler la page quand le clavier s'ouvre : on la remet à sa place */
-const remet=()=>{if(tel&&Math.abs(page.scrollTop-yGarde)>1){cible=yGarde;page.scrollTop=yGarde}};
-let voulu='mot';function forme(d){voulu=d;if(d==='mot'&&H<520)d='champ';agent.dataset.d=d;corps.dataset.d=d;met('ha',d==='champ'?64:d==='mot'?124:parseFloat(corps.style.getPropertyValue('--ha')))}
-function accueil(){const plusBas=tel&&page.scrollTop>H*.45,ouvert=e==='panneau'||parle;if(e!=='accueil')son('ferme');parle=false;jeu=false;
- /* téléphone : fermer un panneau ou la discussion ramène là où on était dans la page */
- if(plusBas&&ouvert){const p=e!=='panneau';etat('galerie');if(p)remet();annonce();return}if(tel&&!ouvert&&(page.scrollTop>2||cible!==null))verse(-1);
- const v=actif();if(ordre.length!==BASE.length)ordre=[...BASE];POS.c=mod(v<BASE.length?BASE.indexOf(v):0,ordre.length);POS.x=POS.c;POS.v=0;etat('accueil');bonjour();tape()}
-function ouvrir(p,texte){empile();parle=false;son('ouvre');if(tel){const n=mod(p>=0?p:POS.c,ordre.length);POS.c=POS.x=n;POS.v=0;etat('galerie');verse(n);legende();annonce(texte);return}
- if(p!==undefined&&p>=0){const n=ordre.length,d=mod(p-POS.c+n/2,n)-n/2;if(Math.abs(d)>3)POS.x+=d;POS.c+=d}etat('galerie');legende();annonce(texte);[-1,1].forEach(d=>charge(ordre[mod(POS.c+d,ordre.length)],true))}
+let Td=0;function etat(n){e=n;corps.dataset.e=n;if(n!=='accueil')corps.classList.remove('entre');clearTimeout(Tr);agent.classList.remove('attend','pense');OUVRE.c=0;GAL.c=n==='galerie'&&!tel?1:0;PLEIN.c=n==='galerie'&&tel?1:0;CACHE.c=n==='panneau'||parle&&n==='accueil'?1:0;PETIT.c=parle&&n==='galerie'&&!tel?1:0;if(n!=='galerie'&&choix)format(false);
+ montre($('#voir'),!parle&&(n==='accueil'||tel&&n==='galerie'));montre($('#legende'),n==='galerie'&&!parle);montre($('#panneau'),n==='panneau'&&!parle);$('#hero').inert=n==='panneau'||tel&&n==='galerie';
+ if(n!=='galerie'||parle)clearTimeout(Tm);forme(parle?'long':n==='panneau'?'champ':tel&&n==='galerie'?'outils':'mot');mesure();lance();
+ /* téléphone : le sablier se repose quand une maquette ou un panneau le cache */
+ clearTimeout(Td);if(tel&&n!=='accueil')Td=setTimeout(()=>F.dort(true),700);else F.dort(false)}
+let voulu='mot';function forme(d){voulu=d;if(H<520&&d!=='long')d='champ';agent.dataset.d=d;corps.dataset.d=d;if(DOCK[d])met('ha',DOCK[d])}
+function accueil(){if(e!=='accueil')son('ferme');parle=false;jeu=false;const v=actif();if(ordre.length!==BASE.length)ordre=[...BASE];POS.c=mod(v<BASE.length?BASE.indexOf(v):0,ordre.length);POS.x=POS.c;POS.v=0;etat('accueil');bonjour();repart(2600)}
+function ouvrir(p,texte){empile();parle=false;son('ouvre');if(p!==undefined&&p>=0){const n=ordre.length,d=mod(p-POS.c+n/2,n)-n/2;if(Math.abs(d)>3||tel)POS.x+=d;POS.c+=d}etat('galerie');legende();annonce(texte);if(!tel)[-1,1].forEach(d=>charge(ordre[mod(POS.c+d,ordre.length)],true))}
 /* un métier : on va droit à la bonne maquette */
 function metier(k,texte){const i=M.findIndex(m=>m[2]===k);ordre=[...BASE];if(i>=BASE.length)ordre.unshift(i);POS.c=POS.x=ordre.indexOf(i);POS.v=0;ouvrir(undefined,texte)}
 $('#voir').onclick=()=>ouvrir(mod(POS.c,ordre.length));$('#av').onclick=()=>va(POS.c-1);$('#ap').onclick=()=>va(POS.c+1);$('#quitte').onclick=()=>retour();
@@ -153,7 +171,9 @@ let roue=0,rT=0,rP=0;addEventListener('wheel',x=>{if(tel||parle||quel||e==='pann
 const agent=$('#agent'),fil=$('#fil'),champ=$('#champ'),CLE='ms-fil2';let tour=0,jeu=false,dernier='',sug='',echanges=[];
 const mots=(s,p=22)=>s.replace(/Maison Sablio/g,'Maison\u00a0Sablio').split(' ').map((m,i)=>`<i style="animation-delay:${i*p}ms">${h(m)} </i>`).join('');
 const bas=()=>{if(parle)mesure();fil.scrollTop=1e6};
-function mot(s){if(s===dernier&&$('#motp').textContent)return;dernier=s;$('#motp').innerHTML=mots(s)}
+function mot(s){if(s===dernier&&$('#motp').textContent)return;dernier=s;const p=$('#motp');p.innerHTML=mots(s);
+ /* une réponse un peu longue passe en plus petit, sur trois lignes */
+ if(tel){p.classList.remove('serre');p.classList.toggle('serre',p.scrollHeight>p.clientHeight+2)}}
 const bonjour=()=>{const x=fil.querySelectorAll('.dit p');mot(x.length?x[x.length-1].textContent.trim():t('hello'))};
 function garde(){try{sessionStorage.setItem(CLE,JSON.stringify([...fil.children].filter(x=>!x.matches('.pense')).slice(-40).map(x=>x.matches('.vous')?[1,x.textContent]:[0,x.querySelector('p').textContent.trim(),x.querySelector('small')?.textContent||''])))}catch(x){}}
 function vous(q){const u=document.createElement('div');u.className='vous';u.dir='auto';u.textContent=q;fil.append(u);bas()}
@@ -165,8 +185,8 @@ const debut=()=>e==='galerie'?[PSC(M[actif()][3]),PPRIX(),PIG()]:[PSC('table'),P
 /* scènes dont la réponse se termine par une question fermée : on propose « oui » */
 const OUINON='table ouvert coupe demain chien board class date room six slot'.split(' ');
 let nsc=0;const suivante=k=>{const l=['livr','ouvert','demain','stock','chien','table'].filter(x=>x!==k);return PSC(l[nsc++%l.length])};
-let boutique=-1,yGarde=0;function discute(){if(parle)return;arrive();yGarde=page.scrollTop;empile();parle=true;menuOuvre(null);const b=e==='galerie'?actif():-1;if(!fil.children.length)bulle(dernier);else if(b>=0&&b!==boutique)bulle(t('gal',M[b][1]));boutique=b;etat(e);tape();puces(debut());requestAnimationFrame(bas);setTimeout(bas,560)}
-function reduit(){if(e==='accueil')return retour();parle=false;etat(e);remet();if(e==='galerie')annonce();else{mot(t('mPlan'));tape()}}
+let boutique=-1;function discute(){if(parle)return;empile();parle=true;menuOuvre(null);const b=e==='galerie'?actif():-1;if(b>=0&&(b!==boutique||!fil.children.length))bulle(t('gal',M[b][1]));else if(!fil.children.length)bulle(dernier||t('hello'));boutique=b;etat(e);tape();puces(debut());requestAnimationFrame(bas);setTimeout(bas,560)}
+function reduit(){if(e==='accueil')return retour();parle=false;etat(e);if(e==='galerie')annonce();else{mot(t('mPlan'));tape()}}
 $('#reduire').onclick=()=>{son('clic');champ.blur();reduit()};$('#mot').onclick=()=>{son('clic');fil.querySelector('.vous')?discute():(discute(),souris&&champ.focus())};champ.addEventListener('focus',discute);
 
 /* la réponse écrite : le texte, les propositions, puis ce que la page doit faire */
@@ -181,7 +201,7 @@ function reponse(q){const m=e==='galerie'?M[actif()]:null,r=B.repond(q,{lang:L,j
  return{s:t(r.t),p:p||[PIG(1),PPRIX(),PVOIR()]}}
 /* phrase libre du visiteur : l'IA si elle est branchée, sinon les réponses écrites */
 const attends=ms=>new Promise(f=>setTimeout(f,calme?0:ms));
-async function demande(brut){const q=brut.trim();if(!q)return;const n=++tour,t0=Date.now();fil.querySelectorAll('.pense').forEach(x=>x.remove());discute();son('envoi');vous(q);puces([]);F.ecrit(q);F.retourne();
+async function demande(brut){const q=brut.trim();if(!q)return;const n=++tour,t0=Date.now();fil.querySelectorAll('.pense').forEach(x=>x.remove());discute();son('envoi');vous(q);puces([]);F.ecrit(q);tourne();
  const d=bulle('');d.classList.add('pense');d.firstElementChild.innerHTML='<span class="pts"><u></u><u></u><u></u></span>';agent.classList.add('pense');bas();
  let vraie='';if(IA&&!B.creneau(B.norme(q)))try{const m=e==='galerie'?M[actif()]:null,k=new AbortController,mi=setTimeout(()=>k.abort(),14000),x=await fetch(IA,{method:'POST',headers:{'Content-Type':'application/json'},signal:k.signal,body:JSON.stringify({question:q,lang:L,history:echanges.slice(-6),shop:m?{name:m[1],trade:D.en[m[2]]}:null})});clearTimeout(mi);if(x.ok)vraie=(await x.json()).answer||''}catch(x){}
  await attends(700+Math.min(500,q.length*8)-(Date.now()-t0));if(n!==tour)return;
@@ -190,15 +210,34 @@ async function demande(brut){const q=brut.trim();if(!q)return;const n=++tour,t0=
 $('#saisie').onsubmit=x=>{x.preventDefault();const q=champ.value.trim()||sug;champ.value='';if(!q)return champ.focus();if(tel)champ.blur();demande(q)};
 
 /* le champ propose des questions de client : la flèche envoie celle qui est écrite */
-let Tp=0,qi=0;const PROP=['table','livr','','ouvert','stock','demain'];
-function suggere(q){clearTimeout(Tp);sug=q;if(calme){champ.placeholder=q;return}let n=0;const pas=()=>{champ.placeholder=q.slice(0,++n);if(n<q.length)Tp=setTimeout(pas,24)};pas()}
-function tape(){clearTimeout(Tp);if(parle){sug='';champ.placeholder=t('ph');return}if(e==='galerie')return;const q=PROP[qi%PROP.length]?sc(PROP[qi%PROP.length])[0]:t('qsite');sug=q;if(calme){champ.placeholder=q;return}let n=0,s=1;
- const pas=()=>{if(document.hidden||champ.value)return Tp=setTimeout(pas,900);n+=s;champ.placeholder=q.slice(0,n)||'\u200b';if(s>0&&n>=q.length){s=-1;return Tp=setTimeout(pas,2600)}if(s<0&&n<=0){qi++;return tape()}Tp=setTimeout(pas,s>0?46+Math.random()*44:16)};pas()}
+/* une question de client s'écrit avec les lettres du sable */
+let Tp=0,qi=0;const PROP=['table','livr','','ouvert','stock','demain'],ecris=q=>{champ.placeholder=q||t('ph');champ.classList.toggle('sable',!!q)};
+function suggere(q){clearTimeout(Tp);sug=q;if(calme)return ecris(q);let n=0;const pas=()=>{ecris(q.slice(0,++n));if(n<q.length)Tp=setTimeout(pas,24)};pas()}
+function tape(){clearTimeout(Tp);if(parle){sug='';return ecris('')}if(e==='galerie')return;const q=PROP[qi%PROP.length]?sc(PROP[qi%PROP.length])[0]:t('qsite');sug=q;if(calme)return ecris(q);let n=0,s=1;
+ const pas=()=>{if(document.hidden||champ.value)return Tp=setTimeout(pas,900);n+=s;ecris(q.slice(0,n)||'\u200b');if(s>0&&n>=q.length){s=-1;return Tp=setTimeout(pas,2600)}if(s<0&&n<=0){qi++;return tape()}Tp=setTimeout(pas,s>0?46+Math.random()*44:16)};pas()}
+
+/* ---------- l'accueil montre le travail de l'agent : le sablier se retourne, une question de client tombe dans le champ, l'agent répond ---------- */
+/* le logo, l'agent et le grand sablier tournent ensemble : c'est le même. d : le sens, celui du doigt */
+let Tr=0,qr=0,tours=0;function tourne(d=1,s){F.retourne(d,s);if(!calme){tours+=d;corps.style.setProperty('--tour',tours)}}
+/* la première question est celle de la maquette de devant. La démonstration s'arrête dès que le visiteur a parlé, ou après dix questions */
+const demo=()=>e==='accueil'&&!parle&&!fil.querySelector('.vous'),PTS='<span class="pts"><u></u><u></u><u></u></span>';
+function raconte(d=1){clearTimeout(Tr);if(e!=='accueil'||parle)return;if(!demo()){tourne(d);return tape()}
+ if(document.hidden||quel||geste||champ.value){Tr=setTimeout(raconte,900);return}if(qr>9){agent.classList.remove('attend','pense');bonjour();return tape()}
+ clearTimeout(Tp);let k=[M[actif()][3],'sable','ouvert','passer','hello','carte'][qr++%6];if(k==='coupe')k='slot';
+ /* juste après la première question, l'agent dit ce qu'est ce sable ; plus tard, il redit bonjour. Le sablier se repose */
+ if(k==='sable'||k==='hello'){sug='';ecris('');agent.classList.remove('attend','pense');dernier='';mot(t(k));Tr=setTimeout(raconte,5200);return}
+ const[q,r]=sc(k),dit=()=>{agent.classList.remove('attend','pense');dernier='';mot(r);dernier=''};sug=q;
+ if(calme){ecris(q);return dit()}
+ tourne(d,5.4);F.ecrit(q);agent.classList.remove('pense');agent.classList.add('attend');ecris('\u200b');let n=0;
+ const pas=()=>{ecris(q.slice(0,++n));if(n<q.length){Tp=setTimeout(pas,28+Math.random()*26);return}
+  Tr=setTimeout(()=>{$('#motp').innerHTML=PTS;agent.classList.remove('attend');agent.classList.add('pense');Tr=setTimeout(()=>{dit();Tr=setTimeout(raconte,4600)},680)},280)};Tp=setTimeout(pas,900)}
+/* relance la démonstration après un temps de lecture */
+function repart(ms){clearTimeout(Tr);clearTimeout(Tp);if(calme||!demo())return tape();qr=0;sug='';ecris('');Tr=setTimeout(raconte,ms)}
 
 /* ---------- le panneau ---------- */
 const CROIX='<svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg>',ACTION=()=>`<a class="pilule" href="${IG}" target="_blank" rel="noopener"><span>${h(t('mienne'))}</span><i><svg class="tr" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>`;
 let P=[];const apres=(f,x)=>P.push(setTimeout(f,calme?0:x)),depart=()=>({'0-1':'Sofia','0-3':'Marco','1-0':'Lina','1-2':'Noah','2-1':'Adam','2-4':'Sofia','3-0':'Karim','3-2':'Lina','4-1':'Marco','4-3':'Zoé'});let plein=depart();
-function panneau(n,prendre){arrive();empile();P.forEach(clearTimeout);P=[];parle=false;quoi=n;son('ouvre');const p=$('#panneau');p.scrollTop=0;p.classList.toggle('etroit',n!=='cote');p.setAttribute('aria-label',t({cote:'mPlan',faq:'mFaq',about:'mAbout'}[n]));
+function panneau(n,prendre){empile();P.forEach(clearTimeout);P=[];parle=false;quoi=n;son('ouvre');const p=$('#panneau');p.scrollTop=0;p.classList.toggle('etroit',n!=='cote');p.setAttribute('aria-label',t({cote:'mPlan',faq:'mFaq',about:'mAbout'}[n]));
  if(n==='cote'){const j=new Intl.DateTimeFormat(L,{weekday:'short'}),hr=new Intl.DateTimeFormat(L,{hour:'numeric'});
   p.innerHTML=`<h2>${h(t('mPlan'))}</h2><div class="deux"><div><h3>${h(t('v1'))}</h3><p class="note">${h(t('v1n'))}</p><div class="sem"><span></span>${[0,1,2,3,4].map(i=>`<span>${h(j.format(moment(i,0)))}</span>`).join('')}${HEURES.map((x,a)=>`<span>${h(hr.format(moment(0,a)).replace(' Uhr',' h'))}</span>`+[0,1,2,3,4].map(i=>`<button data-c="${i}-${a}"></button>`).join('')).join('')}</div></div><div><h3>${h(t('v2'))}</h3>${t('rows').split(';').map(x=>{const[a,b,c]=x.split('|');return`<div class="lig"><b>${h(a)}</b><span>${h(b)}</span><em>${h(c)}</em></div>`}).join('')}<h3 style="margin-top:26px">${h(t('v3'))}</h3><p class="soir">${h(t('sum'))}</p><p class="note" style="margin-top:12px">${h(t('ex'))}</p></div></div>`;
   $$('.sem button').forEach(b=>{habille(b);b.onclick=()=>{if(b.classList.contains('plein')||b.classList.contains('neuf'))return;const[i,a]=b.dataset.c.split('-').map(Number);prends(i,a);dernier='';mot(t('booked',dire(moment(i,a))));forme('mot');mesure()}});
@@ -211,7 +250,7 @@ function panneau(n,prendre){arrive();empile();P.forEach(clearTimeout);P=[];parle
  etat('panneau');tape();p.focus({preventScroll:true})}
 const libres=()=>Array.from({length:25},(x,n)=>[n%5,Math.floor(n/5)]).filter(([x,y])=>!plein[x+'-'+y]);
 function habille(b){const p=plein[b.dataset.c],d=moment(...b.dataset.c.split('-').map(Number));b.className=p===1?'neuf':p?'plein':'';b.textContent=p===1?t('moi'):p||'';b.setAttribute('aria-label',p?dire(d)+', '+(p===1?t('moi'):p):dire(d));b.setAttribute('aria-disabled',!!p)}
-function prends(i,a){plein[i+'-'+a]=1;const b=$(`.sem [data-c="${i}-${a}"]`);if(b)habille(b);son('reserve');F.retourne()}
+function prends(i,a){plein[i+'-'+a]=1;const b=$(`.sem [data-c="${i}-${a}"]`);if(b)habille(b);son('reserve');tourne()}
 /* « jeudi à 16 h » : réserve dans l'agenda d'exemple ; si c'est pris, propose le créneau libre le plus proche */
 function reserve(i,a){const l=libres();if(!l.length)plein=depart();if(a<0)a=(libres().find(p=>p[0]===i)||[i,0])[1];const va=(x,y)=>()=>{panneau('cote');apres(()=>prends(x,y),700)},ok=(x,y)=>({s:t('booked',dire(moment(x,y))),note:t('ex2'),f:va(x,y),p:[PCOTE(1)]});
  if(!plein[i+'-'+a])return ok(i,a);const p=libres().sort((x,y)=>(x[0]!==i)-(y[0]!==i)||Math.abs(x[0]-i)-Math.abs(y[0]-i)||Math.abs(x[1]-a)-Math.abs(y[1]-a))[0],q=cap(dire(moment(...p)));
@@ -225,24 +264,26 @@ function menuOuvre(b){if(!b&&!quel)return;if(b){const lg=b===lb,it=lg?Object.key
 mb.onclick=()=>menuOuvre(quel===mb?null:mb);lb.onclick=()=>menuOuvre(quel===lb?null:lb);document.addEventListener('pointerdown',x=>{if(!quel&&e==='panneau'&&!parle&&!x.target.closest('.panneau,.agent,.barre,.menu,#voile'))retour()});$('#voile').onclick=()=>menuOuvre(null);
 addEventListener('keydown',x=>{if(x.key==='Escape'){if(quel){const b=quel;menuOuvre(null);b.focus()}else if(parle)reduit();else if(e!=='accueil')retour()}else if(e==='galerie'&&!parle&&document.activeElement!==champ&&/^Arrow(Left|Right)$/.test(x.key))va(POS.c+(x.key==='ArrowRight'?1:-1))});
 
-/* chaque clic retourne le sablier et envoie une onde */
-document.addEventListener(souris?'pointerdown':'click',x=>{if(x.target.closest('input,.fil,.panneau,.liste'))return;F.onde(x.clientX,x.clientY+page.scrollTop);if(!x.target.closest('.ics,.menu,#voile'))F.retourne()});
+/* chaque clic envoie une onde et retourne le sablier. Toucher le sablier lui-même amène une nouvelle question */
+document.addEventListener(souris?'pointerdown':'click',x=>{const c=x.target;if(c.closest('input,.fil,.panneau,.scene,#ferme,.outils'))return;F.onde(x.clientX,x.clientY);if(c.closest('.ics,.menu,#voile'))return;const d=x.clientX>W/2?1:-1;if(demo()&&!calme&&!c.closest('a,button,.c,.agent')){if(qr>9)qr=0;raconte(d)}else tourne(d)});
 
 /* ---------- textes de la page ---------- */
 function textes(){const d=document.documentElement;d.lang=L;d.dir=L==='ar'?'rtl':'ltr';$('meta[name=description]').content=t('desc');let n=0;const l=s=>s.split(' ').map(m=>`<i style="--n:${n++}">${h(m)} </i>`).join('').replace(/ <\/i>$/,'</i>');$('#h1').innerHTML=`<span>${l(t('h'))}</span> <span>${l(t('h2'))}</span>`;
- $$('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));$$('[data-l]').forEach(x=>x.setAttribute('aria-label',t(x.dataset.l)));champ.setAttribute('aria-label',t('ph'));$('#lb span').textContent=L;lb.setAttribute('aria-label',t('mLang')+', '+D[L]._nom);F.langue(L)}
-function langue(k){L=k;try{localStorage.setItem('ms-lang',k)}catch(x){}const u=new URL(location);u.searchParams.delete('lang');history.replaceState(history.state,'',u);textes();dernier='';jeu=false;if(e==='panneau')return panneau(quoi);if(parle){etat(e);tape();puces(debut());return}etat(e);if(e==='galerie'){legende();annonce()}else{bonjour();tape()}}
+ $$('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));$$('[data-l]').forEach(x=>x.setAttribute('aria-label',t(x.dataset.l)));champ.setAttribute('aria-label',t('ph'));$('#lb span').textContent=L;lb.setAttribute('aria-label',t('mLang')+', '+D[L]._nom);Object.values(pages).forEach(d=>d.querySelector('small').textContent=t('concept'));F.langue(L,Object.values(D[L].sc).map(x=>x[0]).join('')+t('qsite'))}
+function langue(k){L=k;try{localStorage.setItem('ms-lang',k)}catch(x){}const u=new URL(location);u.searchParams.delete('lang');history.replaceState(history.state,'',u);textes();dernier='';jeu=false;if(e==='panneau')return panneau(quoi);if(parle){etat(e);tape();puces(debut());return}etat(e);if(e==='galerie'){legende();annonce()}else{bonjour();repart(2600)}}
 
 /* clavier du téléphone : la page suit la hauteur vraiment visible */
 const vv=window.visualViewport;function fenetre(){if(vv&&vv.scale>1.02)return;document.documentElement.style.setProperty('--hv',(vv?vv.height:innerHeight)+'px');corps.style.top=(vv?vv.offsetTop:0)+'px';const t0=tel;mesure();
- /* l'écran passe de téléphone à ordinateur, ou l'inverse */
- if(t0!==tel){GAL.c=e==='galerie'&&!tel?1:0;if(tel&&e==='galerie')verse(mod(POS.c,ordre.length),false);else page.scrollTop=0}else if(tel&&e==='galerie'){if(parle)remet();else suis()}lance();if(parle)bas()}
+ /* l'écran passe du téléphone à l'ordinateur, ou l'inverse (téléphone tourné) : la même maquette, tout de suite */
+ if(t0!==tel){etat(e);for(const s of[GAL,PLEIN,ORDI,PETIT]){s.x=s.c;s.v=0}if(e==='galerie'&&!parle){legende();annonce()}}lance();if(parle)bas()}
 addEventListener('resize',fenetre);vv?.addEventListener('resize',fenetre);vv?.addEventListener('scroll',()=>{if(vv.scale<=1.02)corps.style.top=vv.offsetTop+'px'});
 
 try{JSON.parse(sessionStorage.getItem(CLE)||'[]').forEach(([m,x,n])=>{m?vous(x):bulle(x,n,true);echanges.push({role:m?'user':'assistant',content:x})})}catch(x){}
 textes();fenetre();etat('accueil');
 /* l'entrée : la police et la première maquette d'abord, pour que rien ne bouge ni ne clignote ; 900 ms au plus */
 const prete=document.fonts?Promise.all([document.fonts.load(POL,t('h')+t('h2')),document.fonts.load(POL.replace('500','400'))]).catch(()=>{}):Promise.resolve(),une=charge(0);[1,-1,2,-2].forEach(d=>charge(ordre[mod(d,ordre.length)]));
-Promise.race([Promise.all([prete,une]),new Promise(f=>setTimeout(f,900))]).then(()=>{mesure();corps.classList.add('pret','entre');ENTRE.c=1;lance();if(calme){bonjour();tape();return}setTimeout(()=>{if(!parle&&e==='accueil')bonjour()},450);setTimeout(()=>{if(!parle&&e==='accueil')tape()},1500)});prete.then(()=>{mesure();lance()});
-addEventListener('load',()=>{setTimeout(()=>(window.requestIdleCallback||setTimeout)(amorce),2400);setTimeout(()=>{[0,1,-1,2,-2].forEach(d=>charge(ordre[mod(d,ordre.length)],!tel&&d===0));if(tel){voit(0);voit(1)}const pre=[1,2,-1,-2,3].map(d=>ordre[mod(d,ordre.length)]);pre.forEach(i=>{const g=new Image;g.src=`img/v/${tel?'t':'l'}/${M[i][0]}.webp`})},900)});
+Promise.race([Promise.all([prete,une]),new Promise(f=>setTimeout(f,900))]).then(()=>{mesure();corps.classList.add('pret','entre');ENTRE.c=1;lance();if(calme){bonjour();tape();return}setTimeout(()=>{if(!parle&&e==='accueil')bonjour()},450);repart(3800)});prete.then(()=>{mesure();lance()});
+addEventListener('load',()=>{setTimeout(()=>(window.requestIdleCallback||setTimeout)(amorce),2400);setTimeout(()=>{[0,1,-1,2,-2].forEach(d=>charge(ordre[mod(d,ordre.length)],!tel&&d===0));const pre=[1,2,-1,-2,3].map(d=>ordre[mod(d,ordre.length)]);pre.forEach(i=>{const g=new Image;g.src=`img/v/${tel?'t':'l'}/${M[i][0]}.webp`});
+ /* téléphone : la page de la première maquette est prête avant qu'on la touche */
+ if(tel){SITES.polices();site(actif())}},900)});
 })();

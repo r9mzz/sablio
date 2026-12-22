@@ -6,16 +6,19 @@ En ligne : https://r9mzz.github.io/sablio/ (GitHub Pages, branche `main`). Site 
 
 ## L'idée
 
-Toute la page est un sablier. Il se voit en entier, sur tous les écrans : le titre et le bouton sont dans l'ampoule du haut, les maquettes dans celle du bas, l'agent porte le socle. Le sable est écrit avec les questions que posent les clients. Tout est en noir et blanc : la seule couleur est la maquette qu'on regarde.
+Toute la page est un sablier, et elle tient sur un seul écran. Le titre et le bouton sont dans l'ampoule du haut, les maquettes dans celle du bas, l'agent porte le socle. Tout est en noir et blanc : la seule couleur est la maquette qu'on regarde.
+
+Le sablier montre le travail de l'agent. Le sable, ce sont les questions des clients : à chaque question, il se retourne et coule, la question s'écrit dans le champ avec les mêmes lettres, l'agent répond, puis il se retourne pour la suivante (`raconte()` dans `page.js`). Le logo et le rond de l'agent tournent avec lui. La démonstration s'arrête dès que le visiteur parle à l'agent, ou après dix questions.
 
 ## Les règles d'interface
 
 - Sur l'accueil, l'espace libre se partage entre le titre, le bouton, les maquettes et l'agent (`mesure()` dans `page.js`) : rien ne se touche, quelle que soit la taille d'écran.
-- Sur téléphone, la page défile normalement : les maquettes se suivent sous le sablier, une par largeur d'écran, en couleur quand on les regarde. Le pouce peut partir de n'importe où, même de l'agent. Sur ordinateur, une maquette à la fois : molette, flèches, clic ou glisser.
+- Rien ne défile. Sur téléphone, le doigt fait tourner les maquettes : la carte suit le doigt pixel pour pixel, dans son sens, d'où qu'il parte, et un petit coup suffit. Toucher la carte l'agrandit en plein écran ; glisser vers le bas ou toucher la croix la referme. Sur ordinateur, une maquette à la fois : molette, flèches, clic ou glisser.
+- En plein écran, la maquette est une vraie page (`sites.js`), à la taille du téléphone. Un bouton passe au format ordinateur : l'image se couche, on tourne le téléphone pour la regarder. Si l'écran tourne aussi, elle prend tout l'écran.
 - Le menu est petit et clair. Les croix sont petites, fines et grises, dans le coin de ce qu'elles ferment ; toucher à côté ferme aussi. Ouvrir le menu ne retourne pas le sablier.
 - Espacements sur une grille de 4 px. Arrondi extérieur = arrondi intérieur + marge : 32 = 24 + 8 pour l'agent, 30 = 22 + 8 pour le menu.
 - Tout ce qui se touche fait au moins 44 px, même quand le dessin est plus petit.
-- Une seule action, la même partout : « demander ma maquette », vers Instagram. Elle est dans la galerie, le menu et les trois panneaux.
+- Une seule action, la même partout : « demander ma maquette », vers Instagram. Elle est sous chaque maquette, dans le menu et dans les trois panneaux.
 - Une animation peut toujours être interrompue, et disparaît si le visiteur a demandé moins de mouvement.
 
 ## Les fichiers
@@ -23,14 +26,17 @@ Toute la page est un sablier. Il se voit en entier, sur tous les écrans : le ti
 | Fichier | Rôle |
 |---|---|
 | `index.html` | La page et ses styles |
-| `assets/revue/page.js` | La mise en page, les animations, les maquettes, la conversation, le menu |
+| `assets/revue/page.js` | La mise en page, les gestes, les animations, la conversation, le menu |
+| `assets/revue/sites.js` | Les maquettes du téléphone : une vraie page par commerce |
 | `assets/revue/bot.js` | Ce que l'agent comprend : les mots-clés, dans les 8 langues |
 | `assets/revue/textes.js` | Tout ce que la page et l'agent disent, dans les 8 langues |
 | `assets/revue/fond.js` | Le sablier en caractères (WebGL) |
-| `img/v/` | Les maquettes : `l` ordinateur, `s` ordinateur en petit, `t` téléphone, `g` téléphone à écran dense |
+| `img/v/` | Les maquettes : `l` ordinateur, `s` ordinateur en petit, `t` téléphone (l'éventail de l'accueil), `h` les photos en hauteur des pages de `sites.js` |
 | `mentions-legales.html`, `confidentialite.html` | Les pages légales, dans les 8 langues |
 
-Les fichiers `test-*.html` et `essai-ascii.html` sont d'anciens essais. Ils utilisent les autres scripts du dossier `assets/`.
+Ajouter une maquette : une ligne dans `M` (`page.js`), sa page dans `sites.js`, ses images dans `l`, `s`, `t` et `h`.
+
+Les pages test ont été supprimées ; elles restent dans l'historique (commit `eb7e7b3`), avec l'ancien accueil. Seule la page glyphe est gardée : `test-glyphe.html` et sa version blanche. Une adresse qui n'existe plus ramène à l'accueil (`404.html`). Les images `img/dunes.webp`, `img/horloges.webp`, `img/c-*.webp` et `img/m/` viennent de ces essais : le site ne s'en sert plus, elles sont gardées au cas où.
 
 Après une modification d'un script, augmenter le `?v=` de son adresse en bas de `index.html`, pour que les visiteurs reçoivent la nouvelle version.
 

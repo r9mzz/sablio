@@ -8,24 +8,22 @@
 html{background:var(--papier);-webkit-text-size-adjust:100%}body{min-height:100vh;padding:84px 12px 12px;color:var(--encre);font:400 17px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.015em;text-transform:lowercase;-webkit-font-smoothing:antialiased}[lang=ar] body,[lang=ar] :is(h1,h2){letter-spacing:0!important}
 button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--encre);outline-offset:3px}svg{display:block;flex:none}.tr{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #fond{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1}
-/* en haut : le nom, la langue, le menu (qui devient la croix) */
+/* en haut : le nom, la langue, la croix légère qui ramène à l'accueil */
 .barre{position:absolute;z-index:60;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 28px 0}
 .logo{display:flex;align-items:center;gap:10px;min-height:44px;font-size:18px;font-weight:500;letter-spacing:-.035em}.logo svg{height:23px;transition:rotate .9s var(--vif)}
 .ics{display:flex;gap:6px}.rond{position:relative;display:grid;place-items:center;min-width:44px;height:44px;border-radius:99px;transition:background .3s,color .3s}.rond svg{width:18px;height:18px}
-#lb{grid-auto-flow:column;gap:6px;padding:0 12px;font-size:15px}
-#mb i{grid-area:1/1;width:18px;height:1.700px;border-radius:2px;background:currentColor;translate:0 var(--d);transition:translate .4s var(--vif),rotate .5s var(--vif)}.croix #mb i{translate:0 0;rotate:var(--a)}
-.rond[aria-expanded=true],.croix #mb{background:var(--encre);color:#fff}
+#lb{grid-auto-flow:column;gap:6px;padding:0 12px;font-size:15px}#x{color:var(--gris)}#x svg{width:20px;height:20px}
 
 select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}#lb:focus-within{outline:2px solid var(--encre);outline-offset:3px}
 main{max-width:720px;margin:0 auto;padding:44px 48px 40px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px #0d0d0c0d,0 30px 60px -34px #0d0d0c80}
 h1{font-weight:500;font-size:46px;line-height:1.05;letter-spacing:-.055em}.maj{margin-top:10px;color:var(--gris);font-size:15px}
 h2{margin-top:30px;padding-top:24px;border-top:1px solid var(--trait);font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.04em}main p{margin-top:10px;color:var(--gris);text-wrap:pretty}main p.intro{margin-top:26px;color:var(--encre)}main p a,nav a{border-bottom:1px solid #0d0d0c33}nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:34px;padding-top:20px;border-top:1px solid var(--trait);color:var(--gris);font-size:15px}nav a{padding:8px 0}
-@media(hover:hover){.logo:hover svg{rotate:180deg}.rond:hover{background:#0d0d0c0f}#x:hover{background:var(--encre)}main a:hover{color:var(--encre);border-color:currentColor}}
-@media(max-width:699px){body{padding-top:66px;font-size:16px}.barre{padding:12px 16px 0}.logo{font-size:17px;gap:9px}.logo svg{height:20px}.rond{min-width:42px;height:42px}#lb{padding:0 10px;font-size:14px}main{padding:26px 20px 24px}h1{font-size:34px}h2{font-size:19px;margin-top:24px;padding-top:20px}}
+@media(hover:hover){.logo:hover svg{rotate:180deg}.rond:hover{background:#0d0d0c0f}main a:hover{color:var(--encre);border-color:currentColor}}
+@media(max-width:699px){body{padding-top:66px;font-size:16px}.barre{padding:12px 16px 0}.logo{font-size:17px;gap:9px}.logo svg{height:20px}#lb{padding:0 10px;font-size:14px}main{padding:26px 20px 24px}h1{font-size:34px}h2{font-size:19px;margin-top:24px;padding-top:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
-<body class="croix"><canvas id="fond" aria-hidden="true"></canvas>
-<header class="barre"><a class="logo" href="./"><svg aria-hidden="true" viewBox="0 0 28 36"><path fill="currentColor" d="M0 0h28L14.800 18 28 36H0l13.200-18z"/></svg>maison sablio</a><div class="ics"><label class="rond" id="lb"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10h15M10 2.500c5 5 5 10 0 15M10 2.500c-5 5-5 10 0 15"/></svg><span>en</span><select><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="ar">العربية</option></select></label><a class="rond" id="x" href="./" style="background:var(--encre);color:#fff"><svg class="tr" aria-hidden="true" viewBox="0 0 18 18"><path d="M3.500 3.500l11 11M14.500 3.500l-11 11"/></svg></a></div></header>
+<body><canvas id="fond" aria-hidden="true"></canvas>
+<header class="barre"><a class="logo" href="./"><svg aria-hidden="true" viewBox="0 0 28 36"><path fill="currentColor" d="M0 0h28L14.800 18 28 36H0l13.200-18z"/></svg>maison sablio</a><div class="ics"><label class="rond" id="lb"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.500"/><path d="M2.500 10h15M10 2.500c5 5 5 10 0 15M10 2.500c-5 5-5 10 0 15"/></svg><span>en</span><select><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="ar">العربية</option></select></label><a class="rond" id="x" href="./"><svg class="tr" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></a></div></header>
 <main lang="en">
 <h1>Legal notice</h1><p class="maj">Last updated: 22 December 2026</p>
 <h2>Publisher</h2><p>Maison Sablio, websites and agents for local shops.<br>Sole proprietorship, registration in progress (France).<br>Contact: by message on <a href="https://ig.me/m/maisonsablio" target="_blank" rel="noopener">Instagram (@maisonsablio)</a>.</p><p>Publication director: the founder of Maison Sablio.</p>
