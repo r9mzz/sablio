@@ -6,12 +6,14 @@ En ligne : https://r9mzz.github.io/sablio/ (GitHub Pages, branche `main`). Site 
 
 ## L'idée
 
-Toute la page est un sablier. Le titre est dans l'ampoule du haut, le bouton dans le col, les maquettes dans l'ampoule du bas, l'agent à la base. Le sable est écrit avec les questions que posent les clients. Tout est en noir et blanc : la seule couleur est la maquette qu'on regarde.
+Toute la page est un sablier. Il se voit en entier, sur tous les écrans : le titre et le bouton sont dans l'ampoule du haut, les maquettes dans celle du bas, l'agent porte le socle. Le sable est écrit avec les questions que posent les clients. Tout est en noir et blanc : la seule couleur est la maquette qu'on regarde.
 
 ## Les règles d'interface
 
 - Sur l'accueil, l'espace libre se partage entre le titre, le bouton, les maquettes et l'agent (`mesure()` dans `page.js`) : rien ne se touche, quelle que soit la taille d'écran.
-- Espacements sur une grille de 4 px. Arrondi extérieur = arrondi intérieur + marge : 32 = 24 + 8 pour le menu et l'agent.
+- Sur téléphone, la page défile normalement : les maquettes se suivent sous le sablier, une par largeur d'écran, en couleur quand on les regarde. Le pouce peut partir de n'importe où, même de l'agent. Sur ordinateur, une maquette à la fois : molette, flèches, clic ou glisser.
+- Le menu est petit et clair. Les croix sont petites, fines et grises, dans le coin de ce qu'elles ferment ; toucher à côté ferme aussi. Ouvrir le menu ne retourne pas le sablier.
+- Espacements sur une grille de 4 px. Arrondi extérieur = arrondi intérieur + marge : 32 = 24 + 8 pour l'agent, 30 = 22 + 8 pour le menu.
 - Tout ce qui se touche fait au moins 44 px, même quand le dessin est plus petit.
 - Une seule action, la même partout : « demander ma maquette », vers Instagram. Elle est dans la galerie, le menu et les trois panneaux.
 - Une animation peut toujours être interrompue, et disparaît si le visiteur a demandé moins de mouvement.
@@ -25,7 +27,7 @@ Toute la page est un sablier. Le titre est dans l'ampoule du haut, le bouton dan
 | `assets/revue/bot.js` | Ce que l'agent comprend : les mots-clés, dans les 8 langues |
 | `assets/revue/textes.js` | Tout ce que la page et l'agent disent, dans les 8 langues |
 | `assets/revue/fond.js` | Le sablier en caractères (WebGL) |
-| `img/v/` | Les maquettes : `l` ordinateur, `s` ordinateur en petit, `t` téléphone |
+| `img/v/` | Les maquettes : `l` ordinateur, `s` ordinateur en petit, `t` téléphone, `g` téléphone à écran dense |
 | `mentions-legales.html`, `confidentialite.html` | Les pages légales, dans les 8 langues |
 
 Les fichiers `test-*.html` et `essai-ascii.html` sont d'anciens essais. Ils utilisent les autres scripts du dossier `assets/`.
