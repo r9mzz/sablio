@@ -6,20 +6,22 @@ En ligne : https://r9mzz.github.io/sablio/ (GitHub Pages, branche `main`). Site 
 
 ## L'idée
 
-Une page claire, en noir et blanc, qui tient sur un seul écran : le titre, les maquettes, l'agent. La seule couleur est la maquette qu'on regarde.
+Une page claire, en noir et blanc, qui tient sur un seul écran : le titre, les maquettes, l'agent. La seule couleur est la maquette qu'on regarde. Le vide prend la plus grande part : quand on hésite, on fait plus petit.
 
 L'agent, c'est le sablier. Il est posé dans son bloc, en verre, avec du sable noir. La démonstration est une conversation : la question d'un client arrive à droite (« un client »), le sablier se retourne et le sable coule, trois points, puis la réponse à gauche (`raconte()` et `echange()` dans `page.js`). Le logo tourne avec lui. Toucher le sablier lance la question suivante. La démonstration s'arrête dès que le visiteur parle à l'agent, ou après dix questions.
 
-Sur téléphone, les maquettes sont dans des téléphones. Toucher un téléphone l'ouvre : la page prend tout l'écran, l'agent reste en bas à droite.
+Une maquette s'ouvre toujours en format ordinateur ; un bouton la montre en téléphone, c'est la même carte qui se resserre. « Toutes les maquettes » les présente d'un coup d'œil, avec une dernière place libre : « et la vôtre ? ».
 
 ## Les règles d'interface
 
-- Sur l'accueil, l'espace libre se partage entre le titre, le bouton, les maquettes et l'agent (`mesure()` dans `page.js`) : rien ne se touche, quelle que soit la taille d'écran.
-- Rien ne défile. Sur téléphone, le doigt fait tourner les maquettes : la carte suit le doigt pixel pour pixel, dans son sens, d'où qu'il parte, et un petit coup suffit. Toucher la carte l'agrandit en plein écran ; glisser vers le bas ou toucher la croix la referme. Sur ordinateur, une maquette à la fois : molette, flèches, clic ou glisser.
-- En plein écran, la maquette est une vraie page (`sites.js`), à la taille du téléphone. Elle part exactement de l'image du téléphone et grandit sans coupure (`enGrand()` et `taille()`). Un bouton passe au format ordinateur : l'image se couche, on tourne le téléphone pour la regarder. Si l'écran tourne aussi, elle prend tout l'écran.
+- `mesure()`, dans `page.js`, décide de toutes les tailles. Sur l'accueil, l'espace libre se partage entre le titre, le bouton, les maquettes et l'agent : rien ne se touche, quelle que soit la taille d'écran. Repères sur un téléphone de 384 px : marge 20, titre 27, texte 15, boutons dessinés sur 40, maquette de l'accueil 220 de large.
+- Rien ne défile, sauf la vue d'ensemble, qu'on ouvre avec son bouton ou depuis le menu. Sur téléphone, le doigt fait tourner les maquettes : la carte suit le doigt pixel pour pixel, dans son sens, d'où qu'il parte, et un petit coup suffit. Toucher la carte l'agrandit ; la retoucher, glisser vers le bas ou toucher la croix la repose. Sur ordinateur, une maquette à la fois : molette, flèches, clic ou glisser.
+- En grand sur téléphone : en format ordinateur, l'image se couche et remplit l'écran, on tourne le téléphone pour la regarder ; en format téléphone, c'est une vraie page (`sites.js`) à la taille de l'écran, qui part exactement de l'image et grandit sans coupure (`enGrand()` et `taille()`).
+- Le bouton retour du téléphone ne ferme qu'un étage à la fois : la maquette en grand, la vue d'ensemble, puis la galerie. Il ne quitte jamais le site.
+- La conversation prend juste la place de ce qui s'est dit. Elle ne couvre ni le titre ni la maquette ; ce qu'elle toucherait s'efface.
 - Le menu est petit et clair. Les croix sont petites, fines et grises, dans le coin de ce qu'elles ferment ; toucher à côté ferme aussi. Ouvrir le menu ne retourne pas le sablier.
 - Les textes des maquettes restent fins : un titre d'environ 34 px, un seul bouton principal, une photo choisie pour le format en hauteur.
-- Espacements sur une grille de 4 px. Arrondi extérieur = arrondi intérieur + marge : 32 = 24 + 8 pour l'agent, 30 = 22 + 8 pour le menu.
+- Espacements sur une grille de 4 px. Arrondi extérieur = arrondi intérieur + marge : 30 = 22 + 8 pour l'agent, 28 = 22 + 6 pour le menu du téléphone.
 - Tout ce qui se touche fait au moins 44 px, même quand le dessin est plus petit.
 - Une seule action, la même partout : « demander ma maquette », vers Instagram. Elle est sous chaque maquette, dans le menu et dans les trois panneaux.
 - Une animation peut toujours être interrompue, et disparaît si le visiteur a demandé moins de mouvement.
